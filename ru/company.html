@@ -697,5 +697,41 @@ footer.hfoot .hf-brand{order:1}footer.hfoot .hf-copy{order:2}footer.hfoot .hf-po
 <p class="cp-img"><a href="/assets/img/company/p64.jpg" target="_blank" rel="noopener">Открыть исходную страницу ›</a></p></section></div></section></main>
 <footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/ru/#top" aria-label="HIVEN"><img src="/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/ru/policies.html">Условия и политики</a></div><div class="hf-m"><a href="https://hicoffer.ai/ru/">Hi Coffer</a> · <a href="https://hisilver.ai/ru/">Hi Silver</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.ai.kr/">hiven.ai.kr</a><a class="hf-mail" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div></div></footer>
 <nav class="mvn" aria-label="scroll"><button type="button" data-d="-1" aria-label="Вверх">▲</button><button type="button" data-d="1" aria-label="Вниз">▼</button></nav><script id="mvn-js">(function(){var n=document.querySelector(".mvn");if(!n)return;n.querySelectorAll("button").forEach(function(b){var d=+b.dataset.d,t=null,r=null,h=false;function stop(){clearTimeout(t);cancelAnimationFrame(r);r=null}function loop(){window.scrollBy(0,d*14);r=requestAnimationFrame(loop)}b.addEventListener("pointerdown",function(e){e.preventDefault();h=false;t=setTimeout(function(){h=true;loop()},280)});["pointerup","pointerleave","pointercancel"].forEach(function(ev){b.addEventListener(ev,function(){var was=h;stop();if(ev=="pointerup"&&!was){window.scrollTo({top:d<0?0:document.documentElement.scrollHeight,behavior:"smooth"})}h=false})});b.addEventListener("contextmenu",function(e){e.preventDefault()})})})();</script>
+<style id="cpv-css">
+.cpv-on .biz-hero{display:none}
+.cpv-on .cp-wrap{display:block}
+.cpv-on section.cp{display:none;background:none;border:0;border-radius:0;padding:0}
+.cpv-on section.cp>*{display:none}
+.cpv-on section.cp.cpv-cur{display:block}
+.cpv-on section.cp>img.cpv-page{display:block;width:100%;aspect-ratio:16/9;height:auto}
+.cpv-btn{position:fixed;top:50%;transform:translateY(-50%);z-index:60;width:48px;height:48px;border:0;border-radius:50%;background:#2343D7;color:#fff;font-size:22px;line-height:48px;text-align:center;cursor:pointer;box-shadow:0 4px 12px rgba(35,67,215,.3)}
+.cpv-btn[disabled]{background:#B8BCC6;cursor:default;box-shadow:none}
+.cpv-prev{left:12px}.cpv-next{right:64px}
+.cpv-nav{display:block;width:100%;position:sticky;bottom:0;z-index:55;background:rgba(255,255,255,.96);padding:8px 0;margin-top:16px}
+.cpv-nav ol{list-style:none;margin:0;padding:0 64px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.cpv-nav ol a{display:block;min-width:30px;padding:3px 4px;text-align:center;font-size:12px;border:1px solid #cdd3e6;border-radius:4px;color:#121746;text-decoration:none;background:#fff}
+.cpv-nav ol a[aria-current="page"]{background:#2343D7;border-color:#2343D7;color:#fff;font-weight:700}
+@media(max-width:640px){.cpv-nav{position:static}.cpv-btn{width:38px;height:38px;line-height:38px;font-size:18px}.cpv-prev{left:4px}.cpv-next{right:60px}.cpv-nav ol{padding:0 6px}}
+</style>
+<script id="cpv-js">
+(function(){
+var S=[].slice.call(document.querySelectorAll('section.cp[id^="p"]'));if(S.length<2)return;
+var L={ko:['이전 쪽','다음 쪽','쪽 이동'],en:['Previous page','Next page','Page navigation'],ja:['前のページ','次のページ','ページ移動'],ru:['Предыдущая страница','Следующая страница','Навигация по страницам'],zh:['上一页','下一页','页面导航']};
+var lg=(document.documentElement.lang||'ko').slice(0,2),T=L[lg]||L.ko,N=S.length,cur=0;
+S.forEach(function(s,i){var a=s.querySelector('.cp-img a');if(!a)return;var im=document.createElement('img');im.className='cpv-page';im.alt=(s.querySelector('.cp-title')||{}).textContent||'';im.width=1600;im.height=900;im.dataset.src=a.getAttribute('href');s.appendChild(im)});
+function mk(c,t,x){var b=document.createElement('button');b.type='button';b.className='cpv-btn '+c;b.setAttribute('aria-label',t);b.textContent=x;document.body.appendChild(b);return b}
+var P=mk('cpv-prev',T[0],'‹'),X=mk('cpv-next',T[1],'›');
+var nav=document.createElement('nav');nav.className='cpv-nav';nav.setAttribute('aria-label',T[2]);var ol=document.createElement('ol');
+S.forEach(function(s,i){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+s.id;a.textContent=i+1;a.addEventListener('click',function(e){e.preventDefault();go(i,1)});li.appendChild(a);ol.appendChild(li)});
+nav.appendChild(ol);S[N-1].parentNode.appendChild(nav);var A=ol.querySelectorAll('a');
+function ld(i){if(i<0||i>=N)return;var im=S[i].querySelector('img.cpv-page');if(im&&!im.src)im.src=im.dataset.src}
+function go(i,push){if(i<0||i>=N)return;S[cur].classList.remove('cpv-cur');A[cur].removeAttribute('aria-current');cur=i;S[i].classList.add('cpv-cur');A[i].setAttribute('aria-current','page');P.disabled=i===0;X.disabled=i===N-1;ld(i);ld(i+1);ld(i-1);if(!push)return;if(history.replaceState)history.replaceState(null,'','#'+S[i].id);var r=S[i].getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)S[i].scrollIntoView({block:'start'})}
+P.addEventListener('click',function(){go(cur-1,1)});X.addEventListener('click',function(){go(cur+1,1)});
+document.addEventListener('keydown',function(e){var t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;if(e.key==='ArrowLeft')go(cur-1,1);else if(e.key==='ArrowRight')go(cur+1,1)});
+function fromHash(){var h=location.hash.replace('#','');for(var i=0;i<N;i++)if(S[i].id===h)return i;return -1}
+document.documentElement.classList.add('cpv-on');var h=fromHash();go(h<0?0:h,0);
+addEventListener('hashchange',function(){var i=fromHash();if(i>=0&&i!==cur)go(i,0)});
+})();
+</script>
 </body>
 </html>
