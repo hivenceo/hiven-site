@@ -5,9 +5,9 @@
 .wrap{max-width:1040px;margin:0 auto;padding:0 16px}section{padding:56px 0}.alt{background:var(--bg2)}
 h1{font-size:30px;margin:6px 0}h2{font-size:22px;margin:0 0 18px}.kicker{color:var(--c2);font-weight:700;font-size:13px;letter-spacing:.08em}
 .hero{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center;padding-top:64px;padding-bottom:56px}.hero p{color:var(--sub);margin:4px 0}
-.stats{display:grid;grid-template-columns:1.9fr .8fr 1.15fr 1.45fr;gap:14px;margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
 .hero>*,.stat{min-width:0}.stat{overflow-wrap:anywhere}/* 261204 Opus 5.5: 머리 칸·수치 상자가 긴 낱말로 화면 밖으로 밀리던 것(ru 1366폭 11px 넘침) 막음 */.stat{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}.stat b{display:block;font-size:26px;color:var(--c2)}.stat span{font-size:13px;color:var(--faint)}
-@media(min-width:721px){.stat small.kd{white-space:nowrap}}
+.stat small{white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere}.stat span{display:block;word-break:keep-all}
 .tl{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0 6px}.tl i{display:block}.tl-l{display:flex;justify-content:space-between;font-size:12px;color:var(--faint)}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left}th{color:var(--faint);font-weight:600}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:middle}
 .bars .r{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;margin:8px 0;font-size:14px}.bars .b{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--c1),var(--c2))}
