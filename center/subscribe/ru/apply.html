@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Подписка HIVEN — оформление</title><link rel="stylesheet" href="../subscribe.css"></head><body>
+<header><b>Подписка HIVEN</b><nav><a href="index.html">Выбор бизнес-группы</a><a href="apply.html">Оформить подписку</a><a href="manage.html">Мои подписки</a></nav><span id="mb" class="note"></span></header>
+<main>
+<h1>Оформить подписку</h1>
+<p class="note">Порядок: ① бизнес-группа · тариф → ② согласие → ③ шаги сертификата C-1~C-4 → ④ оплата → ⑤ готово. Следующий шаг открывается только после завершения предыдущего.</p>
+
+<section class="step" id="s1" aria-disabled="true"><h2>① Бизнес-группа · тариф</h2>
+<label>Бизнес-группа <select id="biz"></select></label>
+<label>Тариф <select id="plan"><option value="">Нет источника тарифов (требует проверки)</option></select></label>
+<p><span class="tag ok" id="betaTag">Бесплатно в бете</span> <span class="note">В период бета-версии все функции бесплатны, оплата не производится.</span></p>
+<button id="b1">Далее</button><div class="msg" id="m1"></div></section>
+
+<section class="step" id="s2" aria-disabled="true"><h2>② Согласие</h2>
+<table><thead><tr><th>Согласие</th><th>Обязательно</th><th>Версия</th><th>Время согласия</th></tr></thead><tbody id="cons"></tbody></table>
+<p class="note">Версии текстов условий · уведомлений показываются после подключения источника SC-21 (требует проверки). Время — показание часов этого устройства в момент отметки; основной является запись сервера (PG-01).</p>
+<button id="b2">Далее</button><div class="msg" id="m2"></div></section>
+
+<section class="step" id="s3" aria-disabled="true"><h2>③ Шаги сертификата</h2>
+<p class="note">Виды сертификатов · объём обязательств, требуемые PG, нужно подтвердить (Q-C1 · X-11). До подтверждения базовым является совместный сертификат. HIVEN не получает и не хранит сертификаты · пароли · оригиналы подписей.</p>
+<h3>C-1 Проверка установки программы</h3>
+<p>Проверьте, работает ли на этом ПК программа совместного сертификата (Non-ActiveX). Поставщик · официальный адрес распространения требуют проверки (Q-C2 · X-12); до этого адрес установки не показывается.</p>
+<button id="c1">Проверить установку</button> <button class="sub" id="c1r">Проверить снова</button><div class="msg" id="mc1"></div>
+<h3>C-2 Проверка корневого доверия</h3>
+<p>Сверьте значение SHA-256 сертификата корневого центра сертификации (KISA RootCA), показанного при установке, напрямую с официальным значением, опубликованным Центром управления электронной подписью KISA. Экраны HIVEN не показывают хеш.
+ Официальная публикация: <a href="https://rootca.kisa.or.kr/" target="_blank" rel="noopener noreferrer">rootca.kisa.or.kr</a> <span class="note">(точный адрес страницы публикации требует проверки Q-C3)</span></p>
+<label><input type="checkbox" id="c2ok"> Я сверил(а) с официальным значением и подтверждаю совпадение.</label>
+<button id="c2">Записать проверку</button><div class="msg" id="mc2"></div>
+<h3>C-3 Проверка личности электронной подписью</h3>
+<p>Когда откроется окно организации проверки, выполните в нём: место хранения → выбор сертификата → пароль сертификата → подпись (организация требует проверки X-01). На экранах HIVEN поля пароля нет.</p>
+<button id="c3">Открыть окно проверки</button><div class="msg" id="mc3"></div>
+<h3>C-4 Токен прохождения проверки</h3>
+<table><tbody>
+<tr><th>Способ проверки</th><td id="t_way">Совместный сертификат</td></tr>
+<tr><th>Сверка результата проверки · данных участника</th><td id="t_match">—</td></tr>
+<tr><th>Срок действия токена</th><td id="t_ttl">Требует проверки (Q-C4)</td></tr>
+<tr><th>Объём хранения</th><td>Требует проверки (Q-13 · X-08 · Q-C5)</td></tr>
+</tbody></table>
+<button id="c4">Сверить результат</button><div class="msg" id="mc4"></div></section>
+
+<section class="step" id="s4" aria-disabled="true"><h2>④ Способ · средство оплаты</h2>
+<label><input type="radio" name="way" value="Дебетовая карта"> Дебетовая карта</label>
+<label><input type="radio" name="way" value="Кредитная карта"> Кредитная карта</label>
+<p class="note">Номер карты · срок действия · CVC принимает PG в своём платёжном окне. PG требует проверки (X-09). Сейчас платёжное окно PG «не подключено».</p>
+<button id="b4">Открыть платёжное окно PG</button> <button class="sub" id="b4beta">Бета — оформить без оплаты</button><div class="msg" id="m4"></div></section>
+
+<section class="step" id="s5" aria-disabled="true"><h2>⑤ Готово</h2>
+<table><tbody>
+<tr><th>Бизнес-группа</th><td id="f_biz">—</td></tr>
+<tr><th>Статус подписки</th><td id="f_state">—</td></tr>
+<tr><th>Дата следующей оплаты</th><td id="f_next">—</td></tr>
+<tr><th>Номер подписки</th><td id="f_id">—</td></tr>
+<tr><th>Как отменить</th><td><a href="manage.html">Мои подписки</a>→ «Отменить» (после повторной проверки C-3: отмена запланирована → оставшийся срок сохраняется → истечение)</td></tr>
+</tbody></table></section>
+</main>
+<script src="subscribe.js?v=261204b"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+var st={biz:SUB.qs('biz')||'hicoffer',cons:{},cert:{c1:false,c2:false,c3:false,c4:false},member:null};
+var CONS=[ // customer_form.json 0.2 동의 칸
+ {k:'c_sub',l:'Условия платного сервиса (подписки)',req:true},{k:'c_paid',l:'Условия платного сервиса',req:true},
+ {k:'c_trust',l:'Уведомление о передаче обработки',req:true},{k:'c_abroad',l:'Уведомление о хранении за рубежом',req:true},
+ {k:'c_pg',l:'Согласие на передачу PG (третьему лицу)',req:!SUB.BETA,beta:'В бете не запрашивается, так как данные PG не передаются'}];
+function open(id){$(id).removeAttribute('aria-disabled');}
+SUB.requireMember(SUB.qs('biz')||'hicoffer', function(m){
+ st.member=m; SUB.memberBar($('mb'),m);
+ if(m.linked) open('s1'); else {$('s1').insertAdjacentHTML('beforebegin','<p class="msg wa">Оформление подписки начинается после входа в единый аккаунт (сеанс не подключён).</p>');}
+ $('biz').innerHTML=SUB.BIZ.map(function(b){return '<option value="'+b.id+'"'+(b.open?'':' disabled')+(b.id===st.biz?' selected':'')+'>'+SUB.esc(b.name)+(b.open?'':' (в подготовке)')+'</option>';}).join('');
+ $('cons').innerHTML=CONS.map(function(c){return '<tr><td><label><input type="checkbox" data-k="'+c.k+'"'+(c.req||!c.beta?'':' disabled')+'> '+SUB.esc(c.l)+'</label>'+(c.beta&&!c.req?'<div class="note">'+c.beta+'</div>':'')+'</td><td>'+(c.req?'Обязательно':'Не в бете')+'</td><td>Требует проверки</td><td id="t_'+c.k+'">—</td></tr>';}).join('');
+ $('cons').addEventListener('change',function(e){var k=e.target.dataset.k;if(!k)return;st.cons[k]=e.target.checked?new Date().toISOString():null;$('t_'+k).textContent=st.cons[k]?st.cons[k].replace('T',' ').slice(0,19)+'Z':'—';});
+});
+$('b1').onclick=function(){var b=SUB.bizOf($('biz').value);if(!b||!b.open){$('m1').className='msg no';$('m1').textContent='Эта бизнес-группа недоступна для подписки.';return;}st.biz=b.id;open('s2');$('m1').className='msg ok';$('m1').textContent=b.name+' Необязательно';};
+$('b2').onclick=function(){var miss=CONS.filter(function(c){return c.req&&!st.cons[c.k];});if(miss.length){$('m2').className='msg no';$('m2').textContent='Обязательные согласия: '+miss.map(function(c){return c.l;}).join(', ');return;}open('s3');if(SUB.BETA)open('s4');$('m2').className='msg ok';$('m2').textContent='Согласие получено';};
+function c1(){SUB.API.certCheck({step:'C-1'}).then(function(r){st.cert.c1=!!r.ok;SUB.say($('mc1'),r,'Установлено');});}
+$('c1').onclick=c1;$('c1r').onclick=c1;
+$('c2').onclick=function(){if(!$('c2ok').checked){$('mc2').className='msg no';$('mc2').textContent='Отметьте подтверждение сверки.';return;}SUB.API.certCheck({step:'C-2',root_user_confirmed:true}).then(function(r){st.cert.c2=!!r.ok;SUB.say($('mc2'),r,'Проверка корневого доверия записана');});};
+$('c3').onclick=function(){if(!st.cert.c1||!st.cert.c2){$('mc3').className='msg no';$('mc3').textContent='Сначала C-1 · C-2.';return;}SUB.API.certVerify({purpose:'subscribe',biz:st.biz}).then(function(r){st.cert.c3=!!r.ok;SUB.say($('mc3'),r,'Подпись проверена');});};
+$('c4').onclick=function(){if(!st.cert.c3){$('mc4').className='msg no';$('mc4').textContent='Сначала C-3.';return;}SUB.API.certResult({member_id:st.member&&st.member.member_id}).then(function(r){st.cert.c4=!!r.ok;$('t_match').textContent=r.ok?'Совпадает':(r.state||'Не совпадает');if(r.ok&&r.ttl)$('t_ttl').textContent=r.ttl;SUB.say($('mc4'),r,'Проверка пройдена');if(r.ok)open('s4');});};
+if(SUB.BETA){$('b4').disabled=true;} // 베타는 인증서 단계 · 결제 없이 신청 기록(설계안 2-5: 계약 전 C-1~C-4 501)
+function way(){var w=document.querySelector('input[name=way]:checked');return w?w.value:null;}
+$('b4').onclick=function(){if(!way()){$('m4').className='msg no';$('m4').textContent='Выберите способ оплаты.';return;}
+ SUB.API.certToPay({biz:st.biz}).then(function(r){if(!r.ok){SUB.say($('m4'),r);return;}SUB.API.checkout({biz:st.biz,pay_way:way()}).then(function(p){SUB.say($('m4'),p,'Вызов платёжного окна PG');});});};
+$('b4beta').onclick=function(){
+ SUB.API.subApply({biz:st.biz,plan:$('plan').value||null,consents:st.cons,beta:true}).then(function(r){
+  SUB.say($('m4'),r,'Заявка записана');open('s5');
+  $('f_biz').textContent=(SUB.bizOf(st.biz)||{}).name||'';
+  $('f_state').textContent=r.ok?(r.state||'Бесплатно в бете'):'Не подключено — не записано ('+r.api+')';
+  $('f_next').textContent=SUB.BETA?'Нет (бесплатно в бете)':(r.next_pay||'—');
+  $('f_id').textContent=r.sub_id||'—';
+ });};
+})();
+</script></body></html>

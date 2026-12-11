@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIVEN订阅 — 选择业务群</title><link rel="stylesheet" href="../subscribe.css"></head><body>
+<header><b>HIVEN订阅</b><nav><a href="index.html">选择业务群</a><a href="apply.html">申请订阅</a><a href="manage.html">我的订阅</a></nav><span id="mb" class="note"></span></header>
+<main>
+<h1>业务群订阅</h1>
+<p class="note">订阅按业务群叠加在统一会员(会员唯一账号)之上。一个会员可订阅多个业务群。</p>
+<div class="cards" id="cards"></div>
+<h2>免费与订阅的区别 (Hi Coffer)</h2>
+<table><thead><tr><th>类别</th><th>免费(统一会员)</th><th>付费服务(订阅)</th></tr></thead><tbody>
+<tr><td>账户</td><td>统一会员唯一账号</td><td>同一账号 + 业务群订阅</td></tr>
+<tr><td>功能</td><td>基本服务</td><td>基本 + 应用分类体系(Hi DAM) · 4种附加服务 · 同步/镜像 · 数字保险箱 · 恢复(还原) · 添加设备</td></tr>
+<tr><td>注册 · 转换认证</td><td>账号 · 密码(证书登录可选)</td><td>证书步骤 C-1~C-4 必须(PG要求的种类需确认)</td></tr>
+<tr><td>支付</td><td>无</td><td>支付方式 · 介质(借记卡/信用卡) → PG支付窗口(卡号由PG公司接收)</td></tr>
+<tr><td>向PG公司提供</td><td>无</td><td>同意向PG第三方提供后提供,可查看项目 · 时间记录</td></tr>
+<tr><td>费用</td><td>免费</td><td>无费用 · 商品来源(需确认) — <b>测试版期间所有功能免费</b></td></tr>
+</tbody></table>
+<p class="note">依据:统一会员管理(SSO)设计案 2.5 第1章 · 2-3 · 2-5。功能行以 Hi Coffer 为准,其他业务群准备中。</p>
+</main>
+<script src="subscribe.js?v=261204b"></script>
+<script>
+SUB.requireMember(SUB.qs('biz')||'hicoffer', function(m){
+ SUB.memberBar(document.getElementById('mb'), m);
+ document.getElementById('cards').innerHTML = SUB.BIZ.map(function(b){
+  return '<div class="card'+(b.open?'':' off')+'"><h3>'+SUB.esc(b.name)+'</h3>'+
+   (b.open?'<span class="tag ok">测试版免费</span><p><a href="apply.html?biz='+b.id+'">申请订阅</a></p>'
+          :'<span class="tag wa">准备中</span>')+'</div>';
+ }).join('');
+});
+</script></body></html>

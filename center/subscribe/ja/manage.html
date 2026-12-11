@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIVEN購読 — マイ購読</title><link rel="stylesheet" href="../subscribe.css"></head><body>
+<header><b>HIVEN購読</b><nav><a href="index.html">事業群の選択</a><a href="apply.html">購読申込</a><a href="manage.html">マイ購読</a></nav><span id="mb" class="note"></span></header>
+<main>
+<h1>マイ購読</h1>
+<h2>事業群ごとの状態</h2>
+<table><thead><tr><th>事業群</th><th>状態</th><th>開始</th><th>次回決済日・満了</th><th>操作</th></tr></thead><tbody id="subs"><tr><td colspan="5">読み込み中</td></tr></tbody></table>
+<p class="note">状態: 申込・決済待ち・有効・解約予定・満了・ベータ無償。決済手段の変更と解約はログイン中でも C-3 電子署名の再認証を経ます。</p>
+<div class="msg" id="mAct"></div>
+<h2>決済履歴</h2>
+<table><thead><tr><th>時刻</th><th>事業群</th><th>決済方式</th><th>金額</th><th>PG識別値(マスク)</th><th>結果</th></tr></thead><tbody id="pays"><tr><td colspan="6">読み込み中</td></tr></tbody></table>
+<h2>PG社と共有した項目・時刻</h2>
+<table><thead><tr><th>時刻</th><th>受け取り先</th><th>項目</th><th>根拠となる同意(版)</th></tr></thead><tbody id="share"><tr><td colspan="4">読み込み中</td></tr></tbody></table>
+<p class="note">カード番号・口座・証明書・暗号・署名の原文はHIVENが保持しないため表示しません。</p>
+</main>
+<script src="subscribe.js?v=261204b"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+function empty(id,n,r){$(id).innerHTML='<tr><td colspan="'+n+'">'+(r.state==='未連携'?'未連携 ('+SUB.esc(r.api)+')':'記録なし')+'</td></tr>';}
+function reauth(kind, biz, then){ // 민감 조작 C-3 재인증(설계안 2-5)
+ SUB.API.certVerify({purpose:kind,biz:biz,reauth:true}).then(function(r){if(!r.ok){SUB.say($('mAct'),r);return;}then();});
+}
+function act(e){var b=e.target.dataset;if(!b.act)return;
+ if(b.act==='cancel'){ if(!confirm('解約すると残り期間まで維持された後に満了します。C-3 再認証で進めます。'))return;
+  reauth('cancel',b.biz,function(){SUB.API.subCancel({sub_id:b.id}).then(function(r){SUB.say($('mAct'),r,'解約予定に変更');load();});});}
+ if(b.act==='media'){ reauth('pay_change',b.biz,function(){SUB.API.billingDel({sub_id:b.id}).then(function(r){SUB.say($('mAct'),r,'既存の決済手段を削除 — 新しい決済手段はPG決済ウィンドウで登録');});});}
+}
+function load(){
+ SUB.API.subList().then(function(r){
+  if(!r.ok||!r.items||!r.items.length){empty('subs',5,r);return;}
+  $('subs').innerHTML=r.items.map(function(s){var b=SUB.bizOf(s.biz)||{name:s.biz};
+   var live=['有効','ベータ無償','決済待ち'].indexOf(s.state)>=0;
+   return '<tr><td>'+SUB.esc(b.name)+'</td><td>'+SUB.esc(s.state)+'</td><td>'+SUB.esc(s.start||'—')+'</td><td>'+SUB.esc(s.next_pay||s.expire||'—')+'</td><td>'+
+    (live?'<button class="sub" data-act="media" data-id="'+SUB.esc(s.sub_id)+'" data-biz="'+SUB.esc(s.biz)+'"'+(s.state==='ベータ無償'?' disabled title="ベータは決済なし"':'')+'>決済手段の変更</button> <button class="sub" data-act="cancel" data-id="'+SUB.esc(s.sub_id)+'" data-biz="'+SUB.esc(s.biz)+'">解約</button>':'')+'</td></tr>';}).join('');
+ });
+ SUB.API.payHist().then(function(r){
+  if(!r.ok||!r.items||!r.items.length){empty('pays',6,r);return;}
+  $('pays').innerHTML=r.items.map(function(p){return '<tr><td>'+SUB.esc(p.at)+'</td><td>'+SUB.esc(p.biz)+'</td><td>'+SUB.esc(p.pay_way)+'</td><td>'+SUB.esc(p.amount)+'</td><td>'+SUB.esc(SUB.mask(p.pg_ref))+'</td><td>'+SUB.esc(p.result)+'</td></tr>';}).join('');
+ });
+ SUB.API.shareLog().then(function(r){
+  if(!r.ok||!r.items||!r.items.length){empty('share',4,r);return;}
+  $('share').innerHTML=r.items.map(function(x){return '<tr><td>'+SUB.esc(x.at)+'</td><td>'+SUB.esc(x.to)+'</td><td>'+SUB.esc((x.fields||[]).join(', '))+'</td><td>'+SUB.esc(x.consent_ver||'—')+'</td></tr>';}).join('');
+ });
+}
+$('subs').addEventListener('click',act);
+SUB.requireMember(SUB.qs('biz')||'hicoffer',function(m){SUB.memberBar($('mb'),m);load();});
+})();
+</script></body></html>

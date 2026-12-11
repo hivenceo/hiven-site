@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIVEN统一会员注册</title><link rel="stylesheet" href="../sso.css"></head><body>
+<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN统一会员</a><span class="sess"><span id="sess">未登录</span> <button class="btn ghost" id="ext" type="button">延长</button> · <a href="mypage.html" data-keep-svc>我的主页</a></span></header>
+<main><div class="card">
+<h1>统一会员注册</h1><p class="off" data-closed></p>
+<div class="svc" data-svc hidden></div>
+<ol class="steps" id="steps"><li>1 类型</li><li>2 条款</li><li>3 认证</li><li>4 信息</li><li>5 服务连接</li><li>6 完成</li></ol>
+<p class="help" id="prog">1/6</p> <!-- SA-30 가입 진행 상태 -->
+
+<section data-step="1"><h2>会员类型</h2>
+<div class="chk"><input type="radio" name="mtype" id="mInd" value="个人" checked><label for="mInd">个人</label></div>
+<div class="chk"><input type="radio" name="mtype" id="mCorp" value="기업" disabled><label for="mCorp">企业(B2B · B2G) — 单独套餐,目前不受理</label></div>
+<p class="notice">会员是HIVEN 8个业务群通用的统一会员(含免费基本服务)。订阅(付费服务)需在注册后于"订阅管理(单独画面)"另行申请。</p>
+<p class="help">使用对象:年满19周岁(SF-03 · 代表 12-11 14:44 决定 X-5)</p></section>
+
+<section data-step="2" hidden><h2>同意条款</h2>
+<div class="chk"><input type="checkbox" id="cAll"><label for="cAll"><b>全部同意</b></label></div>
+<div class="chk"><input type="checkbox" class="c" id="cTos" data-kind="tos"><label for="cTos">我同意使用条款 <span class="tag req">必填</span></label> <a href="https://hiven.center/zh/policies.html" target="_blank">查看全文</a></div>
+<p class="help">版本号: <span data-ver="tos">待判定(Fable)</span> · 同意时间: <span data-at="tos">—</span></p>
+<div class="chk"><input type="checkbox" class="c" id="cPi" data-kind="pi"><label for="cPi">我同意收集和使用个人信息 <span class="tag req">必填</span></label> <a href="https://hiven.center/zh/policies.html" target="_blank">查看全文</a></div>
+<p class="help">版本号: <span data-ver="pi">待判定(Fable)</span> · 同意时间: <span data-at="pi">—</span></p>
+<table class="t"><tr><th>项目</th><th>目的</th><th>保存期限</th></tr>
+<tr><td>电子邮箱</td><td>账户区分 · 本人确认 · 必要通知</td><td>注销后立即(5日内)销毁</td></tr>
+<tr><td>密码(转换值)</td><td>本人确认</td><td>同上,不保存原文</td></tr>
+<tr><td>确认年满19周岁</td><td>确认使用对象</td><td>同上</td></tr>
+<tr><td>注册设备标识 · 名称、注册时间 · 应用版本 · 操作系统</td><td>设备区分 · 注册记录 · 支持</td><td>同上</td></tr>
+<tr><td>访问地址(IP) · 国家</td><td>防止不正当注册 · 确认服务地区</td><td>3个月后自动删除</td></tr></table>
+<p class="help">不收集:居民登记号 · 出生日期 · 电话号码 · 地址 · 卡号 · 账号 · 文件 · 保险箱内容 · 保险箱密钥 · 恢复二维码 (SF-90~92)</p></section>
+
+<section data-step="3" hidden><h2>本人确认(测试版:邮件确认)</h2>
+<label class="f" for="email">电子邮箱 <span class="tag req">必填</span></label><input type="email" id="email" autocomplete="email">
+<p class="help">账户区分 · 本人确认 · 必要通知(SF-01)。打开确认邮件中的地址即完成注册(SA-02 · MS-01)。</p>
+<p class="help">五种外部实名认证(共同 · 金融 · 简易 · 手机 · i-PIN)在商用 · 机构签约之后 <span class="hold">准备中</span></p></section>
+
+<section data-step="4" hidden><h2>填写信息</h2>
+<label class="f" for="pw1">密码 <span class="tag req">必填</span></label><input type="password" id="pw1" placeholder="密码(10个字符以上)" autocomplete="new-password">
+<p class="help">10个字符以上,仅保存不可还原的转换值(SF-02) <span class="hold">待判定(Fable)</span> 设计案 2.5 · 示例为8~20个字符组合</p>
+<label class="f" for="pw2">确认密码 <span class="tag req">必填</span></label><input type="password" id="pw2" autocomplete="new-password">
+<label class="f">确认年满19周岁 <span class="tag req">必填</span></label>
+<div class="chk"><input type="checkbox" id="age19"><label for="age19">我已年满19周岁</label></div><p class="help">不收集出生日期(SF-03)</p>
+<label class="f" for="nick">称呼 <span class="tag opt">选填</span></label><input type="text" id="nick" maxlength="20"><p class="help">通知中的称呼,20个字符以内(SF-09)</p>
+<label class="f">接收通知邮件 <span class="tag opt">选填</span></label>
+<div class="chk"><input type="checkbox" id="mail"><label for="mail">我接收通知邮件</label></div><p class="help">默认关闭,撤回同意后立即停止(SF-10)</p>
+<label class="f">注册设备标识 · 名称 <span class="tag auto">自动</span></label><p class="help">应用生成的值(SF-06)</p>
+<label class="f">注册时间 · 应用版本 · 操作系统 <span class="tag auto">自动</span></label><p class="help">由应用附加(SF-07)</p>
+<label class="f">访问地址(IP) · 国家 <span class="tag auto">自动</span></label><p class="help">由服务器附加,3个月后删除(SF-08)</p>
+<label class="f">类别(测试版 · 商用) <span class="tag auto">自动</span></label><p class="help">取决于应用版本(SF-11)</p>
+<p class="help">姓名 · 手机不在方针表中,因此不是测试版注册项目(标准 1.0 第2章) <span class="hold">待判定(Fable)</span> 设计案 2.5中为必填</p></section>
+
+<section data-step="5" hidden><h2>服务连接</h2>
+<p class="help">选择要使用的业务群。之后可在我的主页中添加或断开(SA-23 · SA-24)。选择 Hi Silver 后将进入指定人连接步骤。</p>
+<div id="bizList"></div></section>
+
+<section data-step="6" hidden><h2>注册完成</h2>
+<div class="done6 notice"><p>电子邮箱: <span id="dEmail">—</span></p><p>唯一账号: <span id="dId">由服务器发放(12位) — 注册服务器开放前</span></p><p>称呼: <span id="dNick">—</span></p><p>注册时间: <span id="dAt">服务器记录 — 注册服务器开放前</span></p><p>会员注册已完成</p><p>* 测试版期间所有功能免费提供。</p></div>
+<p class="help" id="jmsg" hidden></p><a class="btn" href="login.html" data-keep-svc>登录</a></section>
+
+<p class="help" id="stepMsg" hidden></p>
+<div style="margin-top:20px"><button class="btn ghost" type="button" id="prev" disabled>上一步</button> <button class="btn" type="button" id="next">下一步</button></div>
+</div></main>
+<script src="sso.js?v=261204b"></script>
+<script>
+(function(){
+var step=1, secs=document.querySelectorAll('section[data-step]'), lis=document.querySelectorAll('#steps li'), consentAt={};
+var box=document.getElementById('bizList');
+SSO.BIZ.forEach(function(b,i){ var d=document.createElement('div'); d.className='chk'; d.innerHTML='<input type="checkbox" id="biz'+i+'" value="'+b+'"><label for="biz'+i+'">'+b+'</label>'; box.appendChild(d); });
+var s=SSO.svc(); if(s){ box.querySelectorAll('input').forEach(function(c){ if(c.value===s.name) c.checked=true; }); }
+function now(){ return new Date().toISOString(); }
+document.querySelectorAll('.c').forEach(function(c){ c.addEventListener('change',function(){ var k=c.dataset.kind; consentAt[k]=c.checked?now():null; document.querySelector('[data-at="'+k+'"]').textContent=consentAt[k]||'—'; }); });
+document.getElementById('cAll').addEventListener('change',function(e){ document.querySelectorAll('.c').forEach(function(c){ c.checked=e.target.checked; c.dispatchEvent(new Event('change')); }); });
+function show(){ secs.forEach(function(x){ x.hidden=+x.dataset.step!==step; }); lis.forEach(function(l,i){ l.className=i<step?'on':''; });
+  document.getElementById('prog').textContent=step+'/6'; document.getElementById('prev').disabled=step===1||step===6; document.getElementById('next').hidden=step===6; }
+function check(){ var e=SSO.t('needAll');
+  if(step===2 && !(document.getElementById('cTos').checked&&document.getElementById('cPi').checked)) return e;
+  if(step===3 && !SSO.isEmail(document.getElementById('email').value)) return SSO.t('emailBad');
+  if(step===4){ var a=document.getElementById('pw1').value; if(!SSO.pwOk(a)) return SSO.t('pwShort'); if(a!==document.getElementById('pw2').value) return SSO.t('pwMismatch'); if(!document.getElementById('age19').checked) return SSO.t('age19'); }
+  return ''; }
+document.getElementById('next').addEventListener('click',function(){ var m=document.getElementById('stepMsg'), err=check(); SSO.msg(m,err); if(err) return;
+  if(step===5){ var biz=[].map.call(box.querySelectorAll('input:checked'),function(c){return c.value;});
+    var body={email:document.getElementById('email').value,password:document.getElementById('pw1').value,age19:true,
+      consent:{tos:{at:consentAt.tos},pi:{at:consentAt.pi},mail:document.getElementById('mail').checked},name:document.getElementById('nick').value||undefined,links:biz,svc:(SSO.svc()||{}).id};
+    SSO.call('signup',body).then(function(r){ document.getElementById('dEmail').textContent=body.email; document.getElementById('dNick').textContent=body.name||'—';
+      if(!r.closed&&r.member_id){ document.getElementById('dId').textContent=r.member_id; document.getElementById('dAt').textContent=r.joined_at||''; }
+      SSO.msg(document.getElementById('jmsg'),r.closed?r.sa+' · '+r.msg:''); step=6; show(); });
+    return; }
+  step++; show(); });
+document.getElementById('prev').addEventListener('click',function(){ if(step>1){ step--; show(); } });
+document.getElementById('ext').addEventListener('click',function(){ SSO.call('extend').then(function(){ SSO.session(document.getElementById('sess')); }); });
+show();
+})();
+</script></body></html>

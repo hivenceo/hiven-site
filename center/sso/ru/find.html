@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIVEN — восстановление ID · пароля</title><link rel="stylesheet" href="../sso.css"></head><body>
+<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN — единый аккаунт</a><span class="sess"><span id="sess">Вход не выполнен</span> <button class="btn ghost" id="ext" type="button">Продлить</button> · <a href="mypage.html" data-keep-svc>Мой кабинет</a></span></header>
+<main>
+<div class="card" id="id"><h1>Найти ID</h1><p class="off" data-closed></p>
+<p class="help">Инструкция отправляется на адрес e-mail, указанный при регистрации. ID на экране не показывается (SA-14). В коммерческой версии поиск возможен и по результату подтверждения личности.</p>
+<label class="f" for="fidEmail">Адрес e-mail</label><input type="email" id="fidEmail">
+<p class="help" id="fidMsg" hidden></p><button class="btn" type="button" id="fidBtn">Получить письмо</button></div>
+<div class="card" id="pw"><h1>Восстановить пароль</h1>
+<p class="help">Ссылка для сброса отправляется на e-mail (SA-15 · письмо MS-02). Откройте её и задайте новый пароль (SA-16).</p>
+<label class="f" for="fpwEmail">Адрес e-mail</label><input type="email" id="fpwEmail">
+<p class="help" id="fpwMsg" hidden></p><button class="btn" type="button" id="fpwBtn">Получить письмо для сброса</button>
+<div id="resetBox" hidden><label class="f" for="np1">Новый пароль <span class="tag req">Обязательно</span></label><input type="password" id="np1" placeholder="Не менее 10 символов">
+<p class="help">Не менее 10 символов (SF-02 · Стандарт 1.0) <span class="hold">Ожидает решения (Fable)</span> В проекте 2.5 — 8–20 символов</p>
+<label class="f" for="np2">Повторите новый пароль</label><input type="password" id="np2">
+<p class="help" id="npMsg" hidden></p><button class="btn" type="button" id="npBtn">Сменить пароль</button></div></div>
+<div class="links"><a href="login.html" data-keep-svc>К входу</a></div>
+</main><script src="sso.js?v=261204b"></script>
+<script>
+(function(){
+function go(btn,inp,api,msg){ document.getElementById(btn).addEventListener('click',function(){ var v=document.getElementById(inp).value, m=document.getElementById(msg);
+  if(!SSO.isEmail(v)){ SSO.msg(m,SSO.t('emailBad')); return; } SSO.call(api,{email:v}).then(function(r){ SSO.msg(m,r.sa+' · '+(r.msg||'')); }); }); }
+go('fidBtn','fidEmail','findId','fidMsg'); go('fpwBtn','fpwEmail','pwReset','fpwMsg');
+var t=new URLSearchParams(location.search).get('t'); if(t) document.getElementById('resetBox').hidden=false;
+document.getElementById('npBtn').addEventListener('click',function(){ var a=document.getElementById('np1').value,b=document.getElementById('np2').value,m=document.getElementById('npMsg');
+  if(!SSO.pwOk(a)){ SSO.msg(m,SSO.t('pwShort')); return; } if(a!==b){ SSO.msg(m,SSO.t('pwMismatch')); return; }
+  SSO.call('pwConfirm',{t:t,new_password:a}).then(function(r){ SSO.msg(m,r.sa+' · '+(r.msg||'')); }); });
+})();
+</script></body></html>

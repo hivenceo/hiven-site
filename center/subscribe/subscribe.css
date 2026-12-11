@@ -1,0 +1,17 @@
+/* HIVEN 구독(고객) 화면 공통 0.1 — Opus 5.5, 대표님 2026-12-04 16:05 지시 */
+:root{--fg:#1b1f24;--mut:#5b6470;--bd:#d6dbe1;--bg:#f6f7f9;--ac:#0b5cad;--ok:#1d7a3a;--wa:#a15c00;--no:#b3261e}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,"Malgun Gothic",sans-serif;color:var(--fg);background:var(--bg)}
+header{background:#fff;border-bottom:1px solid var(--bd);padding:12px 20px;display:flex;gap:16px;align-items:center}
+header b{font-size:17px}header nav a{margin-right:12px;color:var(--ac);text-decoration:none}
+main{max-width:960px;margin:20px auto;padding:0 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:14px}
+.card.off{opacity:.55}.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;border:1px solid currentColor}
+.tag.ok{color:var(--ok)}.tag.wa{color:var(--wa)}.tag.no{color:var(--no)}
+table{width:100%;border-collapse:collapse;background:#fff;margin:8px 0}th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}th{background:#eef1f4}
+section.step{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:14px;margin:12px 0}
+section.step[aria-disabled=true]{opacity:.5;pointer-events:none}
+button{font:inherit;padding:6px 14px;border:1px solid var(--ac);background:var(--ac);color:#fff;border-radius:6px;cursor:pointer}
+button.sub{background:#fff;color:var(--ac)}button:disabled{opacity:.5;cursor:not-allowed}
+.msg{margin-top:8px;font-size:14px}.msg.no{color:var(--no)}.msg.ok{color:var(--ok)}.msg.wa{color:var(--wa)}
+.note{color:var(--mut);font-size:13px}label{display:block;margin:4px 0}

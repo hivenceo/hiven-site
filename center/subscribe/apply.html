@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIVEN 구독 — 구독 신청</title><link rel="stylesheet" href="subscribe.css"></head><body>
+<header><b>HIVEN 구독</b><nav><a href="index.html">사업군 선택</a><a href="apply.html">구독 신청</a><a href="manage.html">내 구독</a></nav><span id="mb" class="note"></span></header>
+<main>
+<h1>구독 신청</h1>
+<p class="note">순서: ① 사업군 · 요금제 → ② 동의 → ③ 인증서 단계 C-1~C-4 → ④ 결제 → ⑤ 완료. 앞 단계가 끝나야 다음 단계가 열립니다.</p>
+
+<section class="step" id="s1" aria-disabled="true"><h2>① 사업군 · 요금제</h2>
+<label>사업군 <select id="biz"></select></label>
+<label>요금제 <select id="plan"><option value="">요금제 원천 없음(확인 필요)</option></select></label>
+<p><span class="tag ok" id="betaTag">베타 무상</span> <span class="note">베타 기간에는 모든 기능이 무상으로 제공되며 결제하지 않습니다.</span></p>
+<button id="b1">다음</button><div class="msg" id="m1"></div></section>
+
+<section class="step" id="s2" aria-disabled="true"><h2>② 동의</h2>
+<table><thead><tr><th>동의</th><th>필수</th><th>판 번호</th><th>동의 시각</th></tr></thead><tbody id="cons"></tbody></table>
+<p class="note">약관 · 안내 본문 판 번호는 SC-21 원천 연결 뒤 표시(확인 필요). 시각은 동의 체크 순간 이 기기 시계 값이며 서버(PG-01) 기록이 정본입니다.</p>
+<button id="b2">다음</button><div class="msg" id="m2"></div></section>
+
+<section class="step" id="s3" aria-disabled="true"><h2>③ 인증서 단계</h2>
+<p class="note">PG사가 요구하는 인증서 종류 · 의무 범위는 확인 필요(Q-C1 · X-11). 확인 전 기준은 공동인증서입니다. 인증서 · 암호 · 서명 원문은 HIVEN이 받거나 저장하지 않습니다.</p>
+<h3>C-1 프로그램 설치 확인</h3>
+<p>이 PC에서 공동인증서 프로그램(Non-ActiveX)이 동작하는지 확인합니다. 제공 기관 · 공식 배포 주소는 확인 필요(Q-C2 · X-12)로, 확인 전에는 설치 주소를 표시하지 않습니다.</p>
+<button id="c1">설치 확인</button> <button class="sub" id="c1r">다시 확인</button><div class="msg" id="mc1"></div>
+<h3>C-2 루트 신뢰 확인</h3>
+<p>설치 중 보이는 최상위 인증기관(KISA RootCA) 인증서의 SHA-256 값을 KISA 전자서명인증관리센터 공식 게시값과 직접 대조하십시오. HIVEN 화면은 해시 값을 적지 않습니다.
+ 공식 게시처: <a href="https://rootca.kisa.or.kr/" target="_blank" rel="noopener noreferrer">rootca.kisa.or.kr</a> <span class="note">(정확한 게시 쪽 주소 확인 필요 Q-C3)</span></p>
+<label><input type="checkbox" id="c2ok"> 공식 게시값과 대조해 일치함을 확인했습니다.</label>
+<button id="c2">확인 기록</button><div class="msg" id="mc2"></div>
+<h3>C-3 전자서명 본인인증</h3>
+<p>본인확인 기관 창이 열리면 그 창에서 저장 위치 → 인증서 선택 → 인증서 암호 → 서명을 진행합니다(기관 확인 필요 X-01). HIVEN 화면에는 암호 칸이 없습니다.</p>
+<button id="c3">본인인증 창 열기</button><div class="msg" id="mc3"></div>
+<h3>C-4 인증 통과 표</h3>
+<table><tbody>
+<tr><th>인증 수단</th><td id="t_way">공동인증서</td></tr>
+<tr><th>본인확인 결과 · 회원 정보 대조</th><td id="t_match">—</td></tr>
+<tr><th>인증 통과 표 유효 시간</th><td id="t_ttl">확인 필요(Q-C4)</td></tr>
+<tr><th>저장 범위</th><td>확인 필요(Q-13 · X-08 · Q-C5)</td></tr>
+</tbody></table>
+<button id="c4">결과 대조</button><div class="msg" id="mc4"></div></section>
+
+<section class="step" id="s4" aria-disabled="true"><h2>④ 결제 방식 · 매체</h2>
+<label><input type="radio" name="way" value="체크카드"> 체크카드</label>
+<label><input type="radio" name="way" value="신용카드"> 신용카드</label>
+<p class="note">카드 번호 · 유효기간 · CVC는 PG사 결제창에서 PG사가 받습니다. PG사는 확인 필요(X-09). 지금 PG 결제창은 「미연동」입니다.</p>
+<button id="b4">PG 결제창 열기</button> <button class="sub" id="b4beta">베타 — 결제 건너뛰고 신청</button><div class="msg" id="m4"></div></section>
+
+<section class="step" id="s5" aria-disabled="true"><h2>⑤ 완료</h2>
+<table><tbody>
+<tr><th>사업군</th><td id="f_biz">—</td></tr>
+<tr><th>구독 상태</th><td id="f_state">—</td></tr>
+<tr><th>다음 결제일</th><td id="f_next">—</td></tr>
+<tr><th>구독 건 번호</th><td id="f_id">—</td></tr>
+<tr><th>해지 방법</th><td><a href="manage.html">내 구독</a>에서 「해지」(C-3 재인증 뒤 해지 예정 → 남은 기간 유지 → 만료)</td></tr>
+</tbody></table></section>
+</main>
+<script src="subscribe.js?v=261204b"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+var st={biz:SUB.qs('biz')||'hicoffer',cons:{},cert:{c1:false,c2:false,c3:false,c4:false},member:null};
+var CONS=[ // customer_form.json 0.2 동의 칸
+ {k:'c_sub',l:'유료서비스(구독) 약관',req:true},{k:'c_paid',l:'유료서비스 약관',req:true},
+ {k:'c_trust',l:'처리 위탁 안내',req:true},{k:'c_abroad',l:'국외 보관 안내',req:true},
+ {k:'c_pg',l:'PG사 제3자 제공 동의',req:!SUB.BETA,beta:'베타는 PG로 넘기지 않아 받지 않음'}];
+function open(id){$(id).removeAttribute('aria-disabled');}
+SUB.requireMember(SUB.qs('biz')||'hicoffer', function(m){
+ st.member=m; SUB.memberBar($('mb'),m);
+ if(m.linked) open('s1'); else {$('s1').insertAdjacentHTML('beforebegin','<p class="msg wa">통합회원 로그인 뒤에 구독 절차가 시작됩니다(세션 미연동).</p>');}
+ $('biz').innerHTML=SUB.BIZ.map(function(b){return '<option value="'+b.id+'"'+(b.open?'':' disabled')+(b.id===st.biz?' selected':'')+'>'+SUB.esc(b.name)+(b.open?'':' (준비 중)')+'</option>';}).join('');
+ $('cons').innerHTML=CONS.map(function(c){return '<tr><td><label><input type="checkbox" data-k="'+c.k+'"'+(c.req||!c.beta?'':' disabled')+'> '+SUB.esc(c.l)+'</label>'+(c.beta&&!c.req?'<div class="note">'+c.beta+'</div>':'')+'</td><td>'+(c.req?'필수':'베타 제외')+'</td><td>확인 필요</td><td id="t_'+c.k+'">—</td></tr>';}).join('');
+ $('cons').addEventListener('change',function(e){var k=e.target.dataset.k;if(!k)return;st.cons[k]=e.target.checked?new Date().toISOString():null;$('t_'+k).textContent=st.cons[k]?st.cons[k].replace('T',' ').slice(0,19)+'Z':'—';});
+});
+$('b1').onclick=function(){var b=SUB.bizOf($('biz').value);if(!b||!b.open){$('m1').className='msg no';$('m1').textContent='구독 가능한 사업군이 아닙니다.';return;}st.biz=b.id;open('s2');$('m1').className='msg ok';$('m1').textContent=b.name+' 선택';};
+$('b2').onclick=function(){var miss=CONS.filter(function(c){return c.req&&!st.cons[c.k];});if(miss.length){$('m2').className='msg no';$('m2').textContent='필수 동의: '+miss.map(function(c){return c.l;}).join(', ');return;}open('s3');if(SUB.BETA)open('s4');$('m2').className='msg ok';$('m2').textContent='동의 완료';};
+function c1(){SUB.API.certCheck({step:'C-1'}).then(function(r){st.cert.c1=!!r.ok;SUB.say($('mc1'),r,'설치됨');});}
+$('c1').onclick=c1;$('c1r').onclick=c1;
+$('c2').onclick=function(){if(!$('c2ok').checked){$('mc2').className='msg no';$('mc2').textContent='대조 확인에 체크하십시오.';return;}SUB.API.certCheck({step:'C-2',root_user_confirmed:true}).then(function(r){st.cert.c2=!!r.ok;SUB.say($('mc2'),r,'루트 신뢰 확인 기록됨');});};
+$('c3').onclick=function(){if(!st.cert.c1||!st.cert.c2){$('mc3').className='msg no';$('mc3').textContent='C-1 · C-2가 먼저입니다.';return;}SUB.API.certVerify({purpose:'subscribe',biz:st.biz}).then(function(r){st.cert.c3=!!r.ok;SUB.say($('mc3'),r,'서명 검증 성공');});};
+$('c4').onclick=function(){if(!st.cert.c3){$('mc4').className='msg no';$('mc4').textContent='C-3이 먼저입니다.';return;}SUB.API.certResult({member_id:st.member&&st.member.member_id}).then(function(r){st.cert.c4=!!r.ok;$('t_match').textContent=r.ok?'일치':(r.state||'불일치');if(r.ok&&r.ttl)$('t_ttl').textContent=r.ttl;SUB.say($('mc4'),r,'인증 통과');if(r.ok)open('s4');});};
+if(SUB.BETA){$('b4').disabled=true;} // 베타는 인증서 단계 · 결제 없이 신청 기록(설계안 2-5: 계약 전 C-1~C-4 501)
+function way(){var w=document.querySelector('input[name=way]:checked');return w?w.value:null;}
+$('b4').onclick=function(){if(!way()){$('m4').className='msg no';$('m4').textContent='결제 방식을 고르십시오.';return;}
+ SUB.API.certToPay({biz:st.biz}).then(function(r){if(!r.ok){SUB.say($('m4'),r);return;}SUB.API.checkout({biz:st.biz,pay_way:way()}).then(function(p){SUB.say($('m4'),p,'PG 결제창 호출');});});};
+$('b4beta').onclick=function(){
+ SUB.API.subApply({biz:st.biz,plan:$('plan').value||null,consents:st.cons,beta:true}).then(function(r){
+  SUB.say($('m4'),r,'신청 기록됨');open('s5');
+  $('f_biz').textContent=(SUB.bizOf(st.biz)||{}).name||'';
+  $('f_state').textContent=r.ok?(r.state||'베타 무상'):'미연동 — 기록 안 됨 ('+r.api+')';
+  $('f_next').textContent=SUB.BETA?'없음(베타 무상)':(r.next_pay||'—');
+  $('f_id').textContent=r.sub_id||'—';
+ });};
+})();
+</script></body></html>

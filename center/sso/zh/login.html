@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIVEN统一登录</title><link rel="stylesheet" href="../sso.css"></head><body>
+<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN统一会员</a><span class="sess"><span id="sess">未登录</span> <button class="btn ghost" id="ext" type="button">延长</button> · <a href="mypage.html" data-keep-svc>我的主页</a></span></header>
+<main>
+<div class="card">
+<h1>统一登录</h1><!-- 중소벤처24 onepass.smes.go.kr/login 구성 1:1 대응(실행서 대응표) --><p class="off" data-closed></p>
+<div class="svc" data-svc hidden></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="ind">普通会员</button><button type="button" role="tab" aria-selected="false" data-tab="corp">企业会员</button></div>
+<p class="notice" id="corpNote" hidden>企业会员(B2B · B2G)将以单独套餐稍后加入(设计案第1章第5项)。目前不受理。</p>
+<form id="loginForm" novalidate>
+<label class="f" for="lid">账号(电子邮箱)</label><input type="text" id="lid" autocomplete="username">
+<label class="f" for="lpw">密码</label><input type="password" id="lpw" autocomplete="current-password">
+<div class="chk"><input type="checkbox" id="saveId"><label for="saveId">保存账号</label></div>
+<p class="help" id="lmsg" hidden></p>
+<button class="btn" type="submit">登录</button> <!-- SA-03 /api/member/login, 5회 실패 잠금(설계안 2-2) -->
+</form>
+<div class="links"><a href="find.html#id" data-keep-svc>找回账号</a><a href="find.html#pw" data-keep-svc>找回密码</a><a href="join.html" data-keep-svc>统一会员注册</a></div>
+</div>
+<div class="card">
+<h2>证书登录(可选) <span class="hold">准备中</span></h2>
+<p class="help">会员使用账号 · 密码即可。证书登录为可选,共用设计案 2-5 C-1 · C-3 模块。与实名认证机构签约前不开放(SA-29)。</p>
+<div class="certs"><button type="button" disabled>共同认证书</button><button type="button" disabled>金融认证书</button><button type="button" disabled>简易认证</button><button type="button" disabled>手机认证</button><button type="button" disabled>i-PIN认证</button></div>
+</div>
+<div class="card">
+<h2>您是否已有业务群账号</h2>
+<p class="help">在 Hi Coffer 等业务群单独创建的账号将转换为一个统一会员。转换后用同一个唯一账号(12位)使用8个业务群(SA-31)。</p>
+<button class="btn ghost" type="button" id="convBtn">转换为统一会员</button> <p class="help" id="cmsg" hidden></p>
+</div>
+<footer class="links"><a href="https://hiven.center/zh/policies.html">个人信息处理方针</a><a href="https://hiven.center/zh/policies.html">使用条款及政策</a><a href="mailto:assist@hiven.ai.kr">客户支持(assist@hiven.ai.kr)</a><span>运营:HIVEN</span></footer>
+</main>
+<script src="sso.js?v=261204b"></script>
+<script>
+(function(){
+var tabs=document.querySelectorAll('[data-tab]');
+tabs.forEach(function(b){ b.addEventListener('click',function(){ tabs.forEach(function(x){x.setAttribute('aria-selected',x===b);});
+  var corp=b.dataset.tab==='corp'; document.getElementById('corpNote').hidden=!corp; document.getElementById('loginForm').hidden=corp; }); });
+var lid=document.getElementById('lid'), keep=localStorage.getItem('hiven_sso_saved_id');
+if(keep){ lid.value=keep; document.getElementById('saveId').checked=true; }
+document.getElementById('loginForm').addEventListener('submit',function(e){ e.preventDefault();
+  var m=document.getElementById('lmsg');
+  if(!SSO.isEmail(lid.value)||!document.getElementById('lpw').value){ SSO.msg(m,SSO.t('needAll')); return; }
+  if(document.getElementById('saveId').checked) localStorage.setItem('hiven_sso_saved_id',lid.value); else localStorage.removeItem('hiven_sso_saved_id');
+  SSO.call('login',{login_id:lid.value,password:document.getElementById('lpw').value,svc:(SSO.svc()||{}).id}).then(function(r){
+    if(r.ok&&!r.closed){ location.href=SSO.returnTo(); return; } // 로그인 성공 → 검사 통과한 return_uri(없으면 마이홈)
+    SSO.msg(m,r.closed?r.sa+' · '+r.msg:(r.msg||'')); });
+});
+document.getElementById('convBtn').addEventListener('click',function(){ SSO.call('convert',{svc:(SSO.svc()||{}).id}).then(function(r){ SSO.msg(document.getElementById('cmsg'),r.sa+' · '+(r.msg||'')); }); });
+document.getElementById('ext').addEventListener('click',function(){ SSO.call('extend').then(function(){ SSO.session(document.getElementById('sess')); }); });
+})();
+</script></body></html>

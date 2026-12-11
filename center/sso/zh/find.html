@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIVEN统一会员 账号·密码找回</title><link rel="stylesheet" href="../sso.css"></head><body>
+<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN统一会员</a><span class="sess"><span id="sess">未登录</span> <button class="btn ghost" id="ext" type="button">延长</button> · <a href="mypage.html" data-keep-svc>我的主页</a></span></header>
+<main>
+<div class="card" id="id"><h1>找回账号</h1><p class="off" data-closed></p>
+<p class="help">向注册的电子邮箱发送指引。画面上不显示账号(SA-14)。商用版也可通过实名认证结果找回。</p>
+<label class="f" for="fidEmail">电子邮箱</label><input type="email" id="fidEmail">
+<p class="help" id="fidMsg" hidden></p><button class="btn" type="button" id="fidBtn">接收指引邮件</button></div>
+<div class="card" id="pw"><h1>找回密码</h1>
+<p class="help">通过邮件发送重置地址(SA-15 · 邮件 MS-02)。打开地址后设置新密码(SA-16)。</p>
+<label class="f" for="fpwEmail">电子邮箱</label><input type="email" id="fpwEmail">
+<p class="help" id="fpwMsg" hidden></p><button class="btn" type="button" id="fpwBtn">接收重置邮件</button>
+<div id="resetBox" hidden><label class="f" for="np1">新密码 <span class="tag req">必填</span></label><input type="password" id="np1" placeholder="10个字符以上">
+<p class="help">10个字符以上(SF-02 · 标准 1.0) <span class="hold">待判定(Fable)</span> 设计案 2.5为8~20个字符</p>
+<label class="f" for="np2">确认新密码</label><input type="password" id="np2">
+<p class="help" id="npMsg" hidden></p><button class="btn" type="button" id="npBtn">修改密码</button></div></div>
+<div class="links"><a href="login.html" data-keep-svc>返回登录</a></div>
+</main><script src="sso.js?v=261204b"></script>
+<script>
+(function(){
+function go(btn,inp,api,msg){ document.getElementById(btn).addEventListener('click',function(){ var v=document.getElementById(inp).value, m=document.getElementById(msg);
+  if(!SSO.isEmail(v)){ SSO.msg(m,SSO.t('emailBad')); return; } SSO.call(api,{email:v}).then(function(r){ SSO.msg(m,r.sa+' · '+(r.msg||'')); }); }); }
+go('fidBtn','fidEmail','findId','fidMsg'); go('fpwBtn','fpwEmail','pwReset','fpwMsg');
+var t=new URLSearchParams(location.search).get('t'); if(t) document.getElementById('resetBox').hidden=false;
+document.getElementById('npBtn').addEventListener('click',function(){ var a=document.getElementById('np1').value,b=document.getElementById('np2').value,m=document.getElementById('npMsg');
+  if(!SSO.pwOk(a)){ SSO.msg(m,SSO.t('pwShort')); return; } if(a!==b){ SSO.msg(m,SSO.t('pwMismatch')); return; }
+  SSO.call('pwConfirm',{t:t,new_password:a}).then(function(r){ SSO.msg(m,r.sa+' · '+(r.msg||'')); }); });
+})();
+</script></body></html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIVEN订阅 — 我的订阅</title><link rel="stylesheet" href="../subscribe.css"></head><body>
+<header><b>HIVEN订阅</b><nav><a href="index.html">选择业务群</a><a href="apply.html">申请订阅</a><a href="manage.html">我的订阅</a></nav><span id="mb" class="note"></span></header>
+<main>
+<h1>我的订阅</h1>
+<h2>各业务群状态</h2>
+<table><thead><tr><th>业务群</th><th>状态</th><th>开始</th><th>下次支付日 · 到期</th><th>操作</th></tr></thead><tbody id="subs"><tr><td colspan="5">加载中</td></tr></tbody></table>
+<p class="note">状态:已申请 · 待支付 · 有效 · 预定取消 · 到期 · 测试版免费。即使已登录,更改支付方式和取消也需经过 C-3 电子签名再认证。</p>
+<div class="msg" id="mAct"></div>
+<h2>支付记录</h2>
+<table><thead><tr><th>时间</th><th>业务群</th><th>支付方式</th><th>金额</th><th>PG识别值(已遮盖)</th><th>结果</th></tr></thead><tbody id="pays"><tr><td colspan="6">加载中</td></tr></tbody></table>
+<h2>与PG公司共享的项目 · 时间</h2>
+<table><thead><tr><th>时间</th><th>接收方</th><th>项目</th><th>依据同意(版本)</th></tr></thead><tbody id="share"><tr><td colspan="4">加载中</td></tr></tbody></table>
+<p class="note">卡号 · 账户 · 证书 · 密码 · 签名原文 HIVEN 不持有,因此不显示。</p>
+</main>
+<script src="subscribe.js?v=261204b"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+function empty(id,n,r){$(id).innerHTML='<tr><td colspan="'+n+'">'+(r.state==='未连接'?'未连接 ('+SUB.esc(r.api)+')':'无记录')+'</td></tr>';}
+function reauth(kind, biz, then){ // 민감 조작 C-3 재인증(설계안 2-5)
+ SUB.API.certVerify({purpose:kind,biz:biz,reauth:true}).then(function(r){if(!r.ok){SUB.say($('mAct'),r);return;}then();});
+}
+function act(e){var b=e.target.dataset;if(!b.act)return;
+ if(b.act==='cancel'){ if(!confirm('取消后将保留至剩余期限结束后到期。通过 C-3 再认证进行。'))return;
+  reauth('cancel',b.biz,function(){SUB.API.subCancel({sub_id:b.id}).then(function(r){SUB.say($('mAct'),r,'已改为预定取消');load();});});}
+ if(b.act==='media'){ reauth('pay_change',b.biz,function(){SUB.API.billingDel({sub_id:b.id}).then(function(r){SUB.say($('mAct'),r,'删除现有支付方式 — 新支付方式请在PG支付窗口登记');});});}
+}
+function load(){
+ SUB.API.subList().then(function(r){
+  if(!r.ok||!r.items||!r.items.length){empty('subs',5,r);return;}
+  $('subs').innerHTML=r.items.map(function(s){var b=SUB.bizOf(s.biz)||{name:s.biz};
+   var live=['有效','测试版免费','待支付'].indexOf(s.state)>=0;
+   return '<tr><td>'+SUB.esc(b.name)+'</td><td>'+SUB.esc(s.state)+'</td><td>'+SUB.esc(s.start||'—')+'</td><td>'+SUB.esc(s.next_pay||s.expire||'—')+'</td><td>'+
+    (live?'<button class="sub" data-act="media" data-id="'+SUB.esc(s.sub_id)+'" data-biz="'+SUB.esc(s.biz)+'"'+(s.state==='测试版免费'?' disabled title="测试版无需支付"':'')+'>更改支付方式</button> <button class="sub" data-act="cancel" data-id="'+SUB.esc(s.sub_id)+'" data-biz="'+SUB.esc(s.biz)+'">取消</button>':'')+'</td></tr>';}).join('');
+ });
+ SUB.API.payHist().then(function(r){
+  if(!r.ok||!r.items||!r.items.length){empty('pays',6,r);return;}
+  $('pays').innerHTML=r.items.map(function(p){return '<tr><td>'+SUB.esc(p.at)+'</td><td>'+SUB.esc(p.biz)+'</td><td>'+SUB.esc(p.pay_way)+'</td><td>'+SUB.esc(p.amount)+'</td><td>'+SUB.esc(SUB.mask(p.pg_ref))+'</td><td>'+SUB.esc(p.result)+'</td></tr>';}).join('');
+ });
+ SUB.API.shareLog().then(function(r){
+  if(!r.ok||!r.items||!r.items.length){empty('share',4,r);return;}
+  $('share').innerHTML=r.items.map(function(x){return '<tr><td>'+SUB.esc(x.at)+'</td><td>'+SUB.esc(x.to)+'</td><td>'+SUB.esc((x.fields||[]).join(', '))+'</td><td>'+SUB.esc(x.consent_ver||'—')+'</td></tr>';}).join('');
+ });
+}
+$('subs').addEventListener('click',act);
+SUB.requireMember(SUB.qs('biz')||'hicoffer',function(m){SUB.memberBar($('mb'),m);load();});
+})();
+</script></body></html>

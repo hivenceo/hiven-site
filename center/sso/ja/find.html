@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIVEN統合会員 ID・パスワード検索</title><link rel="stylesheet" href="../sso.css"></head><body>
+<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN統合会員</a><span class="sess"><span id="sess">未ログイン</span> <button class="btn ghost" id="ext" type="button">延長</button> · <a href="mypage.html" data-keep-svc>マイホーム</a></span></header>
+<main>
+<div class="card" id="id"><h1>ID検索</h1><p class="off" data-closed></p>
+<p class="help">登録したメールアドレスに案内を送ります。画面にIDは表示しません(SA-14)。商用版では本人認証の結果でも検索します。</p>
+<label class="f" for="fidEmail">メールアドレス</label><input type="email" id="fidEmail">
+<p class="help" id="fidMsg" hidden></p><button class="btn" type="button" id="fidBtn">案内メールを受け取る</button></div>
+<div class="card" id="pw"><h1>パスワード検索</h1>
+<p class="help">メールで再設定アドレスを送ります(SA-15・メール MS-02)。アドレスを開くと新しいパスワードを設定します(SA-16)。</p>
+<label class="f" for="fpwEmail">メールアドレス</label><input type="email" id="fpwEmail">
+<p class="help" id="fpwMsg" hidden></p><button class="btn" type="button" id="fpwBtn">再設定メールを受け取る</button>
+<div id="resetBox" hidden><label class="f" for="np1">新しいパスワード <span class="tag req">必須</span></label><input type="password" id="np1" placeholder="10文字以上">
+<p class="help">10文字以上(SF-02・スタンダード 1.0) <span class="hold">判定待ち(Fable)</span> 設計案 2.5は8〜20文字</p>
+<label class="f" for="np2">新しいパスワードの確認</label><input type="password" id="np2">
+<p class="help" id="npMsg" hidden></p><button class="btn" type="button" id="npBtn">パスワードを変更</button></div></div>
+<div class="links"><a href="login.html" data-keep-svc>ログインへ</a></div>
+</main><script src="sso.js?v=261204b"></script>
+<script>
+(function(){
+function go(btn,inp,api,msg){ document.getElementById(btn).addEventListener('click',function(){ var v=document.getElementById(inp).value, m=document.getElementById(msg);
+  if(!SSO.isEmail(v)){ SSO.msg(m,SSO.t('emailBad')); return; } SSO.call(api,{email:v}).then(function(r){ SSO.msg(m,r.sa+' · '+(r.msg||'')); }); }); }
+go('fidBtn','fidEmail','findId','fidMsg'); go('fpwBtn','fpwEmail','pwReset','fpwMsg');
+var t=new URLSearchParams(location.search).get('t'); if(t) document.getElementById('resetBox').hidden=false;
+document.getElementById('npBtn').addEventListener('click',function(){ var a=document.getElementById('np1').value,b=document.getElementById('np2').value,m=document.getElementById('npMsg');
+  if(!SSO.pwOk(a)){ SSO.msg(m,SSO.t('pwShort')); return; } if(a!==b){ SSO.msg(m,SSO.t('pwMismatch')); return; }
+  SSO.call('pwConfirm',{t:t,new_password:a}).then(function(r){ SSO.msg(m,r.sa+' · '+(r.msg||'')); }); });
+})();
+</script></body></html>

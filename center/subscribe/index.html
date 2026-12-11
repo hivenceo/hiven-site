@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIVEN 구독 — 사업군 선택</title><link rel="stylesheet" href="subscribe.css"></head><body>
+<header><b>HIVEN 구독</b><nav><a href="index.html">사업군 선택</a><a href="apply.html">구독 신청</a><a href="manage.html">내 구독</a></nav><span id="mb" class="note"></span></header>
+<main>
+<h1>사업군 구독</h1>
+<p class="note">구독은 통합회원(회원 고유 아이디) 위에 사업군별로 얹습니다. 한 회원이 여러 사업군을 구독할 수 있습니다.</p>
+<div class="cards" id="cards"></div>
+<h2>무료와 구독 차이 (Hi Coffer)</h2>
+<table><thead><tr><th>구분</th><th>무료(통합회원)</th><th>유료서비스(구독)</th></tr></thead><tbody>
+<tr><td>계정</td><td>통합회원 고유 아이디</td><td>같은 아이디 + 사업군 구독 건</td></tr>
+<tr><td>기능</td><td>기본 서비스</td><td>기본 + 분류 체계(Hi DAM) 적용 · 부가 서비스 4종 · 동기화/미러링 · 디지털금고 · 복구(원복) · 기기 추가</td></tr>
+<tr><td>가입 · 전환 인증</td><td>아이디 · 비밀번호(인증서 로그인 선택)</td><td>인증서 단계 C-1~C-4 필수(PG 요구 종류 확인 필요)</td></tr>
+<tr><td>결제</td><td>없음</td><td>결제 방식 · 매체(체크카드/신용카드) → PG 결제창(카드 번호는 PG사가 받음)</td></tr>
+<tr><td>PG사 제공</td><td>없음</td><td>PG 제3자 제공 동의 뒤 제공, 항목 · 시각 기록 열람</td></tr>
+<tr><td>요금</td><td>무료</td><td>요금 · 상품 원천 없음(확인 필요) — <b>베타 기간에는 모든 기능 무상</b></td></tr>
+</tbody></table>
+<p class="note">근거: 통합회원관리(SSO) 설계안 2.5 1장 · 2-3 · 2-5. 기능 줄은 Hi Coffer 기준이며 다른 사업군은 준비 중.</p>
+</main>
+<script src="subscribe.js?v=261204b"></script>
+<script>
+SUB.requireMember(SUB.qs('biz')||'hicoffer', function(m){
+ SUB.memberBar(document.getElementById('mb'), m);
+ document.getElementById('cards').innerHTML = SUB.BIZ.map(function(b){
+  return '<div class="card'+(b.open?'':' off')+'"><h3>'+SUB.esc(b.name)+'</h3>'+
+   (b.open?'<span class="tag ok">베타 무상</span><p><a href="apply.html?biz='+b.id+'">구독 신청</a></p>'
+          :'<span class="tag wa">준비 중</span>')+'</div>';
+ }).join('');
+});
+</script></body></html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIVEN統合会員登録</title><link rel="stylesheet" href="../sso.css"></head><body>
+<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN統合会員</a><span class="sess"><span id="sess">未ログイン</span> <button class="btn ghost" id="ext" type="button">延長</button> · <a href="mypage.html" data-keep-svc>マイホーム</a></span></header>
+<main><div class="card">
+<h1>統合会員登録</h1><p class="off" data-closed></p>
+<div class="svc" data-svc hidden></div>
+<ol class="steps" id="steps"><li>1 種別</li><li>2 規約</li><li>3 認証</li><li>4 情報</li><li>5 サービス連携</li><li>6 完了</li></ol>
+<p class="help" id="prog">1/6</p> <!-- SA-30 가입 진행 상태 -->
+
+<section data-step="1"><h2>会員種別</h2>
+<div class="chk"><input type="radio" name="mtype" id="mInd" value="個人" checked><label for="mInd">個人</label></div>
+<div class="chk"><input type="radio" name="mtype" id="mCorp" value="기업" disabled><label for="mCorp">企業(B2B・B2G) — 別パッケージ、現在は受け付けません</label></div>
+<p class="notice">会員はHIVEN 8事業群共通の統合会員(無料基本サービスを含む)です。購読(有料サービス)は登録後「購読管理(別画面)」で別途申し込みます。</p>
+<p class="help">利用対象: 満19歳以上(SF-03・代表 12-11 14:44 決定 X-5)</p></section>
+
+<section data-step="2" hidden><h2>規約への同意</h2>
+<div class="chk"><input type="checkbox" id="cAll"><label for="cAll"><b>すべて同意</b></label></div>
+<div class="chk"><input type="checkbox" class="c" id="cTos" data-kind="tos"><label for="cTos">利用規約に同意します <span class="tag req">必須</span></label> <a href="https://hiven.center/ja/policies.html" target="_blank">全文を見る</a></div>
+<p class="help">版番号: <span data-ver="tos">判定待ち(Fable)</span> ・同意時刻: <span data-at="tos">—</span></p>
+<div class="chk"><input type="checkbox" class="c" id="cPi" data-kind="pi"><label for="cPi">個人情報の収集・利用に同意します <span class="tag req">必須</span></label> <a href="https://hiven.center/ja/policies.html" target="_blank">全文を見る</a></div>
+<p class="help">版番号: <span data-ver="pi">判定待ち(Fable)</span> ・同意時刻: <span data-at="pi">—</span></p>
+<table class="t"><tr><th>項目</th><th>目的</th><th>保有期間</th></tr>
+<tr><td>メールアドレス</td><td>アカウント区分・本人確認・必要な案内</td><td>退会すると遅滞なく(5日以内)破棄</td></tr>
+<tr><td>パスワード(変換値)</td><td>本人確認</td><td>同じ、原文は保存しません</td></tr>
+<tr><td>満19歳以上の確認</td><td>利用対象の確認</td><td>同じ</td></tr>
+<tr><td>登録端末の識別子・名前、登録日時・アプリ版・OS</td><td>端末区分・登録記録・サポート</td><td>同じ</td></tr>
+<tr><td>接続アドレス(IP)・国</td><td>不正登録防止・提供地域の確認</td><td>3か月後に自動削除</td></tr></table>
+<p class="help">収集しないもの: 住民登録番号・生年月日・電話番号・住所・カード番号・口座番号・ファイル・金庫の内容・金庫キー・復旧QR (SF-90~92)</p></section>
+
+<section data-step="3" hidden><h2>本人確認(ベータ: メール確認)</h2>
+<label class="f" for="email">メールアドレス <span class="tag req">必須</span></label><input type="email" id="email" autocomplete="email">
+<p class="help">アカウント区分・本人確認・必要な案内(SF-01)。確認メールのアドレスを開くと登録が完了します(SA-02・MS-01)。</p>
+<p class="help">外部本人認証の5種類(共同・金融・簡易・携帯電話・アイピン)は商用・機関契約の後 <span class="hold">準備中</span></p></section>
+
+<section data-step="4" hidden><h2>情報入力</h2>
+<label class="f" for="pw1">パスワード <span class="tag req">必須</span></label><input type="password" id="pw1" placeholder="パスワード(10文字以上)" autocomplete="new-password">
+<p class="help">10文字以上、元に戻せない変換値のみ保存(SF-02) <span class="hold">判定待ち(Fable)</span> 設計案 2.5・サンプルは8〜20文字の組み合わせ</p>
+<label class="f" for="pw2">パスワードの確認 <span class="tag req">必須</span></label><input type="password" id="pw2" autocomplete="new-password">
+<label class="f">満19歳以上の確認 <span class="tag req">必須</span></label>
+<div class="chk"><input type="checkbox" id="age19"><label for="age19">満19歳以上です</label></div><p class="help">生年月日は受け取りません(SF-03)</p>
+<label class="f" for="nick">呼び名 <span class="tag opt">任意</span></label><input type="text" id="nick" maxlength="20"><p class="help">案内文の呼称、20文字以内(SF-09)</p>
+<label class="f">案内メールの受信 <span class="tag opt">任意</span></label>
+<div class="chk"><input type="checkbox" id="mail"><label for="mail">案内メールを受け取ります</label></div><p class="help">初期値はオフ、同意を撤回するとすぐ停止(SF-10)</p>
+<label class="f">登録端末の識別子・名前 <span class="tag auto">自動</span></label><p class="help">アプリが作る値(SF-06)</p>
+<label class="f">登録日時・アプリ版・OS <span class="tag auto">自動</span></label><p class="help">アプリが付与(SF-07)</p>
+<label class="f">接続アドレス(IP)・国 <span class="tag auto">自動</span></label><p class="help">サーバーが付与、3か月後に削除(SF-08)</p>
+<label class="f">区分(ベータ・商用) <span class="tag auto">自動</span></label><p class="help">アプリの版による(SF-11)</p>
+<p class="help">名前・携帯電話は方針表にないため、ベータ登録項目ではありません(スタンダード 1.0 2章) <span class="hold">判定待ち(Fable)</span> 設計案 2.5では必須</p></section>
+
+<section data-step="5" hidden><h2>サービス連携</h2>
+<p class="help">利用する事業群を選びます。後でマイホームで追加・解除できます(SA-23・SA-24)。Hi Silverを選ぶと指定人連携の段階に進みます。</p>
+<div id="bizList"></div></section>
+
+<section data-step="6" hidden><h2>登録完了</h2>
+<div class="done6 notice"><p>メール: <span id="dEmail">—</span></p><p>固有ID: <span id="dId">サーバー発行(12桁) — 登録サーバー公開前</span></p><p>呼び名: <span id="dNick">—</span></p><p>登録日時: <span id="dAt">サーバー記録 — 登録サーバー公開前</span></p><p>会員登録が完了しました</p><p>* ベータ版期間中はすべての機能が無償で提供されます。</p></div>
+<p class="help" id="jmsg" hidden></p><a class="btn" href="login.html" data-keep-svc>ログインする</a></section>
+
+<p class="help" id="stepMsg" hidden></p>
+<div style="margin-top:20px"><button class="btn ghost" type="button" id="prev" disabled>前へ</button> <button class="btn" type="button" id="next">次へ</button></div>
+</div></main>
+<script src="sso.js?v=261204b"></script>
+<script>
+(function(){
+var step=1, secs=document.querySelectorAll('section[data-step]'), lis=document.querySelectorAll('#steps li'), consentAt={};
+var box=document.getElementById('bizList');
+SSO.BIZ.forEach(function(b,i){ var d=document.createElement('div'); d.className='chk'; d.innerHTML='<input type="checkbox" id="biz'+i+'" value="'+b+'"><label for="biz'+i+'">'+b+'</label>'; box.appendChild(d); });
+var s=SSO.svc(); if(s){ box.querySelectorAll('input').forEach(function(c){ if(c.value===s.name) c.checked=true; }); }
+function now(){ return new Date().toISOString(); }
+document.querySelectorAll('.c').forEach(function(c){ c.addEventListener('change',function(){ var k=c.dataset.kind; consentAt[k]=c.checked?now():null; document.querySelector('[data-at="'+k+'"]').textContent=consentAt[k]||'—'; }); });
+document.getElementById('cAll').addEventListener('change',function(e){ document.querySelectorAll('.c').forEach(function(c){ c.checked=e.target.checked; c.dispatchEvent(new Event('change')); }); });
+function show(){ secs.forEach(function(x){ x.hidden=+x.dataset.step!==step; }); lis.forEach(function(l,i){ l.className=i<step?'on':''; });
+  document.getElementById('prog').textContent=step+'/6'; document.getElementById('prev').disabled=step===1||step===6; document.getElementById('next').hidden=step===6; }
+function check(){ var e=SSO.t('needAll');
+  if(step===2 && !(document.getElementById('cTos').checked&&document.getElementById('cPi').checked)) return e;
+  if(step===3 && !SSO.isEmail(document.getElementById('email').value)) return SSO.t('emailBad');
+  if(step===4){ var a=document.getElementById('pw1').value; if(!SSO.pwOk(a)) return SSO.t('pwShort'); if(a!==document.getElementById('pw2').value) return SSO.t('pwMismatch'); if(!document.getElementById('age19').checked) return SSO.t('age19'); }
+  return ''; }
+document.getElementById('next').addEventListener('click',function(){ var m=document.getElementById('stepMsg'), err=check(); SSO.msg(m,err); if(err) return;
+  if(step===5){ var biz=[].map.call(box.querySelectorAll('input:checked'),function(c){return c.value;});
+    var body={email:document.getElementById('email').value,password:document.getElementById('pw1').value,age19:true,
+      consent:{tos:{at:consentAt.tos},pi:{at:consentAt.pi},mail:document.getElementById('mail').checked},name:document.getElementById('nick').value||undefined,links:biz,svc:(SSO.svc()||{}).id};
+    SSO.call('signup',body).then(function(r){ document.getElementById('dEmail').textContent=body.email; document.getElementById('dNick').textContent=body.name||'—';
+      if(!r.closed&&r.member_id){ document.getElementById('dId').textContent=r.member_id; document.getElementById('dAt').textContent=r.joined_at||''; }
+      SSO.msg(document.getElementById('jmsg'),r.closed?r.sa+' · '+r.msg:''); step=6; show(); });
+    return; }
+  step++; show(); });
+document.getElementById('prev').addEventListener('click',function(){ if(step>1){ step--; show(); } });
+document.getElementById('ext').addEventListener('click',function(){ SSO.call('extend').then(function(){ SSO.session(document.getElementById('sess')); }); });
+show();
+})();
+</script></body></html>

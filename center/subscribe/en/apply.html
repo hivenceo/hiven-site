@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIVEN Subscription — Apply</title><link rel="stylesheet" href="../subscribe.css"></head><body>
+<header><b>HIVEN Subscription</b><nav><a href="index.html">Choose business group</a><a href="apply.html">Apply for subscription</a><a href="manage.html">My subscriptions</a></nav><span id="mb" class="note"></span></header>
+<main>
+<h1>Apply for subscription</h1>
+<p class="note">Order: ① business group · plan → ② consent → ③ certificate steps C-1~C-4 → ④ payment → ⑤ done. Each step opens only after the previous one is finished.</p>
+
+<section class="step" id="s1" aria-disabled="true"><h2>① Business group · plan</h2>
+<label>Business group <select id="biz"></select></label>
+<label>Plan <select id="plan"><option value="">No plan source (to be confirmed)</option></select></label>
+<p><span class="tag ok" id="betaTag">Free during beta</span> <span class="note">During the beta period all features are free and no payment is made.</span></p>
+<button id="b1">Next</button><div class="msg" id="m1"></div></section>
+
+<section class="step" id="s2" aria-disabled="true"><h2>② Consent</h2>
+<table><thead><tr><th>Consent</th><th>Required</th><th>Version</th><th>Consent time</th></tr></thead><tbody id="cons"></tbody></table>
+<p class="note">Version numbers of the terms · notice texts are shown after the SC-21 source is connected (to be confirmed). The time is this device's clock at the moment of checking; the server (PG-01) record is authoritative.</p>
+<button id="b2">Next</button><div class="msg" id="m2"></div></section>
+
+<section class="step" id="s3" aria-disabled="true"><h2>③ Certificate steps</h2>
+<p class="note">The certificate types · scope required by the PG need to be confirmed (Q-C1 · X-11). Until confirmed, the baseline is the joint certificate. HIVEN does not receive or store certificates · passwords · signature originals.</p>
+<h3>C-1 Check program installation</h3>
+<p>Check whether the joint certificate program (Non-ActiveX) works on this PC. The provider · official distribution address need to be confirmed (Q-C2 · X-12); until then no installation address is shown.</p>
+<button id="c1">Check installation</button> <button class="sub" id="c1r">Check again</button><div class="msg" id="mc1"></div>
+<h3>C-2 Check root trust</h3>
+<p>Compare the SHA-256 value of the top-level certification authority (KISA RootCA) certificate shown during installation directly with the official value posted by the KISA Electronic Signature Certification Management Center. HIVEN screens do not show the hash value.
+ Official posting: <a href="https://rootca.kisa.or.kr/" target="_blank" rel="noopener noreferrer">rootca.kisa.or.kr</a> <span class="note">(exact posting page address to be confirmed Q-C3)</span></p>
+<label><input type="checkbox" id="c2ok"> I compared it with the official posted value and confirmed it matches.</label>
+<button id="c2">Record check</button><div class="msg" id="mc2"></div>
+<h3>C-3 Electronic signature identity verification</h3>
+<p>When the verification institution's window opens, proceed there: storage location → choose certificate → certificate password → sign (institution to be confirmed X-01). HIVEN screens have no password field.</p>
+<button id="c3">Open verification window</button><div class="msg" id="mc3"></div>
+<h3>C-4 Verification pass token</h3>
+<table><tbody>
+<tr><th>Verification method</th><td id="t_way">Joint certificate</td></tr>
+<tr><th>Compare verification result · member info</th><td id="t_match">—</td></tr>
+<tr><th>Pass token validity</th><td id="t_ttl">To be confirmed (Q-C4)</td></tr>
+<tr><th>Storage scope</th><td>To be confirmed (Q-13 · X-08 · Q-C5)</td></tr>
+</tbody></table>
+<button id="c4">Compare results</button><div class="msg" id="mc4"></div></section>
+
+<section class="step" id="s4" aria-disabled="true"><h2>④ Payment method · medium</h2>
+<label><input type="radio" name="way" value="Debit card"> Debit card</label>
+<label><input type="radio" name="way" value="Credit card"> Credit card</label>
+<p class="note">Card number · expiry · CVC are received by the PG in the PG payment window. The PG needs to be confirmed (X-09). The PG payment window is currently "not connected".</p>
+<button id="b4">Open PG payment window</button> <button class="sub" id="b4beta">Beta — skip payment and apply</button><div class="msg" id="m4"></div></section>
+
+<section class="step" id="s5" aria-disabled="true"><h2>⑤ Done</h2>
+<table><tbody>
+<tr><th>Business group</th><td id="f_biz">—</td></tr>
+<tr><th>Subscription status</th><td id="f_state">—</td></tr>
+<tr><th>Next payment date</th><td id="f_next">—</td></tr>
+<tr><th>Subscription number</th><td id="f_id">—</td></tr>
+<tr><th>How to cancel</th><td><a href="manage.html">My subscriptions</a>→ "Cancel" (after C-3 re-verification: scheduled for cancellation → remaining period kept → expiry)</td></tr>
+</tbody></table></section>
+</main>
+<script src="subscribe.js?v=261204b"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+var st={biz:SUB.qs('biz')||'hicoffer',cons:{},cert:{c1:false,c2:false,c3:false,c4:false},member:null};
+var CONS=[ // customer_form.json 0.2 동의 칸
+ {k:'c_sub',l:'Paid service (subscription) terms',req:true},{k:'c_paid',l:'Paid service terms',req:true},
+ {k:'c_trust',l:'Notice of processing outsourcing',req:true},{k:'c_abroad',l:'Notice of overseas storage',req:true},
+ {k:'c_pg',l:'Consent to provision to PG (third party)',req:!SUB.BETA,beta:'Not collected in beta because nothing is passed to the PG'}];
+function open(id){$(id).removeAttribute('aria-disabled');}
+SUB.requireMember(SUB.qs('biz')||'hicoffer', function(m){
+ st.member=m; SUB.memberBar($('mb'),m);
+ if(m.linked) open('s1'); else {$('s1').insertAdjacentHTML('beforebegin','<p class="msg wa">The subscription procedure starts after unified member login (session not connected).</p>');}
+ $('biz').innerHTML=SUB.BIZ.map(function(b){return '<option value="'+b.id+'"'+(b.open?'':' disabled')+(b.id===st.biz?' selected':'')+'>'+SUB.esc(b.name)+(b.open?'':' (coming soon)')+'</option>';}).join('');
+ $('cons').innerHTML=CONS.map(function(c){return '<tr><td><label><input type="checkbox" data-k="'+c.k+'"'+(c.req||!c.beta?'':' disabled')+'> '+SUB.esc(c.l)+'</label>'+(c.beta&&!c.req?'<div class="note">'+c.beta+'</div>':'')+'</td><td>'+(c.req?'Required':'Excluded in beta')+'</td><td>To be confirmed</td><td id="t_'+c.k+'">—</td></tr>';}).join('');
+ $('cons').addEventListener('change',function(e){var k=e.target.dataset.k;if(!k)return;st.cons[k]=e.target.checked?new Date().toISOString():null;$('t_'+k).textContent=st.cons[k]?st.cons[k].replace('T',' ').slice(0,19)+'Z':'—';});
+});
+$('b1').onclick=function(){var b=SUB.bizOf($('biz').value);if(!b||!b.open){$('m1').className='msg no';$('m1').textContent='This business group cannot be subscribed to.';return;}st.biz=b.id;open('s2');$('m1').className='msg ok';$('m1').textContent=b.name+' Optional';};
+$('b2').onclick=function(){var miss=CONS.filter(function(c){return c.req&&!st.cons[c.k];});if(miss.length){$('m2').className='msg no';$('m2').textContent='Required consents: '+miss.map(function(c){return c.l;}).join(', ');return;}open('s3');if(SUB.BETA)open('s4');$('m2').className='msg ok';$('m2').textContent='Consent complete';};
+function c1(){SUB.API.certCheck({step:'C-1'}).then(function(r){st.cert.c1=!!r.ok;SUB.say($('mc1'),r,'Installed');});}
+$('c1').onclick=c1;$('c1r').onclick=c1;
+$('c2').onclick=function(){if(!$('c2ok').checked){$('mc2').className='msg no';$('mc2').textContent='Check the comparison confirmation.';return;}SUB.API.certCheck({step:'C-2',root_user_confirmed:true}).then(function(r){st.cert.c2=!!r.ok;SUB.say($('mc2'),r,'Root trust check recorded');});};
+$('c3').onclick=function(){if(!st.cert.c1||!st.cert.c2){$('mc3').className='msg no';$('mc3').textContent='C-1 · C-2 come first.';return;}SUB.API.certVerify({purpose:'subscribe',biz:st.biz}).then(function(r){st.cert.c3=!!r.ok;SUB.say($('mc3'),r,'Signature verified');});};
+$('c4').onclick=function(){if(!st.cert.c3){$('mc4').className='msg no';$('mc4').textContent='C-3 comes first.';return;}SUB.API.certResult({member_id:st.member&&st.member.member_id}).then(function(r){st.cert.c4=!!r.ok;$('t_match').textContent=r.ok?'Match':(r.state||'Mismatch');if(r.ok&&r.ttl)$('t_ttl').textContent=r.ttl;SUB.say($('mc4'),r,'Verification passed');if(r.ok)open('s4');});};
+if(SUB.BETA){$('b4').disabled=true;} // 베타는 인증서 단계 · 결제 없이 신청 기록(설계안 2-5: 계약 전 C-1~C-4 501)
+function way(){var w=document.querySelector('input[name=way]:checked');return w?w.value:null;}
+$('b4').onclick=function(){if(!way()){$('m4').className='msg no';$('m4').textContent='Choose a payment method.';return;}
+ SUB.API.certToPay({biz:st.biz}).then(function(r){if(!r.ok){SUB.say($('m4'),r);return;}SUB.API.checkout({biz:st.biz,pay_way:way()}).then(function(p){SUB.say($('m4'),p,'PG payment window call');});});};
+$('b4beta').onclick=function(){
+ SUB.API.subApply({biz:st.biz,plan:$('plan').value||null,consents:st.cons,beta:true}).then(function(r){
+  SUB.say($('m4'),r,'Application recorded');open('s5');
+  $('f_biz').textContent=(SUB.bizOf(st.biz)||{}).name||'';
+  $('f_state').textContent=r.ok?(r.state||'Free during beta'):'Not connected — not recorded ('+r.api+')';
+  $('f_next').textContent=SUB.BETA?'None (free during beta)':(r.next_pay||'—');
+  $('f_id').textContent=r.sub_id||'—';
+ });};
+})();
+</script></body></html>

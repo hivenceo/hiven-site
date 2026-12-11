@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Подписка HIVEN — выбор бизнес-группы</title><link rel="stylesheet" href="../subscribe.css"></head><body>
+<header><b>Подписка HIVEN</b><nav><a href="index.html">Выбор бизнес-группы</a><a href="apply.html">Оформить подписку</a><a href="manage.html">Мои подписки</a></nav><span id="mb" class="note"></span></header>
+<main>
+<h1>Подписка на бизнес-группу</h1>
+<p class="note">Подписки добавляются к единому аккаунту (уникальный ID участника) по бизнес-группам. Один участник может подписаться на несколько групп.</p>
+<div class="cards" id="cards"></div>
+<h2>Бесплатно и по подписке (Hi Coffer)</h2>
+<table><thead><tr><th>Категория</th><th>Бесплатно (единый аккаунт)</th><th>Платный сервис (подписка)</th></tr></thead><tbody>
+<tr><td>Аккаунт</td><td>Уникальный ID единого аккаунта</td><td>Тот же ID + подписка на бизнес-группу</td></tr>
+<tr><td>Функции</td><td>Базовый сервис</td><td>Базовый + система классификации (Hi DAM) · 4 доп. сервиса · синхронизация/зеркалирование · цифровой сейф · восстановление · дополнительные устройства</td></tr>
+<tr><td>Аутентификация при регистрации · переходе</td><td>ID · пароль (вход по сертификату необязателен)</td><td>Шаги сертификата C-1~C-4 обязательны (типы, требуемые PG, требуют проверки)</td></tr>
+<tr><td>Оплата</td><td>Нет</td><td>Способ · средство оплаты (дебетовая/кредитная карта) → платёжное окно PG (номер карты принимает PG)</td></tr>
+<tr><td>Передача PG</td><td>Нет</td><td>Передаётся после согласия на передачу PG; пункты · время можно просмотреть</td></tr>
+<tr><td>Стоимость</td><td>Бесплатно</td><td>Нет источника цен · продуктов (требует проверки) — <b>в бета-период все функции бесплатны</b></td></tr>
+</tbody></table>
+<p class="note">Основание: проект единого управления участниками (SSO) 2.5, гл. 1 · 2-3 · 2-5. Строки функций — по Hi Coffer; остальные бизнес-группы в подготовке.</p>
+</main>
+<script src="subscribe.js?v=261204b"></script>
+<script>
+SUB.requireMember(SUB.qs('biz')||'hicoffer', function(m){
+ SUB.memberBar(document.getElementById('mb'), m);
+ document.getElementById('cards').innerHTML = SUB.BIZ.map(function(b){
+  return '<div class="card'+(b.open?'':' off')+'"><h3>'+SUB.esc(b.name)+'</h3>'+
+   (b.open?'<span class="tag ok">Бесплатно в бете</span><p><a href="apply.html?biz='+b.id+'">Оформить подписку</a></p>'
+          :'<span class="tag wa">В подготовке</span>')+'</div>';
+ }).join('');
+});
+</script></body></html>

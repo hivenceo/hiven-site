@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIVEN统一会员 我的主页</title><link rel="stylesheet" href="../sso.css"></head><body>
+<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN统一会员</a><span class="sess"><span id="sess">未登录</span> <button class="btn ghost" id="ext" type="button">延长</button> · <a href="mypage.html" data-keep-svc>我的主页</a></span></header>
+<main>
+<div class="card"><h1>我的主页</h1><p class="off" data-closed></p>
+<p class="help">会话剩余时间显示在页头,可用[延长]延长(SA-12)。会话时长值 <span class="hold">待判定(Fable)</span></p></div>
+<div class="card"><h2>我的信息</h2> <!-- SA-04 -->
+<table class="t"><tr><th>唯一账号(12位)</th><td id="iId">—</td></tr><tr><th>电子邮箱</th><td id="iEmail">—</td></tr><tr><th>称呼</th><td id="iNick">—</td></tr><tr><th>会员类别</th><td id="iKind">—</td></tr><tr><th>注册时间</th><td id="iAt">—</td></tr></table>
+<p class="help" id="iMsg" hidden></p></div>
+<div class="card"><h2>同意记录</h2> <!-- SA-18 · SA-19 -->
+<table class="t"><tr><th>同意</th><th>版本</th><th>时间</th><th></th></tr>
+<tr><td>使用条款(必填)</td><td>—</td><td>—</td><td><button class="btn ghost" type="button" data-revoke="tos">撤回</button></td></tr>
+<tr><td>个人信息收集 · 使用(必填)</td><td>—</td><td>—</td><td><button class="btn ghost" type="button" data-revoke="pi">撤回</button></td></tr>
+<tr><td>接收通知邮件(选填)</td><td>—</td><td>—</td><td><button class="btn ghost" type="button" data-revoke="mail">撤回</button></td></tr></table>
+<p class="help">撤回必填同意后将进入注销指引。</p><p class="help" id="cMsg" hidden></p></div>
+<div class="card"><h2>连接的服务</h2> <!-- SA-22 · SA-23 · SA-24 --><div id="links"></div><p class="help" id="lMsg" hidden></p></div>
+<div class="card"><h2>设备</h2> <!-- SA-26 --><p class="help">免费会员限1台设备,添加设备需订阅。</p><div id="devs" class="help">—</div></div>
+<div class="card"><h2>订阅</h2><p class="help">订阅(付费服务)是与统一会员不同的流程。</p><a class="btn ghost" href="../../subscribe/zh/" id="subLink">订阅管理(单独画面)</a></div>
+<div class="card"><h2>修改会员信息 / 注销</h2>
+<ol class="help"><li>本人再确认(密码,SA-27 — 短时再确认令牌)</li><li>修改:称呼 · 通知邮件 · 密码(SA-04 · SA-17)</li><li>受理注销(SA-05) → 宽限5日(期间可恢复 SA-20) → 销毁(SA-21,结果见 IC SC-21)</li></ol>
+<label class="f" for="rpw">本人再确认 — 密码</label><input type="password" id="rpw"> <button class="btn ghost" type="button" id="reBtn">确认</button>
+<p class="help" id="rMsg" hidden></p>
+<div id="edit" hidden>
+<label class="f" for="eNick">称呼 <span class="tag opt">选填</span></label><input type="text" id="eNick" maxlength="20">
+<div class="chk"><input type="checkbox" id="eMail"><label for="eMail">我接收通知邮件</label></div>
+<label class="f" for="eNew">新密码</label><input type="password" id="eNew" placeholder="10个字符以上"> <span class="hold">待判定(Fable)</span>
+<p style="margin-top:12px"><button class="btn" type="button" id="saveBtn">修改</button> <button class="btn ghost" type="button" id="wdBtn">注销</button></p>
+<p class="notice">注销后有5天宽限期,期间可恢复。宽限期结束后立即销毁会员信息。访问地址(IP) · 国家在3个月后删除。如在订阅中,将先指引取消订阅。</p>
+<p class="help" id="eMsg" hidden></p></div></div>
+<div class="links"><a href="#" id="logout">退出登录</a></div>
+</main><script src="sso.js?v=261204b"></script>
+<script>
+(function(){
+function say(id,r){ SSO.msg(document.getElementById(id),r.closed?r.sa+' · '+r.msg:(r.msg||'')); }
+SSO.call('me').then(function(r){ say('iMsg',r); if(r.closed||!r.ok) return;
+  document.getElementById('iId').textContent=r.member_id||'—'; document.getElementById('iEmail').textContent=r.email||'—';
+  document.getElementById('iNick').textContent=r.name||'—'; document.getElementById('iKind').textContent=r.kind||'—'; document.getElementById('iAt').textContent=r.joined_at||'—'; });
+var lk=document.getElementById('links');
+SSO.BIZ.forEach(function(b,i){ var d=document.createElement('div'); d.className='chk'; d.innerHTML='<input type="checkbox" id="lk'+i+'" value="'+b+'"><label for="lk'+i+'">'+b+'</label>'; lk.appendChild(d);
+  d.querySelector('input').addEventListener('change',function(e){ SSO.call(e.target.checked?'linkAdd':'linkDel',{biz:b}).then(function(r){ say('lMsg',r); }); }); });
+SSO.call('links').then(function(r){ say('lMsg',r); });
+SSO.call('devices').then(function(r){ if(r.closed) document.getElementById('devs').textContent=r.sa+' · '+r.msg; });
+document.querySelectorAll('[data-revoke]').forEach(function(b){ b.addEventListener('click',function(){ SSO.call('consentDel',{kind:b.dataset.revoke}).then(function(r){ say('cMsg',r); }); }); });
+document.getElementById('reBtn').addEventListener('click',function(){ SSO.call('reauth',{password:document.getElementById('rpw').value}).then(function(r){ say('rMsg',r); if(!r.closed&&r.ok) document.getElementById('edit').hidden=false; }); });
+document.getElementById('saveBtn').addEventListener('click',function(){ var n=document.getElementById('eNew').value;
+  if(n&&!SSO.pwOk(n)){ SSO.msg(document.getElementById('eMsg'),SSO.t('pwShort')); return; }
+  SSO.call('meUpdate',{name:document.getElementById('eNick').value,mail:document.getElementById('eMail').checked}).then(function(r){ say('eMsg',r); });
+  if(n) SSO.call('password',{new:n}); });
+document.getElementById('wdBtn').addEventListener('click',function(){ if(!confirm('受理注销。5天宽限期后销毁。')) return; SSO.call('withdraw').then(function(r){ say('eMsg',r); }); });
+document.getElementById('logout').addEventListener('click',function(e){ e.preventDefault(); SSO.call('logout'); });
+document.getElementById('ext').addEventListener('click',function(){ SSO.call('extend').then(function(){ SSO.session(document.getElementById('sess')); }); });
+})();
+</script></body></html>

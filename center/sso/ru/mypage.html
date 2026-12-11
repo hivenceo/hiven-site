@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIVEN — Мой кабинет</title><link rel="stylesheet" href="../sso.css"></head><body>
+<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN — единый аккаунт</a><span class="sess"><span id="sess">Вход не выполнен</span> <button class="btn ghost" id="ext" type="button">Продлить</button> · <a href="mypage.html" data-keep-svc>Мой кабинет</a></span></header>
+<main>
+<div class="card"><h1>Мой кабинет</h1><p class="off" data-closed></p>
+<p class="help">Оставшееся время сеанса показано в заголовке, продлевается кнопкой [Продлить] (SA-12). Длительность сеанса <span class="hold">Ожидает решения (Fable)</span></p></div>
+<div class="card"><h2>Мои данные</h2> <!-- SA-04 -->
+<table class="t"><tr><th>Уникальный ID (12 цифр)</th><td id="iId">—</td></tr><tr><th>Адрес e-mail</th><td id="iEmail">—</td></tr><tr><th>Обращение</th><td id="iNick">—</td></tr><tr><th>Тип участника</th><td id="iKind">—</td></tr><tr><th>Время регистрации</th><td id="iAt">—</td></tr></table>
+<p class="help" id="iMsg" hidden></p></div>
+<div class="card"><h2>История согласий</h2> <!-- SA-18 · SA-19 -->
+<table class="t"><tr><th>Согласие</th><th>Версия</th><th>Время</th><th></th></tr>
+<tr><td>Условия использования (обязательно)</td><td>—</td><td>—</td><td><button class="btn ghost" type="button" data-revoke="tos">Отозвать</button></td></tr>
+<tr><td>Сбор · использование персональных данных (обязательно)</td><td>—</td><td>—</td><td><button class="btn ghost" type="button" data-revoke="pi">Отозвать</button></td></tr>
+<tr><td>Уведомления по e-mail (необязательно)</td><td>—</td><td>—</td><td><button class="btn ghost" type="button" data-revoke="mail">Отозвать</button></td></tr></table>
+<p class="help">Отзыв обязательного согласия ведёт к инструкции по удалению аккаунта.</p><p class="help" id="cMsg" hidden></p></div>
+<div class="card"><h2>Подключённые сервисы</h2> <!-- SA-22 · SA-23 · SA-24 --><div id="links"></div><p class="help" id="lMsg" hidden></p></div>
+<div class="card"><h2>Устройства</h2> <!-- SA-26 --><p class="help">У бесплатных участников 1 устройство; добавление устройств — по подписке.</p><div id="devs" class="help">—</div></div>
+<div class="card"><h2>Подписка</h2><p class="help">Подписка (платный сервис) — отдельная процедура от единого аккаунта.</p><a class="btn ghost" href="../../subscribe/ru/" id="subLink">Управление подпиской (отдельный экран)</a></div>
+<div class="card"><h2>Изменить данные / Удалить аккаунт</h2>
+<ol class="help"><li>Повторная проверка (пароль, SA-27 — короткий токен)</li><li>Изменить: обращение · уведомления · пароль (SA-04 · SA-17)</li><li>Заявка на удаление (SA-05) → 5 дней отсрочки (восстановление в этот срок, SA-20) → уничтожение (SA-21, результат в IC SC-21)</li></ol>
+<label class="f" for="rpw">Повторная проверка — пароль</label><input type="password" id="rpw"> <button class="btn ghost" type="button" id="reBtn">Подтвердить</button>
+<p class="help" id="rMsg" hidden></p>
+<div id="edit" hidden>
+<label class="f" for="eNick">Обращение <span class="tag opt">Необязательно</span></label><input type="text" id="eNick" maxlength="20">
+<div class="chk"><input type="checkbox" id="eMail"><label for="eMail">Я хочу получать уведомления</label></div>
+<label class="f" for="eNew">Новый пароль</label><input type="password" id="eNew" placeholder="Не менее 10 символов"> <span class="hold">Ожидает решения (Fable)</span>
+<p style="margin-top:12px"><button class="btn" type="button" id="saveBtn">Изменить</button> <button class="btn ghost" type="button" id="wdBtn">Удалить аккаунт</button></p>
+<p class="notice">После удаления действует 5-дневная отсрочка, в течение которой аккаунт можно восстановить. По её окончании данные участника уничтожаются без промедления. Адрес доступа (IP) · страна удаляются через 3 месяца. При действующей подписке сначала предлагается её отменить.</p>
+<p class="help" id="eMsg" hidden></p></div></div>
+<div class="links"><a href="#" id="logout">Выйти</a></div>
+</main><script src="sso.js?v=261204b"></script>
+<script>
+(function(){
+function say(id,r){ SSO.msg(document.getElementById(id),r.closed?r.sa+' · '+r.msg:(r.msg||'')); }
+SSO.call('me').then(function(r){ say('iMsg',r); if(r.closed||!r.ok) return;
+  document.getElementById('iId').textContent=r.member_id||'—'; document.getElementById('iEmail').textContent=r.email||'—';
+  document.getElementById('iNick').textContent=r.name||'—'; document.getElementById('iKind').textContent=r.kind||'—'; document.getElementById('iAt').textContent=r.joined_at||'—'; });
+var lk=document.getElementById('links');
+SSO.BIZ.forEach(function(b,i){ var d=document.createElement('div'); d.className='chk'; d.innerHTML='<input type="checkbox" id="lk'+i+'" value="'+b+'"><label for="lk'+i+'">'+b+'</label>'; lk.appendChild(d);
+  d.querySelector('input').addEventListener('change',function(e){ SSO.call(e.target.checked?'linkAdd':'linkDel',{biz:b}).then(function(r){ say('lMsg',r); }); }); });
+SSO.call('links').then(function(r){ say('lMsg',r); });
+SSO.call('devices').then(function(r){ if(r.closed) document.getElementById('devs').textContent=r.sa+' · '+r.msg; });
+document.querySelectorAll('[data-revoke]').forEach(function(b){ b.addEventListener('click',function(){ SSO.call('consentDel',{kind:b.dataset.revoke}).then(function(r){ say('cMsg',r); }); }); });
+document.getElementById('reBtn').addEventListener('click',function(){ SSO.call('reauth',{password:document.getElementById('rpw').value}).then(function(r){ say('rMsg',r); if(!r.closed&&r.ok) document.getElementById('edit').hidden=false; }); });
+document.getElementById('saveBtn').addEventListener('click',function(){ var n=document.getElementById('eNew').value;
+  if(n&&!SSO.pwOk(n)){ SSO.msg(document.getElementById('eMsg'),SSO.t('pwShort')); return; }
+  SSO.call('meUpdate',{name:document.getElementById('eNick').value,mail:document.getElementById('eMail').checked}).then(function(r){ say('eMsg',r); });
+  if(n) SSO.call('password',{new:n}); });
+document.getElementById('wdBtn').addEventListener('click',function(){ if(!confirm('Заявка на удаление принята. Данные будут уничтожены после 5-дневной отсрочки.')) return; SSO.call('withdraw').then(function(r){ say('eMsg',r); }); });
+document.getElementById('logout').addEventListener('click',function(e){ e.preventDefault(); SSO.call('logout'); });
+document.getElementById('ext').addEventListener('click',function(){ SSO.call('extend').then(function(){ SSO.session(document.getElementById('sess')); }); });
+})();
+</script></body></html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIVEN Member Sign-up</title><link rel="stylesheet" href="../sso.css"></head><body>
+<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN Member</a><span class="sess"><span id="sess">Not logged in</span> <button class="btn ghost" id="ext" type="button">Extend</button> · <a href="mypage.html" data-keep-svc>My Home</a></span></header>
+<main><div class="card">
+<h1>Member sign-up</h1><p class="off" data-closed></p>
+<div class="svc" data-svc hidden></div>
+<ol class="steps" id="steps"><li>1 Type</li><li>2 Terms</li><li>3 Verification</li><li>4 Information</li><li>5 Service links</li><li>6 Done</li></ol>
+<p class="help" id="prog">1/6</p> <!-- SA-30 가입 진행 상태 -->
+
+<section data-step="1"><h2>Member type</h2>
+<div class="chk"><input type="radio" name="mtype" id="mInd" value="Individual" checked><label for="mInd">Individual</label></div>
+<div class="chk"><input type="radio" name="mtype" id="mCorp" value="기업" disabled><label for="mCorp">Business (B2B · B2G) — separate package, not accepted now</label></div>
+<p class="notice">Members are unified members common to all 8 HIVEN business groups (free basic service included). Subscriptions (paid service) are applied for separately after sign-up in "Subscription management (separate screen)".</p>
+<p class="help">Eligibility: aged 19 or older (SF-03 · CEO decision X-5, 12-11 14:44)</p></section>
+
+<section data-step="2" hidden><h2>Consent to terms</h2>
+<div class="chk"><input type="checkbox" id="cAll"><label for="cAll"><b>Agree to all</b></label></div>
+<div class="chk"><input type="checkbox" class="c" id="cTos" data-kind="tos"><label for="cTos">I agree to the Terms of Use <span class="tag req">Required</span></label> <a href="https://hiven.center/en/policies.html" target="_blank">View full text</a></div>
+<p class="help">Version: <span data-ver="tos">Pending decision (Fable)</span> · Consent time: <span data-at="tos">—</span></p>
+<div class="chk"><input type="checkbox" class="c" id="cPi" data-kind="pi"><label for="cPi">I agree to the collection and use of personal information <span class="tag req">Required</span></label> <a href="https://hiven.center/en/policies.html" target="_blank">View full text</a></div>
+<p class="help">Version: <span data-ver="pi">Pending decision (Fable)</span> · Consent time: <span data-at="pi">—</span></p>
+<table class="t"><tr><th>Item</th><th>Purpose</th><th>Retention period</th></tr>
+<tr><td>Email address</td><td>Account identification · identity check · essential notices</td><td>Destroyed without delay upon withdrawal (within 5 days)</td></tr>
+<tr><td>Password (transformed value)</td><td>Identity check</td><td>Same; original is not stored</td></tr>
+<tr><td>Confirmation of being 19 or older</td><td>Eligibility check</td><td>Same</td></tr>
+<tr><td>Device tag · name at sign-up, sign-up time · app version · OS</td><td>Device identification · sign-up record · support</td><td>Same</td></tr>
+<tr><td>Access address (IP) · country</td><td>Preventing fraudulent sign-up · checking service region</td><td>Automatically deleted after 3 months</td></tr></table>
+<p class="help">Not collected: resident registration number · date of birth · phone number · address · card number · account number · files · vault contents · vault key · recovery QR (SF-90~92)</p></section>
+
+<section data-step="3" hidden><h2>Identity check (beta: email confirmation)</h2>
+<label class="f" for="email">Email address <span class="tag req">Required</span></label><input type="email" id="email" autocomplete="email">
+<p class="help">Account identification · identity check · essential notices (SF-01). Sign-up completes when you open the link in the confirmation email (SA-02 · MS-01).</p>
+<p class="help">Five external verification methods (joint · financial · simple · mobile · i-PIN) after commercial launch · institutional contracts <span class="hold">Coming soon</span></p></section>
+
+<section data-step="4" hidden><h2>Enter information</h2>
+<label class="f" for="pw1">Password <span class="tag req">Required</span></label><input type="password" id="pw1" placeholder="Password (10+ characters)" autocomplete="new-password">
+<p class="help">10 or more characters; only an irreversibly transformed value is stored (SF-02) <span class="hold">Pending decision (Fable)</span> Design 2.5 · sample uses 8–20 character combinations</p>
+<label class="f" for="pw2">Confirm password <span class="tag req">Required</span></label><input type="password" id="pw2" autocomplete="new-password">
+<label class="f">Confirmation of being 19 or older <span class="tag req">Required</span></label>
+<div class="chk"><input type="checkbox" id="age19"><label for="age19">I am 19 or older</label></div><p class="help">Date of birth is not collected (SF-03)</p>
+<label class="f" for="nick">Display name <span class="tag opt">Optional</span></label><input type="text" id="nick" maxlength="20"><p class="help">How we address you in notices, up to 20 characters (SF-09)</p>
+<label class="f">Notice emails <span class="tag opt">Optional</span></label>
+<div class="chk"><input type="checkbox" id="mail"><label for="mail">I want to receive notice emails</label></div><p class="help">Off by default; stops immediately when consent is withdrawn (SF-10)</p>
+<label class="f">Device tag · name at sign-up <span class="tag auto">Automatic</span></label><p class="help">Value created by the app (SF-06)</p>
+<label class="f">Sign-up time · app version · OS <span class="tag auto">Automatic</span></label><p class="help">Attached by the app (SF-07)</p>
+<label class="f">Access address (IP) · country <span class="tag auto">Automatic</span></label><p class="help">Attached by the server, deleted after 3 months (SF-08)</p>
+<label class="f">Track (beta · commercial) <span class="tag auto">Automatic</span></label><p class="help">Depends on the app version (SF-11)</p>
+<p class="help">Name · mobile phone are not in the policy table, so they are not beta sign-up items (Standard 1.0 ch. 2) <span class="hold">Pending decision (Fable)</span> Required in design 2.5</p></section>
+
+<section data-step="5" hidden><h2>Service links</h2>
+<p class="help">Choose the business groups you will use. You can add or disconnect them later in My Home (SA-23 · SA-24). Choosing Hi Silver continues to the designee-link step.</p>
+<div id="bizList"></div></section>
+
+<section data-step="6" hidden><h2>Sign-up complete</h2>
+<div class="done6 notice"><p>Email: <span id="dEmail">—</span></p><p>Unique ID: <span id="dId">Issued by server (12 digits) — before the sign-up server opens</span></p><p>Display name: <span id="dNick">—</span></p><p>Sign-up time: <span id="dAt">Server record — before the sign-up server opens</span></p><p>Your sign-up is complete</p><p>* During the beta period, all features are provided free of charge.</p></div>
+<p class="help" id="jmsg" hidden></p><a class="btn" href="login.html" data-keep-svc>Log in</a></section>
+
+<p class="help" id="stepMsg" hidden></p>
+<div style="margin-top:20px"><button class="btn ghost" type="button" id="prev" disabled>Previous</button> <button class="btn" type="button" id="next">Next</button></div>
+</div></main>
+<script src="sso.js?v=261204b"></script>
+<script>
+(function(){
+var step=1, secs=document.querySelectorAll('section[data-step]'), lis=document.querySelectorAll('#steps li'), consentAt={};
+var box=document.getElementById('bizList');
+SSO.BIZ.forEach(function(b,i){ var d=document.createElement('div'); d.className='chk'; d.innerHTML='<input type="checkbox" id="biz'+i+'" value="'+b+'"><label for="biz'+i+'">'+b+'</label>'; box.appendChild(d); });
+var s=SSO.svc(); if(s){ box.querySelectorAll('input').forEach(function(c){ if(c.value===s.name) c.checked=true; }); }
+function now(){ return new Date().toISOString(); }
+document.querySelectorAll('.c').forEach(function(c){ c.addEventListener('change',function(){ var k=c.dataset.kind; consentAt[k]=c.checked?now():null; document.querySelector('[data-at="'+k+'"]').textContent=consentAt[k]||'—'; }); });
+document.getElementById('cAll').addEventListener('change',function(e){ document.querySelectorAll('.c').forEach(function(c){ c.checked=e.target.checked; c.dispatchEvent(new Event('change')); }); });
+function show(){ secs.forEach(function(x){ x.hidden=+x.dataset.step!==step; }); lis.forEach(function(l,i){ l.className=i<step?'on':''; });
+  document.getElementById('prog').textContent=step+'/6'; document.getElementById('prev').disabled=step===1||step===6; document.getElementById('next').hidden=step===6; }
+function check(){ var e=SSO.t('needAll');
+  if(step===2 && !(document.getElementById('cTos').checked&&document.getElementById('cPi').checked)) return e;
+  if(step===3 && !SSO.isEmail(document.getElementById('email').value)) return SSO.t('emailBad');
+  if(step===4){ var a=document.getElementById('pw1').value; if(!SSO.pwOk(a)) return SSO.t('pwShort'); if(a!==document.getElementById('pw2').value) return SSO.t('pwMismatch'); if(!document.getElementById('age19').checked) return SSO.t('age19'); }
+  return ''; }
+document.getElementById('next').addEventListener('click',function(){ var m=document.getElementById('stepMsg'), err=check(); SSO.msg(m,err); if(err) return;
+  if(step===5){ var biz=[].map.call(box.querySelectorAll('input:checked'),function(c){return c.value;});
+    var body={email:document.getElementById('email').value,password:document.getElementById('pw1').value,age19:true,
+      consent:{tos:{at:consentAt.tos},pi:{at:consentAt.pi},mail:document.getElementById('mail').checked},name:document.getElementById('nick').value||undefined,links:biz,svc:(SSO.svc()||{}).id};
+    SSO.call('signup',body).then(function(r){ document.getElementById('dEmail').textContent=body.email; document.getElementById('dNick').textContent=body.name||'—';
+      if(!r.closed&&r.member_id){ document.getElementById('dId').textContent=r.member_id; document.getElementById('dAt').textContent=r.joined_at||''; }
+      SSO.msg(document.getElementById('jmsg'),r.closed?r.sa+' · '+r.msg:''); step=6; show(); });
+    return; }
+  step++; show(); });
+document.getElementById('prev').addEventListener('click',function(){ if(step>1){ step--; show(); } });
+document.getElementById('ext').addEventListener('click',function(){ SSO.call('extend').then(function(){ SSO.session(document.getElementById('sess')); }); });
+show();
+})();
+</script></body></html>

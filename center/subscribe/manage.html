@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIVEN 구독 — 내 구독</title><link rel="stylesheet" href="subscribe.css"></head><body>
+<header><b>HIVEN 구독</b><nav><a href="index.html">사업군 선택</a><a href="apply.html">구독 신청</a><a href="manage.html">내 구독</a></nav><span id="mb" class="note"></span></header>
+<main>
+<h1>내 구독</h1>
+<h2>사업군별 상태</h2>
+<table><thead><tr><th>사업군</th><th>상태</th><th>시작</th><th>다음 결제일 · 만료</th><th>조작</th></tr></thead><tbody id="subs"><tr><td colspan="5">불러오는 중</td></tr></tbody></table>
+<p class="note">상태: 신청 · 결제 대기 · 활성 · 해지 예정 · 만료 · 베타 무상. 결제 수단 변경과 해지는 로그인 중이어도 C-3 전자서명 재인증을 거칩니다.</p>
+<div class="msg" id="mAct"></div>
+<h2>결제 이력</h2>
+<table><thead><tr><th>시각</th><th>사업군</th><th>결제 방식</th><th>금액</th><th>PG 식별 값(가림)</th><th>결과</th></tr></thead><tbody id="pays"><tr><td colspan="6">불러오는 중</td></tr></tbody></table>
+<h2>PG사와 공유한 항목 · 시각</h2>
+<table><thead><tr><th>시각</th><th>받은 곳</th><th>항목</th><th>근거 동의(판)</th></tr></thead><tbody id="share"><tr><td colspan="4">불러오는 중</td></tr></tbody></table>
+<p class="note">카드 번호 · 계좌 · 인증서 · 암호 · 서명 원문은 HIVEN이 갖지 않으므로 표시하지 않습니다.</p>
+</main>
+<script src="subscribe.js?v=261204b"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+function empty(id,n,r){$(id).innerHTML='<tr><td colspan="'+n+'">'+(r.state==='미연동'?'미연동 ('+SUB.esc(r.api)+')':'기록 없음')+'</td></tr>';}
+function reauth(kind, biz, then){ // 민감 조작 C-3 재인증(설계안 2-5)
+ SUB.API.certVerify({purpose:kind,biz:biz,reauth:true}).then(function(r){if(!r.ok){SUB.say($('mAct'),r);return;}then();});
+}
+function act(e){var b=e.target.dataset;if(!b.act)return;
+ if(b.act==='cancel'){ if(!confirm('해지하면 남은 기간까지 유지된 뒤 만료됩니다. C-3 재인증으로 진행합니다.'))return;
+  reauth('cancel',b.biz,function(){SUB.API.subCancel({sub_id:b.id}).then(function(r){SUB.say($('mAct'),r,'해지 예정으로 바뀜');load();});});}
+ if(b.act==='media'){ reauth('pay_change',b.biz,function(){SUB.API.billingDel({sub_id:b.id}).then(function(r){SUB.say($('mAct'),r,'기존 결제 수단 삭제 — 새 결제 수단은 PG 결제창에서 등록');});});}
+}
+function load(){
+ SUB.API.subList().then(function(r){
+  if(!r.ok||!r.items||!r.items.length){empty('subs',5,r);return;}
+  $('subs').innerHTML=r.items.map(function(s){var b=SUB.bizOf(s.biz)||{name:s.biz};
+   var live=['활성','베타 무상','결제 대기'].indexOf(s.state)>=0;
+   return '<tr><td>'+SUB.esc(b.name)+'</td><td>'+SUB.esc(s.state)+'</td><td>'+SUB.esc(s.start||'—')+'</td><td>'+SUB.esc(s.next_pay||s.expire||'—')+'</td><td>'+
+    (live?'<button class="sub" data-act="media" data-id="'+SUB.esc(s.sub_id)+'" data-biz="'+SUB.esc(s.biz)+'"'+(s.state==='베타 무상'?' disabled title="베타는 결제 없음"':'')+'>결제 수단 변경</button> <button class="sub" data-act="cancel" data-id="'+SUB.esc(s.sub_id)+'" data-biz="'+SUB.esc(s.biz)+'">해지</button>':'')+'</td></tr>';}).join('');
+ });
+ SUB.API.payHist().then(function(r){
+  if(!r.ok||!r.items||!r.items.length){empty('pays',6,r);return;}
+  $('pays').innerHTML=r.items.map(function(p){return '<tr><td>'+SUB.esc(p.at)+'</td><td>'+SUB.esc(p.biz)+'</td><td>'+SUB.esc(p.pay_way)+'</td><td>'+SUB.esc(p.amount)+'</td><td>'+SUB.esc(SUB.mask(p.pg_ref))+'</td><td>'+SUB.esc(p.result)+'</td></tr>';}).join('');
+ });
+ SUB.API.shareLog().then(function(r){
+  if(!r.ok||!r.items||!r.items.length){empty('share',4,r);return;}
+  $('share').innerHTML=r.items.map(function(x){return '<tr><td>'+SUB.esc(x.at)+'</td><td>'+SUB.esc(x.to)+'</td><td>'+SUB.esc((x.fields||[]).join(', '))+'</td><td>'+SUB.esc(x.consent_ver||'—')+'</td></tr>';}).join('');
+ });
+}
+$('subs').addEventListener('click',act);
+SUB.requireMember(SUB.qs('biz')||'hicoffer',function(m){SUB.memberBar($('mb'),m);load();});
+})();
+</script></body></html>

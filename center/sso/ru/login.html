@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Единый вход HIVEN</title><link rel="stylesheet" href="../sso.css"></head><body>
+<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN — единый аккаунт</a><span class="sess"><span id="sess">Вход не выполнен</span> <button class="btn ghost" id="ext" type="button">Продлить</button> · <a href="mypage.html" data-keep-svc>Мой кабинет</a></span></header>
+<main>
+<div class="card">
+<h1>Единый вход</h1><!-- 중소벤처24 onepass.smes.go.kr/login 구성 1:1 대응(실행서 대응표) --><p class="off" data-closed></p>
+<div class="svc" data-svc hidden></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="ind">Частный участник</button><button type="button" role="tab" aria-selected="false" data-tab="corp">Организация</button></div>
+<p class="notice" id="corpNote" hidden>Организации (B2B · B2G) будут добавлены позже отдельным пакетом (проект, гл. 1, п. 5). Сейчас не принимаются.</p>
+<form id="loginForm" novalidate>
+<label class="f" for="lid">ID (адрес e-mail)</label><input type="text" id="lid" autocomplete="username">
+<label class="f" for="lpw">Пароль</label><input type="password" id="lpw" autocomplete="current-password">
+<div class="chk"><input type="checkbox" id="saveId"><label for="saveId">Запомнить ID</label></div>
+<p class="help" id="lmsg" hidden></p>
+<button class="btn" type="submit">Войти</button> <!-- SA-03 /api/member/login, 5회 실패 잠금(설계안 2-2) -->
+</form>
+<div class="links"><a href="find.html#id" data-keep-svc>Найти ID</a><a href="find.html#pw" data-keep-svc>Восстановить пароль</a><a href="join.html" data-keep-svc>Регистрация</a></div>
+</div>
+<div class="card">
+<h2>Вход по сертификату (необязательно) <span class="hold">В подготовке</span></h2>
+<p class="help">Участникам достаточно ID · пароля. Вход по сертификату необязателен и использует модули C-1 · C-3 проекта 2-5. До договоров с организациями проверки личности он не открыт (SA-29).</p>
+<div class="certs"><button type="button" disabled>Совместный сертификат</button><button type="button" disabled>Финансовый сертификат</button><button type="button" disabled>Упрощённая проверка</button><button type="button" disabled>Проверка по телефону</button><button type="button" disabled>Проверка i-PIN</button></div>
+</div>
+<div class="card">
+<h2>У вас уже есть аккаунт бизнес-группы?</h2>
+<p class="help">Аккаунты, созданные отдельно в бизнес-группах, например Hi Coffer, переводятся в один единый аккаунт. После перевода все 8 бизнес-групп доступны по одному уникальному ID (12 цифр) (SA-31).</p>
+<button class="btn ghost" type="button" id="convBtn">Перейти на единый аккаунт</button> <p class="help" id="cmsg" hidden></p>
+</div>
+<footer class="links"><a href="https://hiven.center/ru/policies.html">Политика обработки персональных данных</a><a href="https://hiven.center/ru/policies.html">Условия использования и политики</a><a href="mailto:assist@hiven.ai.kr">Поддержка (assist@hiven.ai.kr)</a><span>Оператор: HIVEN</span></footer>
+</main>
+<script src="sso.js?v=261204b"></script>
+<script>
+(function(){
+var tabs=document.querySelectorAll('[data-tab]');
+tabs.forEach(function(b){ b.addEventListener('click',function(){ tabs.forEach(function(x){x.setAttribute('aria-selected',x===b);});
+  var corp=b.dataset.tab==='corp'; document.getElementById('corpNote').hidden=!corp; document.getElementById('loginForm').hidden=corp; }); });
+var lid=document.getElementById('lid'), keep=localStorage.getItem('hiven_sso_saved_id');
+if(keep){ lid.value=keep; document.getElementById('saveId').checked=true; }
+document.getElementById('loginForm').addEventListener('submit',function(e){ e.preventDefault();
+  var m=document.getElementById('lmsg');
+  if(!SSO.isEmail(lid.value)||!document.getElementById('lpw').value){ SSO.msg(m,SSO.t('needAll')); return; }
+  if(document.getElementById('saveId').checked) localStorage.setItem('hiven_sso_saved_id',lid.value); else localStorage.removeItem('hiven_sso_saved_id');
+  SSO.call('login',{login_id:lid.value,password:document.getElementById('lpw').value,svc:(SSO.svc()||{}).id}).then(function(r){
+    if(r.ok&&!r.closed){ location.href=SSO.returnTo(); return; } // 로그인 성공 → 검사 통과한 return_uri(없으면 마이홈)
+    SSO.msg(m,r.closed?r.sa+' · '+r.msg:(r.msg||'')); });
+});
+document.getElementById('convBtn').addEventListener('click',function(){ SSO.call('convert',{svc:(SSO.svc()||{}).id}).then(function(r){ SSO.msg(document.getElementById('cmsg'),r.sa+' · '+(r.msg||'')); }); });
+document.getElementById('ext').addEventListener('click',function(){ SSO.call('extend').then(function(){ SSO.session(document.getElementById('sess')); }); });
+})();
+</script></body></html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIVEN Member My Home</title><link rel="stylesheet" href="../sso.css"></head><body>
+<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN Member</a><span class="sess"><span id="sess">Not logged in</span> <button class="btn ghost" id="ext" type="button">Extend</button> · <a href="mypage.html" data-keep-svc>My Home</a></span></header>
+<main>
+<div class="card"><h1>My Home</h1><p class="off" data-closed></p>
+<p class="help">Remaining session time is shown in the header and extended with [Extend] (SA-12). Session length value <span class="hold">Pending decision (Fable)</span></p></div>
+<div class="card"><h2>My information</h2> <!-- SA-04 -->
+<table class="t"><tr><th>Unique ID (12 digits)</th><td id="iId">—</td></tr><tr><th>Email address</th><td id="iEmail">—</td></tr><tr><th>Display name</th><td id="iNick">—</td></tr><tr><th>Member type</th><td id="iKind">—</td></tr><tr><th>Sign-up time</th><td id="iAt">—</td></tr></table>
+<p class="help" id="iMsg" hidden></p></div>
+<div class="card"><h2>Consent history</h2> <!-- SA-18 · SA-19 -->
+<table class="t"><tr><th>Consent</th><th>Version</th><th>Time</th><th></th></tr>
+<tr><td>Terms of Use (required)</td><td>—</td><td>—</td><td><button class="btn ghost" type="button" data-revoke="tos">Withdraw</button></td></tr>
+<tr><td>Collection · use of personal information (required)</td><td>—</td><td>—</td><td><button class="btn ghost" type="button" data-revoke="pi">Withdraw</button></td></tr>
+<tr><td>Notice emails (optional)</td><td>—</td><td>—</td><td><button class="btn ghost" type="button" data-revoke="mail">Withdraw</button></td></tr></table>
+<p class="help">Withdrawing a required consent leads to account-withdrawal guidance.</p><p class="help" id="cMsg" hidden></p></div>
+<div class="card"><h2>Linked services</h2> <!-- SA-22 · SA-23 · SA-24 --><div id="links"></div><p class="help" id="lMsg" hidden></p></div>
+<div class="card"><h2>Devices</h2> <!-- SA-26 --><p class="help">Free members have 1 device; adding devices comes with a subscription.</p><div id="devs" class="help">—</div></div>
+<div class="card"><h2>Subscription</h2><p class="help">Subscription (paid service) is a separate procedure from unified membership.</p><a class="btn ghost" href="../../subscribe/en/" id="subLink">Subscription management (separate screen)</a></div>
+<div class="card"><h2>Edit member info / Withdraw</h2>
+<ol class="help"><li>Re-verification (password, SA-27 — short re-verification token)</li><li>Edit: display name · notice emails · password (SA-04 · SA-17)</li><li>Withdrawal request (SA-05) → 5-day grace period (restore within it, SA-20) → destruction (SA-21, result in IC SC-21)</li></ol>
+<label class="f" for="rpw">Re-verification — password</label><input type="password" id="rpw"> <button class="btn ghost" type="button" id="reBtn">Confirm</button>
+<p class="help" id="rMsg" hidden></p>
+<div id="edit" hidden>
+<label class="f" for="eNick">Display name <span class="tag opt">Optional</span></label><input type="text" id="eNick" maxlength="20">
+<div class="chk"><input type="checkbox" id="eMail"><label for="eMail">I want to receive notice emails</label></div>
+<label class="f" for="eNew">New password</label><input type="password" id="eNew" placeholder="10 or more characters"> <span class="hold">Pending decision (Fable)</span>
+<p style="margin-top:12px"><button class="btn" type="button" id="saveBtn">Edit</button> <button class="btn ghost" type="button" id="wdBtn">Withdraw membership</button></p>
+<p class="notice">After withdrawal there is a 5-day grace period during which you can restore your account. When it ends, member information is destroyed without delay. Access address (IP) · country is deleted after 3 months. If you have a subscription, we first guide you to cancel it.</p>
+<p class="help" id="eMsg" hidden></p></div></div>
+<div class="links"><a href="#" id="logout">Log out</a></div>
+</main><script src="sso.js?v=261204b"></script>
+<script>
+(function(){
+function say(id,r){ SSO.msg(document.getElementById(id),r.closed?r.sa+' · '+r.msg:(r.msg||'')); }
+SSO.call('me').then(function(r){ say('iMsg',r); if(r.closed||!r.ok) return;
+  document.getElementById('iId').textContent=r.member_id||'—'; document.getElementById('iEmail').textContent=r.email||'—';
+  document.getElementById('iNick').textContent=r.name||'—'; document.getElementById('iKind').textContent=r.kind||'—'; document.getElementById('iAt').textContent=r.joined_at||'—'; });
+var lk=document.getElementById('links');
+SSO.BIZ.forEach(function(b,i){ var d=document.createElement('div'); d.className='chk'; d.innerHTML='<input type="checkbox" id="lk'+i+'" value="'+b+'"><label for="lk'+i+'">'+b+'</label>'; lk.appendChild(d);
+  d.querySelector('input').addEventListener('change',function(e){ SSO.call(e.target.checked?'linkAdd':'linkDel',{biz:b}).then(function(r){ say('lMsg',r); }); }); });
+SSO.call('links').then(function(r){ say('lMsg',r); });
+SSO.call('devices').then(function(r){ if(r.closed) document.getElementById('devs').textContent=r.sa+' · '+r.msg; });
+document.querySelectorAll('[data-revoke]').forEach(function(b){ b.addEventListener('click',function(){ SSO.call('consentDel',{kind:b.dataset.revoke}).then(function(r){ say('cMsg',r); }); }); });
+document.getElementById('reBtn').addEventListener('click',function(){ SSO.call('reauth',{password:document.getElementById('rpw').value}).then(function(r){ say('rMsg',r); if(!r.closed&&r.ok) document.getElementById('edit').hidden=false; }); });
+document.getElementById('saveBtn').addEventListener('click',function(){ var n=document.getElementById('eNew').value;
+  if(n&&!SSO.pwOk(n)){ SSO.msg(document.getElementById('eMsg'),SSO.t('pwShort')); return; }
+  SSO.call('meUpdate',{name:document.getElementById('eNick').value,mail:document.getElementById('eMail').checked}).then(function(r){ say('eMsg',r); });
+  if(n) SSO.call('password',{new:n}); });
+document.getElementById('wdBtn').addEventListener('click',function(){ if(!confirm('Your withdrawal is being processed. Data will be destroyed after the 5-day grace period.')) return; SSO.call('withdraw').then(function(r){ say('eMsg',r); }); });
+document.getElementById('logout').addEventListener('click',function(e){ e.preventDefault(); SSO.call('logout'); });
+document.getElementById('ext').addEventListener('click',function(){ SSO.call('extend').then(function(){ SSO.session(document.getElementById('sess')); }); });
+})();
+</script></body></html>

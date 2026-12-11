@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIVEN 통합회원 아이디 · 비밀번호 찾기</title><link rel="stylesheet" href="sso.css"></head><body>
+<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN 통합회원</a><span class="sess"><span id="sess">로그인 전</span> <button class="btn ghost" id="ext" type="button">연장</button> · <a href="mypage.html" data-keep-svc>마이홈</a></span></header>
+<main>
+<div class="card" id="id"><h1>아이디 찾기</h1><p class="off" data-closed></p>
+<p class="help">가입한 이메일 주소로 안내를 보냅니다. 화면에 아이디를 내지 않습니다(SA-14). 상용에서는 본인인증 결과로도 찾습니다.</p>
+<label class="f" for="fidEmail">이메일 주소</label><input type="email" id="fidEmail">
+<p class="help" id="fidMsg" hidden></p><button class="btn" type="button" id="fidBtn">안내 메일 받기</button></div>
+<div class="card" id="pw"><h1>비밀번호 찾기</h1>
+<p class="help">이메일로 재설정 주소를 보냅니다(SA-15 · 메일 MS-02). 주소를 열면 새 비밀번호를 정합니다(SA-16).</p>
+<label class="f" for="fpwEmail">이메일 주소</label><input type="email" id="fpwEmail">
+<p class="help" id="fpwMsg" hidden></p><button class="btn" type="button" id="fpwBtn">재설정 메일 받기</button>
+<div id="resetBox" hidden><label class="f" for="np1">새 비밀번호 <span class="tag req">필수</span></label><input type="password" id="np1" placeholder="10자 이상">
+<p class="help">10자 이상(SF-02 · 스탠다드 1.0) <span class="hold">판정 대기(Fable)</span> 설계안 2.5는 8~20자</p>
+<label class="f" for="np2">새 비밀번호 확인</label><input type="password" id="np2">
+<p class="help" id="npMsg" hidden></p><button class="btn" type="button" id="npBtn">비밀번호 바꾸기</button></div></div>
+<div class="links"><a href="login.html" data-keep-svc>로그인으로</a></div>
+</main><script src="sso.js?v=261204b"></script>
+<script>
+(function(){
+function go(btn,inp,api,msg){ document.getElementById(btn).addEventListener('click',function(){ var v=document.getElementById(inp).value, m=document.getElementById(msg);
+  if(!SSO.isEmail(v)){ SSO.msg(m,SSO.t('emailBad')); return; } SSO.call(api,{email:v}).then(function(r){ SSO.msg(m,r.sa+' · '+(r.msg||'')); }); }); }
+go('fidBtn','fidEmail','findId','fidMsg'); go('fpwBtn','fpwEmail','pwReset','fpwMsg');
+var t=new URLSearchParams(location.search).get('t'); if(t) document.getElementById('resetBox').hidden=false;
+document.getElementById('npBtn').addEventListener('click',function(){ var a=document.getElementById('np1').value,b=document.getElementById('np2').value,m=document.getElementById('npMsg');
+  if(!SSO.pwOk(a)){ SSO.msg(m,SSO.t('pwShort')); return; } if(a!==b){ SSO.msg(m,SSO.t('pwMismatch')); return; }
+  SSO.call('pwConfirm',{t:t,new_password:a}).then(function(r){ SSO.msg(m,r.sa+' · '+(r.msg||'')); }); });
+})();
+</script></body></html>

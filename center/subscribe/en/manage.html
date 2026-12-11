@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIVEN Subscription — My subscriptions</title><link rel="stylesheet" href="../subscribe.css"></head><body>
+<header><b>HIVEN Subscription</b><nav><a href="index.html">Choose business group</a><a href="apply.html">Apply for subscription</a><a href="manage.html">My subscriptions</a></nav><span id="mb" class="note"></span></header>
+<main>
+<h1>My subscriptions</h1>
+<h2>Status by business group</h2>
+<table><thead><tr><th>Business group</th><th>Status</th><th>Start</th><th>Next payment date · expiry</th><th>Action</th></tr></thead><tbody id="subs"><tr><td colspan="5">Loading</td></tr></tbody></table>
+<p class="note">Status: applied · awaiting payment · active · scheduled for cancellation · expired · free during beta. Changing the payment method and cancelling require C-3 electronic signature re-verification even while logged in.</p>
+<div class="msg" id="mAct"></div>
+<h2>Payment history</h2>
+<table><thead><tr><th>Time</th><th>Business group</th><th>Payment method</th><th>Amount</th><th>PG identifier (masked)</th><th>Result</th></tr></thead><tbody id="pays"><tr><td colspan="6">Loading</td></tr></tbody></table>
+<h2>Items · times shared with the PG</h2>
+<table><thead><tr><th>Time</th><th>Recipient</th><th>Item</th><th>Basis consent (version)</th></tr></thead><tbody id="share"><tr><td colspan="4">Loading</td></tr></tbody></table>
+<p class="note">Card numbers · accounts · certificates · passwords · signature originals are not held by HIVEN and therefore are not shown.</p>
+</main>
+<script src="subscribe.js?v=261204b"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+function empty(id,n,r){$(id).innerHTML='<tr><td colspan="'+n+'">'+(r.state==='Not connected'?'Not connected ('+SUB.esc(r.api)+')':'No records')+'</td></tr>';}
+function reauth(kind, biz, then){ // 민감 조작 C-3 재인증(설계안 2-5)
+ SUB.API.certVerify({purpose:kind,biz:biz,reauth:true}).then(function(r){if(!r.ok){SUB.say($('mAct'),r);return;}then();});
+}
+function act(e){var b=e.target.dataset;if(!b.act)return;
+ if(b.act==='cancel'){ if(!confirm('If you cancel, the subscription is kept until the end of the remaining period and then expires. Proceed with C-3 re-verification.'))return;
+  reauth('cancel',b.biz,function(){SUB.API.subCancel({sub_id:b.id}).then(function(r){SUB.say($('mAct'),r,'Changed to scheduled for cancellation');load();});});}
+ if(b.act==='media'){ reauth('pay_change',b.biz,function(){SUB.API.billingDel({sub_id:b.id}).then(function(r){SUB.say($('mAct'),r,'Existing payment method deleted — register a new payment method in the PG payment window');});});}
+}
+function load(){
+ SUB.API.subList().then(function(r){
+  if(!r.ok||!r.items||!r.items.length){empty('subs',5,r);return;}
+  $('subs').innerHTML=r.items.map(function(s){var b=SUB.bizOf(s.biz)||{name:s.biz};
+   var live=['Active','Free during beta','Awaiting payment'].indexOf(s.state)>=0;
+   return '<tr><td>'+SUB.esc(b.name)+'</td><td>'+SUB.esc(s.state)+'</td><td>'+SUB.esc(s.start||'—')+'</td><td>'+SUB.esc(s.next_pay||s.expire||'—')+'</td><td>'+
+    (live?'<button class="sub" data-act="media" data-id="'+SUB.esc(s.sub_id)+'" data-biz="'+SUB.esc(s.biz)+'"'+(s.state==='Free during beta'?' disabled title="No payment in beta"':'')+'>Change payment method</button> <button class="sub" data-act="cancel" data-id="'+SUB.esc(s.sub_id)+'" data-biz="'+SUB.esc(s.biz)+'">Cancel</button>':'')+'</td></tr>';}).join('');
+ });
+ SUB.API.payHist().then(function(r){
+  if(!r.ok||!r.items||!r.items.length){empty('pays',6,r);return;}
+  $('pays').innerHTML=r.items.map(function(p){return '<tr><td>'+SUB.esc(p.at)+'</td><td>'+SUB.esc(p.biz)+'</td><td>'+SUB.esc(p.pay_way)+'</td><td>'+SUB.esc(p.amount)+'</td><td>'+SUB.esc(SUB.mask(p.pg_ref))+'</td><td>'+SUB.esc(p.result)+'</td></tr>';}).join('');
+ });
+ SUB.API.shareLog().then(function(r){
+  if(!r.ok||!r.items||!r.items.length){empty('share',4,r);return;}
+  $('share').innerHTML=r.items.map(function(x){return '<tr><td>'+SUB.esc(x.at)+'</td><td>'+SUB.esc(x.to)+'</td><td>'+SUB.esc((x.fields||[]).join(', '))+'</td><td>'+SUB.esc(x.consent_ver||'—')+'</td></tr>';}).join('');
+ });
+}
+$('subs').addEventListener('click',act);
+SUB.requireMember(SUB.qs('biz')||'hicoffer',function(m){SUB.memberBar($('mb'),m);load();});
+})();
+</script></body></html>

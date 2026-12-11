@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIVEN Subscription — Choose business group</title><link rel="stylesheet" href="../subscribe.css"></head><body>
+<header><b>HIVEN Subscription</b><nav><a href="index.html">Choose business group</a><a href="apply.html">Apply for subscription</a><a href="manage.html">My subscriptions</a></nav><span id="mb" class="note"></span></header>
+<main>
+<h1>Business group subscription</h1>
+<p class="note">Subscriptions are added per business group on top of unified membership (member unique ID). One member can subscribe to several business groups.</p>
+<div class="cards" id="cards"></div>
+<h2>Free vs. subscription (Hi Coffer)</h2>
+<table><thead><tr><th>Category</th><th>Free (unified member)</th><th>Paid service (subscription)</th></tr></thead><tbody>
+<tr><td>Account</td><td>Unified member unique ID</td><td>Same ID + business group subscription</td></tr>
+<tr><td>Features</td><td>Basic service</td><td>Basic + classification system (Hi DAM) applied · 4 add-on services · sync/mirroring · digital vault · recovery (restore) · additional devices</td></tr>
+<tr><td>Sign-up · conversion authentication</td><td>ID · password (certificate login optional)</td><td>Certificate steps C-1~C-4 required (PG-required types to be confirmed)</td></tr>
+<tr><td>Payment</td><td>None</td><td>Payment method · medium (debit/credit card) → PG payment window (card number is received by the PG)</td></tr>
+<tr><td>Provision to PG</td><td>None</td><td>Provided after consent to PG third-party provision; items · times can be viewed</td></tr>
+<tr><td>Fee</td><td>Free</td><td>No fee · product source (to be confirmed) — <b>all features free during the beta period</b></td></tr>
+</tbody></table>
+<p class="note">Basis: unified member management (SSO) design 2.5 ch. 1 · 2-3 · 2-5. Feature rows are based on Hi Coffer; other business groups are coming soon.</p>
+</main>
+<script src="subscribe.js?v=261204b"></script>
+<script>
+SUB.requireMember(SUB.qs('biz')||'hicoffer', function(m){
+ SUB.memberBar(document.getElementById('mb'), m);
+ document.getElementById('cards').innerHTML = SUB.BIZ.map(function(b){
+  return '<div class="card'+(b.open?'':' off')+'"><h3>'+SUB.esc(b.name)+'</h3>'+
+   (b.open?'<span class="tag ok">Free during beta</span><p><a href="apply.html?biz='+b.id+'">Apply for subscription</a></p>'
+          :'<span class="tag wa">Coming soon</span>')+'</div>';
+ }).join('');
+});
+</script></body></html>

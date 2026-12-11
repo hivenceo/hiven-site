@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIVEN統合ログイン</title><link rel="stylesheet" href="../sso.css"></head><body>
+<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN統合会員</a><span class="sess"><span id="sess">未ログイン</span> <button class="btn ghost" id="ext" type="button">延長</button> · <a href="mypage.html" data-keep-svc>マイホーム</a></span></header>
+<main>
+<div class="card">
+<h1>統合ログイン</h1><!-- 중소벤처24 onepass.smes.go.kr/login 구성 1:1 대응(실행서 대응표) --><p class="off" data-closed></p>
+<div class="svc" data-svc hidden></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="ind">一般会員</button><button type="button" role="tab" aria-selected="false" data-tab="corp">企業会員</button></div>
+<p class="notice" id="corpNote" hidden>企業会員(B2B・B2G)は別パッケージで後から追加されます(設計案 1章 5項)。現在は受け付けません。</p>
+<form id="loginForm" novalidate>
+<label class="f" for="lid">ID(メールアドレス)</label><input type="text" id="lid" autocomplete="username">
+<label class="f" for="lpw">パスワード</label><input type="password" id="lpw" autocomplete="current-password">
+<div class="chk"><input type="checkbox" id="saveId"><label for="saveId">IDを保存</label></div>
+<p class="help" id="lmsg" hidden></p>
+<button class="btn" type="submit">ログイン</button> <!-- SA-03 /api/member/login, 5회 실패 잠금(설계안 2-2) -->
+</form>
+<div class="links"><a href="find.html#id" data-keep-svc>ID検索</a><a href="find.html#pw" data-keep-svc>パスワード検索</a><a href="join.html" data-keep-svc>統合会員登録</a></div>
+</div>
+<div class="card">
+<h2>証明書ログイン(任意) <span class="hold">準備中</span></h2>
+<p class="help">会員はID・パスワードで十分です。証明書ログインは任意で、設計案 2-5 C-1・C-3モジュールを共用します。本人確認機関との契約前は開きません(SA-29)。</p>
+<div class="certs"><button type="button" disabled>共同認証書</button><button type="button" disabled>金融認証書</button><button type="button" disabled>簡易認証</button><button type="button" disabled>携帯電話認証</button><button type="button" disabled>アイピン認証</button></div>
+</div>
+<div class="card">
+<h2>既存の事業群アカウントをお持ちですか</h2>
+<p class="help">Hi Coffer など事業群で別に作ったアカウントは統合会員ひとつに切り替えます。切り替えると同じ固有ID(12桁)で8事業群を使います(SA-31)。</p>
+<button class="btn ghost" type="button" id="convBtn">統合会員に切り替え</button> <p class="help" id="cmsg" hidden></p>
+</div>
+<footer class="links"><a href="https://hiven.center/ja/policies.html">個人情報処理方針</a><a href="https://hiven.center/ja/policies.html">利用規約およびポリシー</a><a href="mailto:assist@hiven.ai.kr">カスタマーサポート(assist@hiven.ai.kr)</a><span>運営: HIVEN</span></footer>
+</main>
+<script src="sso.js?v=261204b"></script>
+<script>
+(function(){
+var tabs=document.querySelectorAll('[data-tab]');
+tabs.forEach(function(b){ b.addEventListener('click',function(){ tabs.forEach(function(x){x.setAttribute('aria-selected',x===b);});
+  var corp=b.dataset.tab==='corp'; document.getElementById('corpNote').hidden=!corp; document.getElementById('loginForm').hidden=corp; }); });
+var lid=document.getElementById('lid'), keep=localStorage.getItem('hiven_sso_saved_id');
+if(keep){ lid.value=keep; document.getElementById('saveId').checked=true; }
+document.getElementById('loginForm').addEventListener('submit',function(e){ e.preventDefault();
+  var m=document.getElementById('lmsg');
+  if(!SSO.isEmail(lid.value)||!document.getElementById('lpw').value){ SSO.msg(m,SSO.t('needAll')); return; }
+  if(document.getElementById('saveId').checked) localStorage.setItem('hiven_sso_saved_id',lid.value); else localStorage.removeItem('hiven_sso_saved_id');
+  SSO.call('login',{login_id:lid.value,password:document.getElementById('lpw').value,svc:(SSO.svc()||{}).id}).then(function(r){
+    if(r.ok&&!r.closed){ location.href=SSO.returnTo(); return; } // 로그인 성공 → 검사 통과한 return_uri(없으면 마이홈)
+    SSO.msg(m,r.closed?r.sa+' · '+r.msg:(r.msg||'')); });
+});
+document.getElementById('convBtn').addEventListener('click',function(){ SSO.call('convert',{svc:(SSO.svc()||{}).id}).then(function(r){ SSO.msg(document.getElementById('cmsg'),r.sa+' · '+(r.msg||'')); }); });
+document.getElementById('ext').addEventListener('click',function(){ SSO.call('extend').then(function(){ SSO.session(document.getElementById('sess')); }); });
+})();
+</script></body></html>

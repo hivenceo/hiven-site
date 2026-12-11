@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIVEN订阅 — 申请订阅</title><link rel="stylesheet" href="../subscribe.css"></head><body>
+<header><b>HIVEN订阅</b><nav><a href="index.html">选择业务群</a><a href="apply.html">申请订阅</a><a href="manage.html">我的订阅</a></nav><span id="mb" class="note"></span></header>
+<main>
+<h1>申请订阅</h1>
+<p class="note">顺序:① 业务群 · 套餐 → ② 同意 → ③ 证书步骤 C-1~C-4 → ④ 支付 → ⑤ 完成。前一步完成后才开放下一步。</p>
+
+<section class="step" id="s1" aria-disabled="true"><h2>① 业务群 · 套餐</h2>
+<label>业务群 <select id="biz"></select></label>
+<label>套餐 <select id="plan"><option value="">无套餐来源(需确认)</option></select></label>
+<p><span class="tag ok" id="betaTag">测试版免费</span> <span class="note">测试版期间所有功能免费提供,不进行支付。</span></p>
+<button id="b1">下一步</button><div class="msg" id="m1"></div></section>
+
+<section class="step" id="s2" aria-disabled="true"><h2>② 同意</h2>
+<table><thead><tr><th>同意</th><th>必填</th><th>版本号</th><th>同意时间</th></tr></thead><tbody id="cons"></tbody></table>
+<p class="note">条款 · 通知正文的版本号在连接 SC-21 来源后显示(需确认)。时间为勾选同意时本设备的时钟值,以服务器(PG-01)记录为准。</p>
+<button id="b2">下一步</button><div class="msg" id="m2"></div></section>
+
+<section class="step" id="s3" aria-disabled="true"><h2>③ 证书步骤</h2>
+<p class="note">PG公司要求的证书种类 · 义务范围需确认(Q-C1 · X-11)。确认前以共同认证书为准。HIVEN 不接收也不保存证书 · 密码 · 签名原文。</p>
+<h3>C-1 确认程序安装</h3>
+<p>确认本电脑上共同认证书程序(Non-ActiveX)是否运行。提供机构 · 官方发布地址需确认(Q-C2 · X-12),确认前不显示安装地址。</p>
+<button id="c1">确认安装</button> <button class="sub" id="c1r">再次确认</button><div class="msg" id="mc1"></div>
+<h3>C-2 确认根信任</h3>
+<p>请将安装过程中显示的最高级认证机构(KISA RootCA)证书的 SHA-256 值与 KISA 电子签名认证管理中心的官方公布值直接核对。HIVEN 画面不填写哈希值。
+ 官方公布处: <a href="https://rootca.kisa.or.kr/" target="_blank" rel="noopener noreferrer">rootca.kisa.or.kr</a> <span class="note">(准确的公布页面地址需确认 Q-C3)</span></p>
+<label><input type="checkbox" id="c2ok"> 已与官方公布值核对并确认一致。</label>
+<button id="c2">记录确认</button><div class="msg" id="mc2"></div>
+<h3>C-3 电子签名实名认证</h3>
+<p>本人确认机构窗口打开后,在该窗口中依次进行 存储位置 → 选择证书 → 证书密码 → 签名(机构需确认 X-01)。HIVEN 画面没有密码栏。</p>
+<button id="c3">打开实名认证窗口</button><div class="msg" id="mc3"></div>
+<h3>C-4 认证通过令牌</h3>
+<table><tbody>
+<tr><th>认证方式</th><td id="t_way">共同认证书</td></tr>
+<tr><th>核对本人确认结果 · 会员信息</th><td id="t_match">—</td></tr>
+<tr><th>认证通过令牌有效时间</th><td id="t_ttl">需确认(Q-C4)</td></tr>
+<tr><th>保存范围</th><td>需确认(Q-13 · X-08 · Q-C5)</td></tr>
+</tbody></table>
+<button id="c4">核对结果</button><div class="msg" id="mc4"></div></section>
+
+<section class="step" id="s4" aria-disabled="true"><h2>④ 支付方式 · 介质</h2>
+<label><input type="radio" name="way" value="借记卡"> 借记卡</label>
+<label><input type="radio" name="way" value="信用卡"> 信用卡</label>
+<p class="note">卡号 · 有效期 · CVC 由PG公司在PG支付窗口中接收。PG公司需确认(X-09)。目前PG支付窗口为"未连接"。</p>
+<button id="b4">打开PG支付窗口</button> <button class="sub" id="b4beta">测试版 — 跳过支付并申请</button><div class="msg" id="m4"></div></section>
+
+<section class="step" id="s5" aria-disabled="true"><h2>⑤ 完成</h2>
+<table><tbody>
+<tr><th>业务群</th><td id="f_biz">—</td></tr>
+<tr><th>订阅状态</th><td id="f_state">—</td></tr>
+<tr><th>下次支付日</th><td id="f_next">—</td></tr>
+<tr><th>订阅编号</th><td id="f_id">—</td></tr>
+<tr><th>取消方法</th><td><a href="manage.html">我的订阅</a>中"取消"(C-3 再认证后 预定取消 → 保留剩余期限 → 到期)</td></tr>
+</tbody></table></section>
+</main>
+<script src="subscribe.js?v=261204b"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+var st={biz:SUB.qs('biz')||'hicoffer',cons:{},cert:{c1:false,c2:false,c3:false,c4:false},member:null};
+var CONS=[ // customer_form.json 0.2 동의 칸
+ {k:'c_sub',l:'付费服务(订阅)条款',req:true},{k:'c_paid',l:'付费服务条款',req:true},
+ {k:'c_trust',l:'委托处理说明',req:true},{k:'c_abroad',l:'境外保管说明',req:true},
+ {k:'c_pg',l:'同意向PG公司(第三方)提供',req:!SUB.BETA,beta:'测试版不传给PG,因此不收取'}];
+function open(id){$(id).removeAttribute('aria-disabled');}
+SUB.requireMember(SUB.qs('biz')||'hicoffer', function(m){
+ st.member=m; SUB.memberBar($('mb'),m);
+ if(m.linked) open('s1'); else {$('s1').insertAdjacentHTML('beforebegin','<p class="msg wa">统一会员登录后开始订阅流程(会话未连接)。</p>');}
+ $('biz').innerHTML=SUB.BIZ.map(function(b){return '<option value="'+b.id+'"'+(b.open?'':' disabled')+(b.id===st.biz?' selected':'')+'>'+SUB.esc(b.name)+(b.open?'':' (准备中)')+'</option>';}).join('');
+ $('cons').innerHTML=CONS.map(function(c){return '<tr><td><label><input type="checkbox" data-k="'+c.k+'"'+(c.req||!c.beta?'':' disabled')+'> '+SUB.esc(c.l)+'</label>'+(c.beta&&!c.req?'<div class="note">'+c.beta+'</div>':'')+'</td><td>'+(c.req?'必填':'测试版除外')+'</td><td>需确认</td><td id="t_'+c.k+'">—</td></tr>';}).join('');
+ $('cons').addEventListener('change',function(e){var k=e.target.dataset.k;if(!k)return;st.cons[k]=e.target.checked?new Date().toISOString():null;$('t_'+k).textContent=st.cons[k]?st.cons[k].replace('T',' ').slice(0,19)+'Z':'—';});
+});
+$('b1').onclick=function(){var b=SUB.bizOf($('biz').value);if(!b||!b.open){$('m1').className='msg no';$('m1').textContent='该业务群不可订阅。';return;}st.biz=b.id;open('s2');$('m1').className='msg ok';$('m1').textContent=b.name+' 选填';};
+$('b2').onclick=function(){var miss=CONS.filter(function(c){return c.req&&!st.cons[c.k];});if(miss.length){$('m2').className='msg no';$('m2').textContent='必填同意: '+miss.map(function(c){return c.l;}).join(', ');return;}open('s3');if(SUB.BETA)open('s4');$('m2').className='msg ok';$('m2').textContent='同意完成';};
+function c1(){SUB.API.certCheck({step:'C-1'}).then(function(r){st.cert.c1=!!r.ok;SUB.say($('mc1'),r,'已安装');});}
+$('c1').onclick=c1;$('c1r').onclick=c1;
+$('c2').onclick=function(){if(!$('c2ok').checked){$('mc2').className='msg no';$('mc2').textContent='请勾选核对确认。';return;}SUB.API.certCheck({step:'C-2',root_user_confirmed:true}).then(function(r){st.cert.c2=!!r.ok;SUB.say($('mc2'),r,'已记录根信任确认');});};
+$('c3').onclick=function(){if(!st.cert.c1||!st.cert.c2){$('mc3').className='msg no';$('mc3').textContent='需先完成 C-1 · C-2。';return;}SUB.API.certVerify({purpose:'subscribe',biz:st.biz}).then(function(r){st.cert.c3=!!r.ok;SUB.say($('mc3'),r,'签名验证成功');});};
+$('c4').onclick=function(){if(!st.cert.c3){$('mc4').className='msg no';$('mc4').textContent='需先完成 C-3。';return;}SUB.API.certResult({member_id:st.member&&st.member.member_id}).then(function(r){st.cert.c4=!!r.ok;$('t_match').textContent=r.ok?'一致':(r.state||'不一致');if(r.ok&&r.ttl)$('t_ttl').textContent=r.ttl;SUB.say($('mc4'),r,'认证通过');if(r.ok)open('s4');});};
+if(SUB.BETA){$('b4').disabled=true;} // 베타는 인증서 단계 · 결제 없이 신청 기록(설계안 2-5: 계약 전 C-1~C-4 501)
+function way(){var w=document.querySelector('input[name=way]:checked');return w?w.value:null;}
+$('b4').onclick=function(){if(!way()){$('m4').className='msg no';$('m4').textContent='请选择支付方式。';return;}
+ SUB.API.certToPay({biz:st.biz}).then(function(r){if(!r.ok){SUB.say($('m4'),r);return;}SUB.API.checkout({biz:st.biz,pay_way:way()}).then(function(p){SUB.say($('m4'),p,'调用PG支付窗口');});});};
+$('b4beta').onclick=function(){
+ SUB.API.subApply({biz:st.biz,plan:$('plan').value||null,consents:st.cons,beta:true}).then(function(r){
+  SUB.say($('m4'),r,'已记录申请');open('s5');
+  $('f_biz').textContent=(SUB.bizOf(st.biz)||{}).name||'';
+  $('f_state').textContent=r.ok?(r.state||'测试版免费'):'未连接 — 未记录 ('+r.api+')';
+  $('f_next').textContent=SUB.BETA?'无(测试版免费)':(r.next_pay||'—');
+  $('f_id').textContent=r.sub_id||'—';
+ });};
+})();
+</script></body></html>

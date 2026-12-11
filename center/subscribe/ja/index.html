@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIVEN購読 — 事業群の選択</title><link rel="stylesheet" href="../subscribe.css"></head><body>
+<header><b>HIVEN購読</b><nav><a href="index.html">事業群の選択</a><a href="apply.html">購読申込</a><a href="manage.html">マイ購読</a></nav><span id="mb" class="note"></span></header>
+<main>
+<h1>事業群の購読</h1>
+<p class="note">購読は統合会員(会員固有ID)の上に事業群ごとに載せます。1人の会員が複数の事業群を購読できます。</p>
+<div class="cards" id="cards"></div>
+<h2>無料と購読の違い (Hi Coffer)</h2>
+<table><thead><tr><th>区分</th><th>無料(統合会員)</th><th>有料サービス(購読)</th></tr></thead><tbody>
+<tr><td>アカウント</td><td>統合会員固有ID</td><td>同じID + 事業群の購読</td></tr>
+<tr><td>機能</td><td>基本サービス</td><td>基本 + 分類体系(Hi DAM)適用・付加サービス4種・同期/ミラーリング・デジタル金庫・復旧(原状回復)・端末追加</td></tr>
+<tr><td>登録・切り替えの認証</td><td>ID・パスワード(証明書ログインは任意)</td><td>証明書段階 C-1~C-4 必須(PGが求める種類は確認が必要)</td></tr>
+<tr><td>決済</td><td>なし</td><td>決済方式・媒体(デビット/クレジットカード) → PG決済ウィンドウ(カード番号はPG社が受け取る)</td></tr>
+<tr><td>PG社への提供</td><td>なし</td><td>PG第三者提供の同意後に提供、項目・時刻の記録を閲覧</td></tr>
+<tr><td>料金</td><td>無料</td><td>料金・商品の原典なし(確認が必要) — <b>ベータ期間中はすべての機能が無償</b></td></tr>
+</tbody></table>
+<p class="note">根拠: 統合会員管理(SSO)設計案 2.5 1章・2-3・2-5。機能の行は Hi Coffer 基準で、他の事業群は準備中。</p>
+</main>
+<script src="subscribe.js?v=261204b"></script>
+<script>
+SUB.requireMember(SUB.qs('biz')||'hicoffer', function(m){
+ SUB.memberBar(document.getElementById('mb'), m);
+ document.getElementById('cards').innerHTML = SUB.BIZ.map(function(b){
+  return '<div class="card'+(b.open?'':' off')+'"><h3>'+SUB.esc(b.name)+'</h3>'+
+   (b.open?'<span class="tag ok">ベータ無償</span><p><a href="apply.html?biz='+b.id+'">購読申込</a></p>'
+          :'<span class="tag wa">準備中</span>')+'</div>';
+ }).join('');
+});
+</script></body></html>
