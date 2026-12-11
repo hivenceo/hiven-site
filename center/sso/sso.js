@@ -66,7 +66,8 @@ SSO.call = function(name, body){
   var e = SSO.API[name];
   if(!e) return Promise.reject(new Error('unknown api '+name));
   if(!SSO.OPEN) return Promise.resolve({ok:false, closed:true, sa:e.sa, msg:SSO.t('closed')});
-  return fetch(e.p, {method:e.m, credentials:'include', headers:{'Content-Type':'application/json'},
+  var url = e.p; if(e.m==='GET' && body){ url += '?' + new URLSearchParams(body).toString(); } // P10c: GET 은 질의문으로(SA-02 verify token)
+  return fetch(url, {method:e.m, credentials:'include', headers:{'Content-Type':'application/json'},
     body: (e.m==='GET'||e.m==='DELETE') ? undefined : JSON.stringify(body||{})})
     .then(function(r){ return r.json().then(function(j){ j.ok = r.ok && j.ok!==false; j.sa=e.sa; return j; }); });
 };

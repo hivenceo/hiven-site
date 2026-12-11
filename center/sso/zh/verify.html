@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>HIVEN 邮箱验证</title><link rel="stylesheet" href="../sso.css"></head><body>
+<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN 统一会员</a><span class="sess"><span id="sess">未登录</span></span></header>
+<main>
+<div class="card">
+<h1>邮箱验证</h1><p class="off" data-closed></p>
+<p class="help" id="vmsg">正在验证您的邮箱地址。</p> <!-- SA-02 GET /api/member/verify?token= -->
+<div class="links" id="vnext" hidden><a href="login.html" data-keep-svc>登录</a><a href="join.html" data-keep-svc>统一会员注册</a></div>
+</div>
+<footer class="links"><a href="/policies.html">个人信息处理方针</a><a href="/policies.html">使用条款与政策</a><a href="mailto:support@hiven.center">客户支持(support@hiven.center)</a><span>HIVEN</span></footer>
+</main>
+<script src="../sso.js?v=261211c"></script>
+<script>
+(function(){
+var m=document.getElementById('vmsg'), n=document.getElementById('vnext');
+var t=new URLSearchParams(location.search).get('token')||'';
+history.replaceState(null,'',location.pathname); // 확인 표를 주소창 · 기록에 남기지 않음
+if(!/^[0-9a-f]{64}$/.test(t)){ SSO.msg(m,'链接无效或已超过24小时。请重新注册以接收验证邮件。'); n.hidden=false; return; }
+SSO.call('verify',{token:t}).then(function(r){
+  if(r.closed){ SSO.msg(m,r.sa+' · '+r.msg); } else SSO.msg(m, r.ok ? '邮箱验证已完成，现在可以登录。' : '链接无效或已超过24小时。请重新注册以接收验证邮件。');
+  n.hidden=false; }).catch(function(){ SSO.msg(m,'链接无效或已超过24小时。请重新注册以接收验证邮件。'); n.hidden=false; });
+})();
+</script></body></html>

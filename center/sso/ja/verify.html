@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>HIVEN メール確認</title><link rel="stylesheet" href="../sso.css"></head><body>
+<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN 統合会員</a><span class="sess"><span id="sess">ログイン前</span></span></header>
+<main>
+<div class="card">
+<h1>メール確認</h1><p class="off" data-closed></p>
+<p class="help" id="vmsg">メールアドレスを確認しています。</p> <!-- SA-02 GET /api/member/verify?token= -->
+<div class="links" id="vnext" hidden><a href="login.html" data-keep-svc>ログイン</a><a href="join.html" data-keep-svc>統合会員登録</a></div>
+</div>
+<footer class="links"><a href="/policies.html">個人情報処理方針</a><a href="/policies.html">利用規約およびポリシー</a><a href="mailto:support@hiven.center">サポート(support@hiven.center)</a><span>HIVEN</span></footer>
+</main>
+<script src="../sso.js?v=261211c"></script>
+<script>
+(function(){
+var m=document.getElementById('vmsg'), n=document.getElementById('vnext');
+var t=new URLSearchParams(location.search).get('token')||'';
+history.replaceState(null,'',location.pathname); // 확인 표를 주소창 · 기록에 남기지 않음
+if(!/^[0-9a-f]{64}$/.test(t)){ SSO.msg(m,'確認リンクが正しくないか、24時間を過ぎています。もう一度登録して確認メールを受け取ってください。'); n.hidden=false; return; }
+SSO.call('verify',{token:t}).then(function(r){
+  if(r.closed){ SSO.msg(m,r.sa+' · '+r.msg); } else SSO.msg(m, r.ok ? 'メール確認が完了しました。ログインできます。' : '確認リンクが正しくないか、24時間を過ぎています。もう一度登録して確認メールを受け取ってください。');
+  n.hidden=false; }).catch(function(){ SSO.msg(m,'確認リンクが正しくないか、24時間を過ぎています。もう一度登録して確認メールを受け取ってください。'); n.hidden=false; });
+})();
+</script></body></html>

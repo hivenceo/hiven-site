@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>HIVEN 이메일 확인</title><link rel="stylesheet" href="sso.css"></head><body>
+<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN 통합회원</a><span class="sess"><span id="sess">로그인 전</span></span></header>
+<main>
+<div class="card">
+<h1>이메일 확인</h1><p class="off" data-closed></p>
+<p class="help" id="vmsg">이메일 주소를 확인하는 중입니다.</p> <!-- SA-02 GET /api/member/verify?token= -->
+<div class="links" id="vnext" hidden><a href="login.html" data-keep-svc>로그인</a><a href="join.html" data-keep-svc>통합회원 가입</a></div>
+</div>
+<footer class="links"><a href="/policies.html">개인정보 처리 방침</a><a href="/policies.html">이용 약관 및 정책</a><a href="mailto:support@hiven.center">고객 지원(support@hiven.center)</a><span>HIVEN</span></footer>
+</main>
+<script src="sso.js?v=261211c"></script>
+<script>
+(function(){
+var m=document.getElementById('vmsg'), n=document.getElementById('vnext');
+var t=new URLSearchParams(location.search).get('token')||'';
+history.replaceState(null,'',location.pathname); // 확인 표를 주소창 · 기록에 남기지 않음
+if(!/^[0-9a-f]{64}$/.test(t)){ SSO.msg(m,'확인 주소가 맞지 않거나 24시간이 지났습니다. 다시 가입해 확인 메일을 받으십시오.'); n.hidden=false; return; }
+SSO.call('verify',{token:t}).then(function(r){
+  if(r.closed){ SSO.msg(m,r.sa+' · '+r.msg); } else SSO.msg(m, r.ok ? '이메일 확인이 끝났습니다. 이제 로그인할 수 있습니다.' : '확인 주소가 맞지 않거나 24시간이 지났습니다. 다시 가입해 확인 메일을 받으십시오.');
+  n.hidden=false; }).catch(function(){ SSO.msg(m,'확인 주소가 맞지 않거나 24시간이 지났습니다. 다시 가입해 확인 메일을 받으십시오.'); n.hidden=false; });
+})();
+</script></body></html>
