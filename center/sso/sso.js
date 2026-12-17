@@ -37,7 +37,6 @@ SSO.API = {
   convert:     {m:'POST',   p:'/api/member/convert',         sa:'SA-31'}
 };
 
-// 8개 사업군(설계안 1장 1항, 연결 순서 Hi Silver 먼저)
 SSO.BIZ = ['Hi Silver','Hi ASI','Hi Coffer','Hi DAM','Hi ICT','Hi Serve','Hi Trade','Hi UEBA'];
 
 // 5개 언어 틀: KO 원문, 나머지는 키만(빈 값이면 KO 로 보임)
@@ -56,7 +55,6 @@ var KO = {
 };
 SSO.I18N = {ko:KO, en:{}, ja:{}, zh:{}, ru:{}};
 Object.keys(KO).forEach(function(k){ ['en','ja','zh','ru'].forEach(function(l){ SSO.I18N[l][k]=''; }); });
-/* X-5(P10b, 12-11 14:44): 나이 기준 문구 5개 언어 */
 SSO.I18N.en.age19='Only users aged 19 or older can sign up'; SSO.I18N.ja.age19='満19歳以上の方のみ登録できます'; SSO.I18N.zh.age19='仅限年满19周岁的用户注册'; SSO.I18N.ru.age19='Регистрация доступна только лицам от 19 лет';
 SSO.lang = (document.documentElement.lang||'ko').slice(0,2);
 SSO.t = function(k){ var d=SSO.I18N[SSO.lang]||{}; return d[k]||KO[k]||k; };
@@ -66,7 +64,7 @@ SSO.call = function(name, body){
   var e = SSO.API[name];
   if(!e) return Promise.reject(new Error('unknown api '+name));
   if(!SSO.OPEN) return Promise.resolve({ok:false, closed:true, sa:e.sa, msg:SSO.t('closed')});
-  var url = e.p; if(e.m==='GET' && body){ url += '?' + new URLSearchParams(body).toString(); } // P10c: GET 은 질의문으로(SA-02 verify token)
+  var url = e.p; if(e.m==='GET' && body){ url += '?' + new URLSearchParams(body).toString(); }
   return fetch(url, {method:e.m, credentials:'include', headers:{'Content-Type':'application/json'},
     body: (e.m==='GET'||e.m==='DELETE') ? undefined : JSON.stringify(body||{})})
     .then(function(r){ return r.json().then(function(j){ j.ok = r.ok && j.ok!==false; j.sa=e.sa; return j; }); });
@@ -102,11 +100,10 @@ SSO.withSvc = function(href){ var q=new URLSearchParams(location.search), o=[];
   var h=href.split('#'); return h[0]+(h[0].indexOf('?')<0?'?':'&')+o.join('&')+(h.length>1?'#'+h.slice(1).join('#'):''); };
 
 SSO.isEmail = function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v||''); };
-SSO.pwOk = function(v){ return (v||'').length>=10; }; // SF-02 · 스탠다드 1.0: 10자 이상 (설계안 2.5는 8~20자 — 판정 대기(Fable))
+SSO.pwOk = function(v){ return (v||'').length>=10; };
 
 SSO.msg = function(el, text){ if(el){ el.textContent=text; el.hidden=!text; } };
 
-// 머리 줄 세션 남은 시간 — 세션 길이 값은 판정 대기이므로 서버 값이 있을 때만 셈
 SSO.session = function(el){
   if(!el) return;
   SSO.call('session').then(function(r){

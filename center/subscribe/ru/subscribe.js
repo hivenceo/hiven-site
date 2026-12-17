@@ -1,7 +1,3 @@
-/* HIVEN 구독(고객) 화면 공통 0.1 — Opus 5.5, 대표님 2026-12-04 16:05 지시.
-   고객(customer)=사업군별 구독 대상. 통합회원(로그인한 회원 고유 아이디)이 먼저다.
-   서버 호출 번호는 admin/api/API_목록-261204_0.1 기준. 지금 서버는 모두 501 「미연동」.
-   카드 번호 · 계좌 · 주민번호 · 인증서 암호 칸은 만들지 않는다(PG사 · 인증 기관 창에서만 다룸). */
 (function(){
 'use strict';
 var SUB = window.SUB = {};
@@ -12,7 +8,7 @@ SUB.BIZ = [ // 사업군 이름은 customer_form.json biz.values 그대로. 구�
  {id:'hiserve',name:'Hi Serve',open:false},{id:'hitrade',name:'Hi Trade',open:false},
  {id:'hiueba',name:'Hi UEBA',open:false}];
 SUB.STATES = ['Заявка','Ожидает оплаты','Активна','Отмена запланирована','Истекла','Бесплатно в бете']; // PG-12 응답 상태
-SUB.BETA = true; // 베타: 결제 없음(설계안 2-3, 1장 4항)
+SUB.BETA = true;
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 SUB.esc = esc;
@@ -45,9 +41,6 @@ SUB.API = {
  shareLog:  function(){return SUB.call('PG-15','GET','/api/sub/share-log');}         // PG 정보 공유 기록 열람(PG-15)
 };
 
-/* 통합회원 먼저(대표님 16:07, 중소벤처24 onepass 사례 return_client · return_uri):
-   로그인 안 했으면 ../sso/login.html?svc=사업군&return_client=사업군&return_uri=구독 화면 으로 넘긴다.
-   구독 절차는 통합회원 세션이 있어야만 시작된다. 세션 API가 미연동(501)이면 넘기지 않고 「미연동」 표시 후 절차를 잠근다. */
 SUB.loginUrl = function(biz){
  var b = biz || 'hicoffer';
  return '../../sso/ru/login.html?svc='+encodeURIComponent(b)+'&return_client='+encodeURIComponent(b)+
