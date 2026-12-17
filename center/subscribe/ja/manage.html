@@ -13,12 +13,13 @@
 <table><thead><tr><th>時刻</th><th>受け取り先</th><th>項目</th><th>根拠となる同意(版)</th></tr></thead><tbody id="share"><tr><td colspan="4">読み込み中</td></tr></tbody></table>
 <p class="note">カード番号・口座・証明書・暗号・署名の原文はHIVENが保持しないため表示しません。</p>
 </main>
+<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/ja/policies.html">利用規約とポリシー</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
 <script src="subscribe.js?v=261204b"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i);};
 function empty(id,n,r){$(id).innerHTML='<tr><td colspan="'+n+'">'+(r.state==='未連携'?'未連携 ('+SUB.esc(r.api)+')':'記録なし')+'</td></tr>';}
-function reauth(kind, biz, then){ // 민감 조작 C-3 재인증(설계안 2-5)
+function reauth(kind, biz, then){
  SUB.API.certVerify({purpose:kind,biz:biz,reauth:true}).then(function(r){if(!r.ok){SUB.say($('mAct'),r);return;}then();});
 }
 function act(e){var b=e.target.dataset;if(!b.act)return;

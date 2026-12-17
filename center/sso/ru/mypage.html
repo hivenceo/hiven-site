@@ -2,32 +2,33 @@
 <header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN — единый аккаунт</a><span class="sess"><span id="sess">Вход не выполнен</span> <button class="btn ghost" id="ext" type="button">Продлить</button> · <a href="mypage.html" data-keep-svc>Мой кабинет</a></span></header>
 <main>
 <div class="card"><h1>Мой кабинет</h1><p class="off" data-closed></p>
-<p class="help">Оставшееся время сеанса показано в заголовке, продлевается кнопкой [Продлить] (SA-12). Длительность сеанса <span class="hold">Ожидает решения (Fable)</span></p></div>
-<div class="card"><h2>Мои данные</h2> <!-- SA-04 -->
+<p class="help">Оставшееся время сеанса показано в заголовке, продлевается кнопкой [Продлить].</p></div>
+<div class="card"><h2>Мои данные</h2>
 <table class="t"><tr><th>Уникальный ID (12 цифр)</th><td id="iId">—</td></tr><tr><th>Адрес e-mail</th><td id="iEmail">—</td></tr><tr><th>Обращение</th><td id="iNick">—</td></tr><tr><th>Тип участника</th><td id="iKind">—</td></tr><tr><th>Время регистрации</th><td id="iAt">—</td></tr></table>
 <p class="help" id="iMsg" hidden></p></div>
-<div class="card"><h2>История согласий</h2> <!-- SA-18 · SA-19 -->
+<div class="card"><h2>История согласий</h2>
 <table class="t"><tr><th>Согласие</th><th>Версия</th><th>Время</th><th></th></tr>
 <tr><td>Условия использования (обязательно)</td><td>—</td><td>—</td><td><button class="btn ghost" type="button" data-revoke="tos">Отозвать</button></td></tr>
 <tr><td>Сбор · использование персональных данных (обязательно)</td><td>—</td><td>—</td><td><button class="btn ghost" type="button" data-revoke="pi">Отозвать</button></td></tr>
 <tr><td>Уведомления по e-mail (необязательно)</td><td>—</td><td>—</td><td><button class="btn ghost" type="button" data-revoke="mail">Отозвать</button></td></tr></table>
 <p class="help">Отзыв обязательного согласия ведёт к инструкции по удалению аккаунта.</p><p class="help" id="cMsg" hidden></p></div>
-<div class="card"><h2>Подключённые сервисы</h2> <!-- SA-22 · SA-23 · SA-24 --><div id="links"></div><p class="help" id="lMsg" hidden></p></div>
-<div class="card"><h2>Устройства</h2> <!-- SA-26 --><p class="help">У бесплатных участников 1 устройство; добавление устройств — по подписке.</p><div id="devs" class="help">—</div></div>
+<div class="card"><h2>Подключённые сервисы</h2><div id="links"></div><p class="help" id="lMsg" hidden></p></div>
+<div class="card"><h2>Устройства</h2><p class="help">У бесплатных участников 1 устройство; добавление устройств — по подписке.</p><div id="devs" class="help">—</div></div>
 <div class="card"><h2>Подписка</h2><p class="help">Подписка (платный сервис) — отдельная процедура от единого аккаунта.</p><a class="btn ghost" href="../../subscribe/ru/" id="subLink">Управление подпиской (отдельный экран)</a></div>
 <div class="card"><h2>Изменить данные / Удалить аккаунт</h2>
-<ol class="help"><li>Повторная проверка (пароль, SA-27 — короткий токен)</li><li>Изменить: обращение · уведомления · пароль (SA-04 · SA-17)</li><li>Заявка на удаление (SA-05) → 5 дней отсрочки (восстановление в этот срок, SA-20) → уничтожение (SA-21, результат в IC SC-21)</li></ol>
+<ol class="help"><li>Повторная проверка (пароль)</li><li>Изменить: обращение · уведомления · пароль</li><li>Заявка на удаление → 5 дней отсрочки (восстановление в этот срок) → уничтожение</li></ol>
 <label class="f" for="rpw">Повторная проверка — пароль</label><input type="password" id="rpw"> <button class="btn ghost" type="button" id="reBtn">Подтвердить</button>
 <p class="help" id="rMsg" hidden></p>
 <div id="edit" hidden>
 <label class="f" for="eNick">Обращение <span class="tag opt">Необязательно</span></label><input type="text" id="eNick" maxlength="20">
 <div class="chk"><input type="checkbox" id="eMail"><label for="eMail">Я хочу получать уведомления</label></div>
-<label class="f" for="eNew">Новый пароль</label><input type="password" id="eNew" placeholder="Не менее 10 символов"> <span class="hold">Ожидает решения (Fable)</span>
+<label class="f" for="eNew">Новый пароль</label><input type="password" id="eNew" placeholder="Не менее 10 символов">
 <p style="margin-top:12px"><button class="btn" type="button" id="saveBtn">Изменить</button> <button class="btn ghost" type="button" id="wdBtn">Удалить аккаунт</button></p>
 <p class="notice">После удаления действует 5-дневная отсрочка, в течение которой аккаунт можно восстановить. По её окончании данные участника уничтожаются без промедления. Адрес доступа (IP) · страна удаляются через 3 месяца. При действующей подписке сначала предлагается её отменить.</p>
 <p class="help" id="eMsg" hidden></p></div></div>
 <div class="links"><a href="#" id="logout">Выйти</a></div>
-</main><script src="sso.js?v=261204b"></script>
+</main><footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/ru/policies.html">Условия и политики</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
+<script src="sso.js?v=261204b"></script>
 <script>
 (function(){
 function say(id,r){ SSO.msg(document.getElementById(id),r.closed?r.sa+' · '+r.msg:(r.msg||'')); }

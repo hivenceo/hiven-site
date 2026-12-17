@@ -4,50 +4,50 @@
 <h1>Регистрация</h1><p class="off" data-closed></p>
 <div class="svc" data-svc hidden></div>
 <ol class="steps" id="steps"><li>1 Тип</li><li>2 Условия</li><li>3 Проверка</li><li>4 Данные</li><li>5 Сервисы</li><li>6 Готово</li></ol>
-<p class="help" id="prog">1/6</p> <!-- SA-30 가입 진행 상태 -->
+<p class="help" id="prog">1/6</p>
 
 <section data-step="1"><h2>Тип участника</h2>
 <div class="chk"><input type="radio" name="mtype" id="mInd" value="Частное лицо" checked><label for="mInd">Частное лицо</label></div>
 <div class="chk"><input type="radio" name="mtype" id="mCorp" value="기업" disabled><label for="mCorp">Организация (B2B · B2G) — отдельный пакет, сейчас не принимается</label></div>
 <p class="notice">Участник — единый аккаунт для всех 8 бизнес-групп HIVEN (включая бесплатный базовый сервис). Подписка (платный сервис) оформляется отдельно после регистрации в разделе «Управление подпиской (отдельный экран)».</p>
-<p class="help">Допуск: от 19 лет (SF-03 · решение руководителя X-5, 12-11 14:44)</p></section>
+<p class="help">Допуск: от 19 лет</p></section>
 
 <section data-step="2" hidden><h2>Согласие с условиями</h2>
 <div class="chk"><input type="checkbox" id="cAll"><label for="cAll"><b>Принять всё</b></label></div>
 <div class="chk"><input type="checkbox" class="c" id="cTos" data-kind="tos"><label for="cTos">Я принимаю Условия использования <span class="tag req">Обязательно</span></label> <a href="https://hiven.center/ru/policies.html" target="_blank">Полный текст</a></div>
-<p class="help">Версия: <span data-ver="tos">Ожидает решения (Fable)</span> · Время согласия: <span data-at="tos">—</span></p>
+<p class="help">Версия: <span data-ver="tos">—</span> · Время согласия: <span data-at="tos">—</span></p>
 <div class="chk"><input type="checkbox" class="c" id="cPi" data-kind="pi"><label for="cPi">Я согласен(на) на сбор и использование персональных данных <span class="tag req">Обязательно</span></label> <a href="https://hiven.center/ru/policies.html" target="_blank">Полный текст</a></div>
-<p class="help">Версия: <span data-ver="pi">Ожидает решения (Fable)</span> · Время согласия: <span data-at="pi">—</span></p>
+<p class="help">Версия: <span data-ver="pi">—</span> · Время согласия: <span data-at="pi">—</span></p>
 <table class="t"><tr><th>Пункт</th><th>Цель</th><th>Срок хранения</th></tr>
 <tr><td>Адрес e-mail</td><td>Идентификация аккаунта · проверка личности · необходимые уведомления</td><td>Уничтожается без промедления после удаления аккаунта (в течение 5 дней)</td></tr>
 <tr><td>Пароль (преобразованное значение)</td><td>Проверка личности</td><td>То же; исходное значение не хранится</td></tr>
 <tr><td>Подтверждение возраста от 19 лет</td><td>Проверка допуска</td><td>То же</td></tr>
 <tr><td>Метка · имя устройства при регистрации, время регистрации · версия приложения · ОС</td><td>Различение устройств · запись регистрации · поддержка</td><td>То же</td></tr>
 <tr><td>Адрес доступа (IP) · страна</td><td>Предотвращение мошеннической регистрации · проверка региона</td><td>Автоматически удаляется через 3 месяца</td></tr></table>
-<p class="help">Не собирается: номер регистрации резидента · дата рождения · телефон · адрес · номер карты · номер счёта · файлы · содержимое сейфа · ключ сейфа · QR восстановления (SF-90~92)</p></section>
+<p class="help">Не собирается: номер регистрации резидента · дата рождения · телефон · адрес · номер карты · номер счёта · файлы · содержимое сейфа · ключ сейфа · QR восстановления</p></section>
 
 <section data-step="3" hidden><h2>Проверка личности (бета: подтверждение e-mail)</h2>
 <label class="f" for="email">Адрес e-mail <span class="tag req">Обязательно</span></label><input type="email" id="email" autocomplete="email">
-<p class="help">Идентификация аккаунта · проверка личности · необходимые уведомления (SF-01). Регистрация завершается, когда вы откроете ссылку из письма-подтверждения (SA-02 · MS-01).</p>
-<p class="help">Пять внешних способов проверки (совместный · финансовый · упрощённый · мобильный · i-PIN) — после коммерческого запуска и договоров с организациями <span class="hold">В подготовке</span></p></section>
+<p class="help">Идентификация аккаунта · проверка личности · необходимые уведомления. Регистрация завершается, когда вы откроете ссылку из письма-подтверждения.</p>
+<p class="help">Пять внешних способов проверки (совместный · финансовый · упрощённый · мобильный · i-PIN) — после коммерческого запуска и договоров с организациями</p></section>
 
 <section data-step="4" hidden><h2>Ввод данных</h2>
 <label class="f" for="pw1">Пароль <span class="tag req">Обязательно</span></label><input type="password" id="pw1" placeholder="Пароль (от 10 символов)" autocomplete="new-password">
-<p class="help">Не менее 10 символов; хранится только необратимо преобразованное значение (SF-02) <span class="hold">Ожидает решения (Fable)</span> Проект 2.5 · в образце 8–20 символов</p>
+<p class="help">Не менее 10 символов; хранится только необратимо преобразованное значение</p>
 <label class="f" for="pw2">Повторите пароль <span class="tag req">Обязательно</span></label><input type="password" id="pw2" autocomplete="new-password">
 <label class="f">Подтверждение возраста от 19 лет <span class="tag req">Обязательно</span></label>
-<div class="chk"><input type="checkbox" id="age19"><label for="age19">Мне 19 лет или больше</label></div><p class="help">Дата рождения не собирается (SF-03)</p>
-<label class="f" for="nick">Обращение <span class="tag opt">Необязательно</span></label><input type="text" id="nick" maxlength="20"><p class="help">Обращение в уведомлениях, до 20 символов (SF-09)</p>
+<div class="chk"><input type="checkbox" id="age19"><label for="age19">Мне 19 лет или больше</label></div><p class="help">Дата рождения не собирается</p>
+<label class="f" for="nick">Обращение <span class="tag opt">Необязательно</span></label><input type="text" id="nick" maxlength="20"><p class="help">Обращение в уведомлениях, до 20 символов</p>
 <label class="f">Уведомления по e-mail <span class="tag opt">Необязательно</span></label>
-<div class="chk"><input type="checkbox" id="mail"><label for="mail">Я хочу получать уведомления</label></div><p class="help">По умолчанию выключено; прекращается сразу после отзыва согласия (SF-10)</p>
-<label class="f">Метка · имя устройства <span class="tag auto">Автоматически</span></label><p class="help">Значение создаётся приложением (SF-06)</p>
-<label class="f">Время регистрации · версия приложения · ОС <span class="tag auto">Автоматически</span></label><p class="help">Добавляется приложением (SF-07)</p>
-<label class="f">Адрес доступа (IP) · страна <span class="tag auto">Автоматически</span></label><p class="help">Добавляется сервером, удаляется через 3 месяца (SF-08)</p>
-<label class="f">Ветка (бета · коммерческая) <span class="tag auto">Автоматически</span></label><p class="help">Зависит от версии приложения (SF-11)</p>
-<p class="help">Имени · мобильного телефона нет в таблице политики, поэтому они не входят в бета-регистрацию (Стандарт 1.0, гл. 2) <span class="hold">Ожидает решения (Fable)</span> В проекте 2.5 обязательно</p></section>
+<div class="chk"><input type="checkbox" id="mail"><label for="mail">Я хочу получать уведомления</label></div><p class="help">По умолчанию выключено; прекращается сразу после отзыва согласия</p>
+<label class="f">Метка · имя устройства <span class="tag auto">Автоматически</span></label><p class="help">Значение создаётся приложением</p>
+<label class="f">Время регистрации · версия приложения · ОС <span class="tag auto">Автоматически</span></label><p class="help">Добавляется приложением</p>
+<label class="f">Адрес доступа (IP) · страна <span class="tag auto">Автоматически</span></label><p class="help">Добавляется сервером, удаляется через 3 месяца</p>
+<label class="f">Ветка (бета · коммерческая) <span class="tag auto">Автоматически</span></label><p class="help">Зависит от версии приложения</p>
+<p class="help">Имени · мобильного телефона нет в таблице политики, поэтому они не входят в бета-регистрацию</p></section>
 
 <section data-step="5" hidden><h2>Подключение сервисов</h2>
-<p class="help">Выберите бизнес-группы. Позже их можно добавить или отключить в «Мой кабинет» (SA-23 · SA-24). При выборе Hi Silver следует шаг привязки доверенного лица.</p>
+<p class="help">Выберите бизнес-группы. Позже их можно добавить или отключить в «Мой кабинет». При выборе Hi Silver следует шаг привязки доверенного лица.</p>
 <div id="bizList"></div></section>
 
 <section data-step="6" hidden><h2>Регистрация завершена</h2>
@@ -57,6 +57,7 @@
 <p class="help" id="stepMsg" hidden></p>
 <div style="margin-top:20px"><button class="btn ghost" type="button" id="prev" disabled>Назад</button> <button class="btn" type="button" id="next">Далее</button></div>
 </div></main>
+<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/ru/policies.html">Условия и политики</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
 <script src="sso.js?v=261204b"></script>
 <script>
 (function(){

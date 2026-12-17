@@ -13,35 +13,35 @@
 
 <section class="step" id="s2" aria-disabled="true"><h2>② Согласие</h2>
 <table><thead><tr><th>Согласие</th><th>Обязательно</th><th>Версия</th><th>Время согласия</th></tr></thead><tbody id="cons"></tbody></table>
-<p class="note">Версии текстов условий · уведомлений показываются после подключения источника SC-21 (требует проверки). Время — показание часов этого устройства в момент отметки; основной является запись сервера (PG-01).</p>
+<p class="note">Версии текстов условий · уведомлений показываются после подключения источника (требует проверки). Время — показание часов этого устройства в момент отметки; основной является запись сервера (PG-01).</p>
 <button id="b2">Далее</button><div class="msg" id="m2"></div></section>
 
 <section class="step" id="s3" aria-disabled="true"><h2>③ Шаги сертификата</h2>
-<p class="note">Виды сертификатов · объём обязательств, требуемые PG, нужно подтвердить (Q-C1 · X-11). До подтверждения базовым является совместный сертификат. HIVEN не получает и не хранит сертификаты · пароли · оригиналы подписей.</p>
+<p class="note">Виды сертификатов · объём обязательств, требуемые PG, нужно подтвердить. До подтверждения базовым является совместный сертификат. HIVEN не получает и не хранит сертификаты · пароли · оригиналы подписей.</p>
 <h3>C-1 Проверка установки программы</h3>
-<p>Проверьте, работает ли на этом ПК программа совместного сертификата (Non-ActiveX). Поставщик · официальный адрес распространения требуют проверки (Q-C2 · X-12); до этого адрес установки не показывается.</p>
+<p>Проверьте, работает ли на этом ПК программа совместного сертификата (Non-ActiveX). Поставщик · официальный адрес распространения требуют проверки; до этого адрес установки не показывается.</p>
 <button id="c1">Проверить установку</button> <button class="sub" id="c1r">Проверить снова</button><div class="msg" id="mc1"></div>
 <h3>C-2 Проверка корневого доверия</h3>
 <p>Сверьте значение SHA-256 сертификата корневого центра сертификации (KISA RootCA), показанного при установке, напрямую с официальным значением, опубликованным Центром управления электронной подписью KISA. Экраны HIVEN не показывают хеш.
- Официальная публикация: <a href="https://rootca.kisa.or.kr/" target="_blank" rel="noopener noreferrer">rootca.kisa.or.kr</a> <span class="note">(точный адрес страницы публикации требует проверки Q-C3)</span></p>
+ Официальная публикация: <a href="https://rootca.kisa.or.kr/" target="_blank" rel="noopener noreferrer">rootca.kisa.or.kr</a> <span class="note">(точный адрес страницы публикации требует проверки)</span></p>
 <label><input type="checkbox" id="c2ok"> Я сверил(а) с официальным значением и подтверждаю совпадение.</label>
 <button id="c2">Записать проверку</button><div class="msg" id="mc2"></div>
 <h3>C-3 Проверка личности электронной подписью</h3>
-<p>Когда откроется окно организации проверки, выполните в нём: место хранения → выбор сертификата → пароль сертификата → подпись (организация требует проверки X-01). На экранах HIVEN поля пароля нет.</p>
+<p>Когда откроется окно организации проверки, выполните в нём: место хранения → выбор сертификата → пароль сертификата → подпись (организация требует проверки). На экранах HIVEN поля пароля нет.</p>
 <button id="c3">Открыть окно проверки</button><div class="msg" id="mc3"></div>
 <h3>C-4 Токен прохождения проверки</h3>
 <table><tbody>
 <tr><th>Способ проверки</th><td id="t_way">Совместный сертификат</td></tr>
 <tr><th>Сверка результата проверки · данных участника</th><td id="t_match">—</td></tr>
-<tr><th>Срок действия токена</th><td id="t_ttl">Требует проверки (Q-C4)</td></tr>
-<tr><th>Объём хранения</th><td>Требует проверки (Q-13 · X-08 · Q-C5)</td></tr>
+<tr><th>Срок действия токена</th><td id="t_ttl">Требует проверки</td></tr>
+<tr><th>Объём хранения</th><td>Требует проверки</td></tr>
 </tbody></table>
 <button id="c4">Сверить результат</button><div class="msg" id="mc4"></div></section>
 
 <section class="step" id="s4" aria-disabled="true"><h2>④ Способ · средство оплаты</h2>
 <label><input type="radio" name="way" value="Дебетовая карта"> Дебетовая карта</label>
 <label><input type="radio" name="way" value="Кредитная карта"> Кредитная карта</label>
-<p class="note">Номер карты · срок действия · CVC принимает PG в своём платёжном окне. PG требует проверки (X-09). Сейчас платёжное окно PG «не подключено».</p>
+<p class="note">Номер карты · срок действия · CVC принимает PG в своём платёжном окне. PG требует проверки. Сейчас платёжное окно PG «не подключено».</p>
 <button id="b4">Открыть платёжное окно PG</button> <button class="sub" id="b4beta">Бета — оформить без оплаты</button><div class="msg" id="m4"></div></section>
 
 <section class="step" id="s5" aria-disabled="true"><h2>⑤ Готово</h2>
@@ -53,6 +53,7 @@
 <tr><th>Как отменить</th><td><a href="manage.html">Мои подписки</a>→ «Отменить» (после повторной проверки C-3: отмена запланирована → оставшийся срок сохраняется → истечение)</td></tr>
 </tbody></table></section>
 </main>
+<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/ru/policies.html">Условия и политики</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
 <script src="subscribe.js?v=261204b"></script>
 <script>
 (function(){
@@ -77,7 +78,7 @@ $('c1').onclick=c1;$('c1r').onclick=c1;
 $('c2').onclick=function(){if(!$('c2ok').checked){$('mc2').className='msg no';$('mc2').textContent='Отметьте подтверждение сверки.';return;}SUB.API.certCheck({step:'C-2',root_user_confirmed:true}).then(function(r){st.cert.c2=!!r.ok;SUB.say($('mc2'),r,'Проверка корневого доверия записана');});};
 $('c3').onclick=function(){if(!st.cert.c1||!st.cert.c2){$('mc3').className='msg no';$('mc3').textContent='Сначала C-1 · C-2.';return;}SUB.API.certVerify({purpose:'subscribe',biz:st.biz}).then(function(r){st.cert.c3=!!r.ok;SUB.say($('mc3'),r,'Подпись проверена');});};
 $('c4').onclick=function(){if(!st.cert.c3){$('mc4').className='msg no';$('mc4').textContent='Сначала C-3.';return;}SUB.API.certResult({member_id:st.member&&st.member.member_id}).then(function(r){st.cert.c4=!!r.ok;$('t_match').textContent=r.ok?'Совпадает':(r.state||'Не совпадает');if(r.ok&&r.ttl)$('t_ttl').textContent=r.ttl;SUB.say($('mc4'),r,'Проверка пройдена');if(r.ok)open('s4');});};
-if(SUB.BETA){$('b4').disabled=true;} // 베타는 인증서 단계 · 결제 없이 신청 기록(설계안 2-5: 계약 전 C-1~C-4 501)
+if(SUB.BETA){$('b4').disabled=true;}
 function way(){var w=document.querySelector('input[name=way]:checked');return w?w.value:null;}
 $('b4').onclick=function(){if(!way()){$('m4').className='msg no';$('m4').textContent='Выберите способ оплаты.';return;}
  SUB.API.certToPay({biz:st.biz}).then(function(r){if(!r.ok){SUB.say($('m4'),r);return;}SUB.API.checkout({biz:st.biz,pay_way:way()}).then(function(p){SUB.say($('m4'),p,'Вызов платёжного окна PG');});});};

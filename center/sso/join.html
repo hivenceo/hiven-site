@@ -4,50 +4,50 @@
 <h1>통합회원 가입</h1><p class="off" data-closed></p>
 <div class="svc" data-svc hidden></div>
 <ol class="steps" id="steps"><li>1 유형</li><li>2 약관</li><li>3 인증</li><li>4 정보</li><li>5 서비스 연결</li><li>6 완료</li></ol>
-<p class="help" id="prog">1/6</p> <!-- SA-30 가입 진행 상태 -->
+<p class="help" id="prog">1/6</p>
 
 <section data-step="1"><h2>회원 유형</h2>
 <div class="chk"><input type="radio" name="mtype" id="mInd" value="개인" checked><label for="mInd">개인</label></div>
 <div class="chk"><input type="radio" name="mtype" id="mCorp" value="기업" disabled><label for="mCorp">기업(B2B · B2G) — 별도 패키지, 지금은 받지 않음</label></div>
 <p class="notice">회원은 HIVEN 8개 사업군 공통 통합회원(무료 기본 서비스 포함)입니다. 구독(유료서비스)은 가입 뒤 「구독 관리(별도 화면)」에서 따로 신청합니다.</p>
-<p class="help">이용 대상: 만 19세 이상(SF-03 · 대표님 12-11 14:44 결정 X-5)</p></section>
+<p class="help">이용 대상: 만 19세 이상</p></section>
 
 <section data-step="2" hidden><h2>약관 동의</h2>
 <div class="chk"><input type="checkbox" id="cAll"><label for="cAll"><b>모두 동의</b></label></div>
 <div class="chk"><input type="checkbox" class="c" id="cTos" data-kind="tos"><label for="cTos">이용약관에 동의합니다 <span class="tag req">필수</span></label> <a href="/policies.html" target="_blank">전문 보기</a></div>
-<p class="help">판 번호: <span data-ver="tos">판정 대기(Fable)</span> · 동의 시각: <span data-at="tos">—</span></p>
+<p class="help">판 번호: <span data-ver="tos">—</span> · 동의 시각: <span data-at="tos">—</span></p>
 <div class="chk"><input type="checkbox" class="c" id="cPi" data-kind="pi"><label for="cPi">개인정보 수집 · 이용에 동의합니다 <span class="tag req">필수</span></label> <a href="/policies.html" target="_blank">전문 보기</a></div>
-<p class="help">판 번호: <span data-ver="pi">판정 대기(Fable)</span> · 동의 시각: <span data-at="pi">—</span></p>
+<p class="help">판 번호: <span data-ver="pi">—</span> · 동의 시각: <span data-at="pi">—</span></p>
 <table class="t"><tr><th>항목</th><th>목적</th><th>보유 기간</th></tr>
 <tr><td>이메일 주소</td><td>계정 구분 · 본인 확인 · 꼭 필요한 안내</td><td>탈퇴하면 지체 없이(5일 이내) 파기</td></tr>
 <tr><td>비밀번호(바꾼 값)</td><td>본인 확인</td><td>같음, 원문은 저장하지 않음</td></tr>
 <tr><td>만 19세 이상 확인</td><td>이용 대상 확인</td><td>같음</td></tr>
 <tr><td>가입 기기 표지 · 이름, 가입 일시 · 앱 버전 · 운영체제</td><td>기기 구분 · 가입 기록 · 지원</td><td>같음</td></tr>
 <tr><td>접속 주소(IP) · 국가</td><td>부정 가입 방지 · 제공 지역 확인</td><td>3개월 뒤 자동 삭제</td></tr></table>
-<p class="help">받지 않는 것: 주민등록번호 · 생년월일 · 전화번호 · 주소 · 카드 번호 · 계좌 번호 · 파일 · 금고 내용 · 금고 키 · 복구 QR (SF-90~92)</p></section>
+<p class="help">받지 않는 것: 주민등록번호 · 생년월일 · 전화번호 · 주소 · 카드 번호 · 계좌 번호 · 파일 · 금고 내용 · 금고 키 · 복구 QR</p></section>
 
 <section data-step="3" hidden><h2>본인 확인(베타: 이메일 확인)</h2>
 <label class="f" for="email">이메일 주소 <span class="tag req">필수</span></label><input type="email" id="email" autocomplete="email">
-<p class="help">계정 구분 · 본인 확인 · 꼭 필요한 안내(SF-01). 확인 메일의 주소를 열면 가입이 끝납니다(SA-02 · MS-01).</p>
-<p class="help">외부 본인인증 다섯 갈래(공동 · 금융 · 간편 · 휴대폰 · 아이핀)는 상용 · 기관 계약 뒤 <span class="hold">준비 중</span></p></section>
+<p class="help">계정 구분 · 본인 확인 · 꼭 필요한 안내. 확인 메일의 주소를 열면 가입이 끝납니다.</p>
+<p class="help">외부 본인인증 다섯 갈래(공동 · 금융 · 간편 · 휴대폰 · 아이핀)는 상용 · 기관 계약 뒤</p></section>
 
 <section data-step="4" hidden><h2>정보 입력</h2>
 <label class="f" for="pw1">비밀번호 <span class="tag req">필수</span></label><input type="password" id="pw1" placeholder="비밀번호(10자 이상)" autocomplete="new-password">
-<p class="help">10자 이상, 되돌릴 수 없게 바꾼 값만 저장(SF-02) <span class="hold">판정 대기(Fable)</span> 설계안 2.5 · 샘플은 8~20자 조합</p>
+<p class="help">10자 이상, 되돌릴 수 없게 바꾼 값만 저장</p>
 <label class="f" for="pw2">비밀번호 확인 <span class="tag req">필수</span></label><input type="password" id="pw2" autocomplete="new-password">
 <label class="f">만 19세 이상 확인 <span class="tag req">필수</span></label>
-<div class="chk"><input type="checkbox" id="age19"><label for="age19">만 19세 이상입니다</label></div><p class="help">생년월일은 받지 않습니다(SF-03)</p>
-<label class="f" for="nick">부르는 이름 <span class="tag opt">선택</span></label><input type="text" id="nick" maxlength="20"><p class="help">안내 문구의 호칭, 20자 안(SF-09)</p>
+<div class="chk"><input type="checkbox" id="age19"><label for="age19">만 19세 이상입니다</label></div><p class="help">생년월일은 받지 않습니다</p>
+<label class="f" for="nick">부르는 이름 <span class="tag opt">선택</span></label><input type="text" id="nick" maxlength="20"><p class="help">안내 문구의 호칭, 20자 안</p>
 <label class="f">안내 메일 수신 <span class="tag opt">선택</span></label>
-<div class="chk"><input type="checkbox" id="mail"><label for="mail">안내 메일을 받습니다</label></div><p class="help">기본 꺼짐, 동의를 거두면 바로 멈춤(SF-10)</p>
-<label class="f">가입 기기 표지 · 이름 <span class="tag auto">자동</span></label><p class="help">앱이 만든 값(SF-06)</p>
-<label class="f">가입 일시 · 앱 버전 · 운영체제 <span class="tag auto">자동</span></label><p class="help">앱이 붙임(SF-07)</p>
-<label class="f">접속 주소(IP) · 국가 <span class="tag auto">자동</span></label><p class="help">서버가 붙임, 3개월 뒤 삭제(SF-08)</p>
-<label class="f">갈래(베타 · 상용) <span class="tag auto">자동</span></label><p class="help">앱 판에 따라(SF-11)</p>
-<p class="help">이름 · 휴대전화는 방침 표에 없어 베타 가입 항목이 아닙니다(스탠다드 1.0 2장) <span class="hold">판정 대기(Fable)</span> 설계안 2.5는 필수</p></section>
+<div class="chk"><input type="checkbox" id="mail"><label for="mail">안내 메일을 받습니다</label></div><p class="help">기본 꺼짐, 동의를 거두면 바로 멈춤</p>
+<label class="f">가입 기기 표지 · 이름 <span class="tag auto">자동</span></label><p class="help">앱이 만든 값</p>
+<label class="f">가입 일시 · 앱 버전 · 운영체제 <span class="tag auto">자동</span></label><p class="help">앱이 붙임</p>
+<label class="f">접속 주소(IP) · 국가 <span class="tag auto">자동</span></label><p class="help">서버가 붙임, 3개월 뒤 삭제</p>
+<label class="f">갈래(베타 · 상용) <span class="tag auto">자동</span></label><p class="help">앱 판에 따라</p>
+<p class="help">이름 · 휴대전화는 개인정보 처리 방침의 수집 항목 표에 없어 베타 가입 항목이 아닙니다</p></section>
 
 <section data-step="5" hidden><h2>서비스 연결</h2>
-<p class="help">이용할 사업군을 고릅니다. 나중에 마이홈에서 더하거나 끊을 수 있습니다(SA-23 · SA-24). Hi Silver를 고르면 지정인 연결 단계가 이어집니다.</p>
+<p class="help">이용할 사업군을 고릅니다. 나중에 마이홈에서 더하거나 끊을 수 있습니다. Hi Silver를 고르면 지정인 연결 단계가 이어집니다.</p>
 <div id="bizList"></div></section>
 
 <section data-step="6" hidden><h2>가입 완료</h2>
@@ -57,6 +57,7 @@
 <p class="help" id="stepMsg" hidden></p>
 <div style="margin-top:20px"><button class="btn ghost" type="button" id="prev" disabled>이전</button> <button class="btn" type="button" id="next">다음</button></div>
 </div></main>
+<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/policies.html">이용약관 및 정책</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
 <script src="sso.js?v=261204b"></script>
 <script>
 (function(){

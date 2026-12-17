@@ -2,19 +2,20 @@
 <header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN 통합회원</a><span class="sess"><span id="sess">로그인 전</span> <button class="btn ghost" id="ext" type="button">연장</button> · <a href="mypage.html" data-keep-svc>마이홈</a></span></header>
 <main>
 <div class="card" id="id"><h1>아이디 찾기</h1><p class="off" data-closed></p>
-<p class="help">가입한 이메일 주소로 안내를 보냅니다. 화면에 아이디를 내지 않습니다(SA-14). 상용에서는 본인인증 결과로도 찾습니다.</p>
+<p class="help">가입한 이메일 주소로 안내를 보냅니다. 화면에 아이디를 내지 않습니다. 상용에서는 본인인증 결과로도 찾습니다.</p>
 <label class="f" for="fidEmail">이메일 주소</label><input type="email" id="fidEmail">
 <p class="help" id="fidMsg" hidden></p><button class="btn" type="button" id="fidBtn">안내 메일 받기</button></div>
 <div class="card" id="pw"><h1>비밀번호 찾기</h1>
-<p class="help">이메일로 재설정 주소를 보냅니다(SA-15 · 메일 MS-02). 주소를 열면 새 비밀번호를 정합니다(SA-16).</p>
+<p class="help">이메일로 재설정 주소를 보냅니다. 주소를 열면 새 비밀번호를 정합니다.</p>
 <label class="f" for="fpwEmail">이메일 주소</label><input type="email" id="fpwEmail">
 <p class="help" id="fpwMsg" hidden></p><button class="btn" type="button" id="fpwBtn">재설정 메일 받기</button>
 <div id="resetBox" hidden><label class="f" for="np1">새 비밀번호 <span class="tag req">필수</span></label><input type="password" id="np1" placeholder="10자 이상">
-<p class="help">10자 이상(SF-02 · 스탠다드 1.0) <span class="hold">판정 대기(Fable)</span> 설계안 2.5는 8~20자</p>
+<p class="help">10자 이상</p>
 <label class="f" for="np2">새 비밀번호 확인</label><input type="password" id="np2">
 <p class="help" id="npMsg" hidden></p><button class="btn" type="button" id="npBtn">비밀번호 바꾸기</button></div></div>
 <div class="links"><a href="login.html" data-keep-svc>로그인으로</a></div>
-</main><script src="sso.js?v=261204b"></script>
+</main><footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/policies.html">이용약관 및 정책</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
+<script src="sso.js?v=261204b"></script>
 <script>
 (function(){
 function go(btn,inp,api,msg){ document.getElementById(btn).addEventListener('click',function(){ var v=document.getElementById(inp).value, m=document.getElementById(msg);

@@ -4,50 +4,50 @@
 <h1>统一会员注册</h1><p class="off" data-closed></p>
 <div class="svc" data-svc hidden></div>
 <ol class="steps" id="steps"><li>1 类型</li><li>2 条款</li><li>3 认证</li><li>4 信息</li><li>5 服务连接</li><li>6 完成</li></ol>
-<p class="help" id="prog">1/6</p> <!-- SA-30 가입 진행 상태 -->
+<p class="help" id="prog">1/6</p>
 
 <section data-step="1"><h2>会员类型</h2>
 <div class="chk"><input type="radio" name="mtype" id="mInd" value="个人" checked><label for="mInd">个人</label></div>
 <div class="chk"><input type="radio" name="mtype" id="mCorp" value="기업" disabled><label for="mCorp">企业(B2B · B2G) — 单独套餐,目前不受理</label></div>
 <p class="notice">会员是HIVEN 8个业务群通用的统一会员(含免费基本服务)。订阅(付费服务)需在注册后于"订阅管理(单独画面)"另行申请。</p>
-<p class="help">使用对象:年满19周岁(SF-03 · 代表 12-11 14:44 决定 X-5)</p></section>
+<p class="help">使用对象:年满19周岁</p></section>
 
 <section data-step="2" hidden><h2>同意条款</h2>
 <div class="chk"><input type="checkbox" id="cAll"><label for="cAll"><b>全部同意</b></label></div>
 <div class="chk"><input type="checkbox" class="c" id="cTos" data-kind="tos"><label for="cTos">我同意使用条款 <span class="tag req">必填</span></label> <a href="https://hiven.center/zh/policies.html" target="_blank">查看全文</a></div>
-<p class="help">版本号: <span data-ver="tos">待判定(Fable)</span> · 同意时间: <span data-at="tos">—</span></p>
+<p class="help">版本号: <span data-ver="tos">—</span> · 同意时间: <span data-at="tos">—</span></p>
 <div class="chk"><input type="checkbox" class="c" id="cPi" data-kind="pi"><label for="cPi">我同意收集和使用个人信息 <span class="tag req">必填</span></label> <a href="https://hiven.center/zh/policies.html" target="_blank">查看全文</a></div>
-<p class="help">版本号: <span data-ver="pi">待判定(Fable)</span> · 同意时间: <span data-at="pi">—</span></p>
+<p class="help">版本号: <span data-ver="pi">—</span> · 同意时间: <span data-at="pi">—</span></p>
 <table class="t"><tr><th>项目</th><th>目的</th><th>保存期限</th></tr>
 <tr><td>电子邮箱</td><td>账户区分 · 本人确认 · 必要通知</td><td>注销后立即(5日内)销毁</td></tr>
 <tr><td>密码(转换值)</td><td>本人确认</td><td>同上,不保存原文</td></tr>
 <tr><td>确认年满19周岁</td><td>确认使用对象</td><td>同上</td></tr>
 <tr><td>注册设备标识 · 名称、注册时间 · 应用版本 · 操作系统</td><td>设备区分 · 注册记录 · 支持</td><td>同上</td></tr>
 <tr><td>访问地址(IP) · 国家</td><td>防止不正当注册 · 确认服务地区</td><td>3个月后自动删除</td></tr></table>
-<p class="help">不收集:居民登记号 · 出生日期 · 电话号码 · 地址 · 卡号 · 账号 · 文件 · 保险箱内容 · 保险箱密钥 · 恢复二维码 (SF-90~92)</p></section>
+<p class="help">不收集:居民登记号 · 出生日期 · 电话号码 · 地址 · 卡号 · 账号 · 文件 · 保险箱内容 · 保险箱密钥 · 恢复二维码</p></section>
 
 <section data-step="3" hidden><h2>本人确认(测试版:邮件确认)</h2>
 <label class="f" for="email">电子邮箱 <span class="tag req">必填</span></label><input type="email" id="email" autocomplete="email">
-<p class="help">账户区分 · 本人确认 · 必要通知(SF-01)。打开确认邮件中的地址即完成注册(SA-02 · MS-01)。</p>
-<p class="help">五种外部实名认证(共同 · 金融 · 简易 · 手机 · i-PIN)在商用 · 机构签约之后 <span class="hold">准备中</span></p></section>
+<p class="help">账户区分 · 本人确认 · 必要通知。打开确认邮件中的地址即完成注册。</p>
+<p class="help">五种外部实名认证(共同 · 金融 · 简易 · 手机 · i-PIN)在商用 · 机构签约之后</p></section>
 
 <section data-step="4" hidden><h2>填写信息</h2>
 <label class="f" for="pw1">密码 <span class="tag req">必填</span></label><input type="password" id="pw1" placeholder="密码(10个字符以上)" autocomplete="new-password">
-<p class="help">10个字符以上,仅保存不可还原的转换值(SF-02) <span class="hold">待判定(Fable)</span> 设计案 2.5 · 示例为8~20个字符组合</p>
+<p class="help">10个字符以上,仅保存不可还原的转换值</p>
 <label class="f" for="pw2">确认密码 <span class="tag req">必填</span></label><input type="password" id="pw2" autocomplete="new-password">
 <label class="f">确认年满19周岁 <span class="tag req">必填</span></label>
-<div class="chk"><input type="checkbox" id="age19"><label for="age19">我已年满19周岁</label></div><p class="help">不收集出生日期(SF-03)</p>
-<label class="f" for="nick">称呼 <span class="tag opt">选填</span></label><input type="text" id="nick" maxlength="20"><p class="help">通知中的称呼,20个字符以内(SF-09)</p>
+<div class="chk"><input type="checkbox" id="age19"><label for="age19">我已年满19周岁</label></div><p class="help">不收集出生日期</p>
+<label class="f" for="nick">称呼 <span class="tag opt">选填</span></label><input type="text" id="nick" maxlength="20"><p class="help">通知中的称呼,20个字符以内</p>
 <label class="f">接收通知邮件 <span class="tag opt">选填</span></label>
-<div class="chk"><input type="checkbox" id="mail"><label for="mail">我接收通知邮件</label></div><p class="help">默认关闭,撤回同意后立即停止(SF-10)</p>
-<label class="f">注册设备标识 · 名称 <span class="tag auto">自动</span></label><p class="help">应用生成的值(SF-06)</p>
-<label class="f">注册时间 · 应用版本 · 操作系统 <span class="tag auto">自动</span></label><p class="help">由应用附加(SF-07)</p>
-<label class="f">访问地址(IP) · 国家 <span class="tag auto">自动</span></label><p class="help">由服务器附加,3个月后删除(SF-08)</p>
-<label class="f">类别(测试版 · 商用) <span class="tag auto">自动</span></label><p class="help">取决于应用版本(SF-11)</p>
-<p class="help">姓名 · 手机不在方针表中,因此不是测试版注册项目(标准 1.0 第2章) <span class="hold">待判定(Fable)</span> 设计案 2.5中为必填</p></section>
+<div class="chk"><input type="checkbox" id="mail"><label for="mail">我接收通知邮件</label></div><p class="help">默认关闭,撤回同意后立即停止</p>
+<label class="f">注册设备标识 · 名称 <span class="tag auto">自动</span></label><p class="help">应用生成的值</p>
+<label class="f">注册时间 · 应用版本 · 操作系统 <span class="tag auto">自动</span></label><p class="help">由应用附加</p>
+<label class="f">访问地址(IP) · 国家 <span class="tag auto">自动</span></label><p class="help">由服务器附加,3个月后删除</p>
+<label class="f">类别(测试版 · 商用) <span class="tag auto">自动</span></label><p class="help">取决于应用版本</p>
+<p class="help">姓名 · 手机不在方针表中,因此不是测试版注册项目</p></section>
 
 <section data-step="5" hidden><h2>服务连接</h2>
-<p class="help">选择要使用的业务群。之后可在我的主页中添加或断开(SA-23 · SA-24)。选择 Hi Silver 后将进入指定人连接步骤。</p>
+<p class="help">选择要使用的业务群。之后可在我的主页中添加或断开。选择 Hi Silver 后将进入指定人连接步骤。</p>
 <div id="bizList"></div></section>
 
 <section data-step="6" hidden><h2>注册完成</h2>
@@ -57,6 +57,7 @@
 <p class="help" id="stepMsg" hidden></p>
 <div style="margin-top:20px"><button class="btn ghost" type="button" id="prev" disabled>上一步</button> <button class="btn" type="button" id="next">下一步</button></div>
 </div></main>
+<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/zh/policies.html">条款与政策</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
 <script src="sso.js?v=261204b"></script>
 <script>
 (function(){

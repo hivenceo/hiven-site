@@ -2,19 +2,20 @@
 <header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN — единый аккаунт</a><span class="sess"><span id="sess">Вход не выполнен</span> <button class="btn ghost" id="ext" type="button">Продлить</button> · <a href="mypage.html" data-keep-svc>Мой кабинет</a></span></header>
 <main>
 <div class="card" id="id"><h1>Найти ID</h1><p class="off" data-closed></p>
-<p class="help">Инструкция отправляется на адрес e-mail, указанный при регистрации. ID на экране не показывается (SA-14). В коммерческой версии поиск возможен и по результату подтверждения личности.</p>
+<p class="help">Инструкция отправляется на адрес e-mail, указанный при регистрации. ID на экране не показывается. В коммерческой версии поиск возможен и по результату подтверждения личности.</p>
 <label class="f" for="fidEmail">Адрес e-mail</label><input type="email" id="fidEmail">
 <p class="help" id="fidMsg" hidden></p><button class="btn" type="button" id="fidBtn">Получить письмо</button></div>
 <div class="card" id="pw"><h1>Восстановить пароль</h1>
-<p class="help">Ссылка для сброса отправляется на e-mail (SA-15 · письмо MS-02). Откройте её и задайте новый пароль (SA-16).</p>
+<p class="help">Ссылка для сброса отправляется на e-mail. Откройте её и задайте новый пароль.</p>
 <label class="f" for="fpwEmail">Адрес e-mail</label><input type="email" id="fpwEmail">
 <p class="help" id="fpwMsg" hidden></p><button class="btn" type="button" id="fpwBtn">Получить письмо для сброса</button>
 <div id="resetBox" hidden><label class="f" for="np1">Новый пароль <span class="tag req">Обязательно</span></label><input type="password" id="np1" placeholder="Не менее 10 символов">
-<p class="help">Не менее 10 символов (SF-02 · Стандарт 1.0) <span class="hold">Ожидает решения (Fable)</span> В проекте 2.5 — 8–20 символов</p>
+<p class="help">Не менее 10 символов</p>
 <label class="f" for="np2">Повторите новый пароль</label><input type="password" id="np2">
 <p class="help" id="npMsg" hidden></p><button class="btn" type="button" id="npBtn">Сменить пароль</button></div></div>
 <div class="links"><a href="login.html" data-keep-svc>К входу</a></div>
-</main><script src="sso.js?v=261204b"></script>
+</main><footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/ru/policies.html">Условия и политики</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
+<script src="sso.js?v=261204b"></script>
 <script>
 (function(){
 function go(btn,inp,api,msg){ document.getElementById(btn).addEventListener('click',function(){ var v=document.getElementById(inp).value, m=document.getElementById(msg);

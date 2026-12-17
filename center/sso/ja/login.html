@@ -5,27 +5,27 @@
 <h1>統合ログイン</h1><!-- 중소벤처24 onepass.smes.go.kr/login 구성 1:1 대응(실행서 대응표) --><p class="off" data-closed></p>
 <div class="svc" data-svc hidden></div>
 <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="ind">一般会員</button><button type="button" role="tab" aria-selected="false" data-tab="corp">企業会員</button></div>
-<p class="notice" id="corpNote" hidden>企業会員(B2B・B2G)は別パッケージで後から追加されます(設計案 1章 5項)。現在は受け付けません。</p>
+<p class="notice" id="corpNote" hidden>企業会員(B2B・B2G)は別パッケージで後から追加されます。現在は受け付けません。</p>
 <form id="loginForm" novalidate>
 <label class="f" for="lid">ID(メールアドレス)</label><input type="text" id="lid" autocomplete="username">
 <label class="f" for="lpw">パスワード</label><input type="password" id="lpw" autocomplete="current-password">
 <div class="chk"><input type="checkbox" id="saveId"><label for="saveId">IDを保存</label></div>
 <p class="help" id="lmsg" hidden></p>
-<button class="btn" type="submit">ログイン</button> <!-- SA-03 /api/member/login, 5회 실패 잠금(설계안 2-2) -->
+<button class="btn" type="submit">ログイン</button>
 </form>
 <div class="links"><a href="find.html#id" data-keep-svc>ID検索</a><a href="find.html#pw" data-keep-svc>パスワード検索</a><a href="join.html" data-keep-svc>統合会員登録</a></div>
 </div>
 <div class="card">
-<h2>証明書ログイン(任意) <span class="hold">準備中</span></h2>
-<p class="help">会員はID・パスワードで十分です。証明書ログインは任意で、設計案 2-5 C-1・C-3モジュールを共用します。本人確認機関との契約前は開きません(SA-29)。</p>
+<h2>証明書ログイン(任意)</h2>
+<p class="help">会員はID・パスワードで十分です。証明書ログインは任意です。本人確認機関との契約前は開きません。</p>
 <div class="certs"><button type="button" disabled>共同認証書</button><button type="button" disabled>金融認証書</button><button type="button" disabled>簡易認証</button><button type="button" disabled>携帯電話認証</button><button type="button" disabled>アイピン認証</button></div>
 </div>
 <div class="card">
 <h2>既存の事業群アカウントをお持ちですか</h2>
-<p class="help">Hi Coffer など事業群で別に作ったアカウントは統合会員ひとつに切り替えます。切り替えると同じ固有ID(12桁)で8事業群を使います(SA-31)。</p>
+<p class="help">Hi Coffer など事業群で別に作ったアカウントは統合会員ひとつに切り替えます。切り替えると同じ固有ID(12桁)で8事業群を使います。</p>
 <button class="btn ghost" type="button" id="convBtn">統合会員に切り替え</button> <p class="help" id="cmsg" hidden></p>
 </div>
-<footer class="links"><a href="https://hiven.center/ja/policies.html">個人情報処理方針</a><a href="https://hiven.center/ja/policies.html">利用規約およびポリシー</a><a href="mailto:assist@hiven.ai.kr">カスタマーサポート(assist@hiven.ai.kr)</a><span>運営: HIVEN</span></footer>
+<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/ja/policies.html">利用規約とポリシー</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
 </main>
 <script src="sso.js?v=261204b"></script>
 <script>

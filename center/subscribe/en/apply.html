@@ -13,35 +13,35 @@
 
 <section class="step" id="s2" aria-disabled="true"><h2>② Consent</h2>
 <table><thead><tr><th>Consent</th><th>Required</th><th>Version</th><th>Consent time</th></tr></thead><tbody id="cons"></tbody></table>
-<p class="note">Version numbers of the terms · notice texts are shown after the SC-21 source is connected (to be confirmed). The time is this device's clock at the moment of checking; the server (PG-01) record is authoritative.</p>
+<p class="note">Version numbers of the terms · notice texts are shown after the source is connected (to be confirmed). The time is this device's clock at the moment of checking; the server (PG-01) record is authoritative.</p>
 <button id="b2">Next</button><div class="msg" id="m2"></div></section>
 
 <section class="step" id="s3" aria-disabled="true"><h2>③ Certificate steps</h2>
-<p class="note">The certificate types · scope required by the PG need to be confirmed (Q-C1 · X-11). Until confirmed, the baseline is the joint certificate. HIVEN does not receive or store certificates · passwords · signature originals.</p>
+<p class="note">The certificate types · scope required by the PG need to be confirmed. Until confirmed, the baseline is the joint certificate. HIVEN does not receive or store certificates · passwords · signature originals.</p>
 <h3>C-1 Check program installation</h3>
-<p>Check whether the joint certificate program (Non-ActiveX) works on this PC. The provider · official distribution address need to be confirmed (Q-C2 · X-12); until then no installation address is shown.</p>
+<p>Check whether the joint certificate program (Non-ActiveX) works on this PC. The provider · official distribution address need to be confirmed; until then no installation address is shown.</p>
 <button id="c1">Check installation</button> <button class="sub" id="c1r">Check again</button><div class="msg" id="mc1"></div>
 <h3>C-2 Check root trust</h3>
 <p>Compare the SHA-256 value of the top-level certification authority (KISA RootCA) certificate shown during installation directly with the official value posted by the KISA Electronic Signature Certification Management Center. HIVEN screens do not show the hash value.
- Official posting: <a href="https://rootca.kisa.or.kr/" target="_blank" rel="noopener noreferrer">rootca.kisa.or.kr</a> <span class="note">(exact posting page address to be confirmed Q-C3)</span></p>
+ Official posting: <a href="https://rootca.kisa.or.kr/" target="_blank" rel="noopener noreferrer">rootca.kisa.or.kr</a> <span class="note">(exact posting page address to be confirmed)</span></p>
 <label><input type="checkbox" id="c2ok"> I compared it with the official posted value and confirmed it matches.</label>
 <button id="c2">Record check</button><div class="msg" id="mc2"></div>
 <h3>C-3 Electronic signature identity verification</h3>
-<p>When the verification institution's window opens, proceed there: storage location → choose certificate → certificate password → sign (institution to be confirmed X-01). HIVEN screens have no password field.</p>
+<p>When the verification institution's window opens, proceed there: storage location → choose certificate → certificate password → sign (institution to be confirmed). HIVEN screens have no password field.</p>
 <button id="c3">Open verification window</button><div class="msg" id="mc3"></div>
 <h3>C-4 Verification pass token</h3>
 <table><tbody>
 <tr><th>Verification method</th><td id="t_way">Joint certificate</td></tr>
 <tr><th>Compare verification result · member info</th><td id="t_match">—</td></tr>
-<tr><th>Pass token validity</th><td id="t_ttl">To be confirmed (Q-C4)</td></tr>
-<tr><th>Storage scope</th><td>To be confirmed (Q-13 · X-08 · Q-C5)</td></tr>
+<tr><th>Pass token validity</th><td id="t_ttl">To be confirmed</td></tr>
+<tr><th>Storage scope</th><td>To be confirmed</td></tr>
 </tbody></table>
 <button id="c4">Compare results</button><div class="msg" id="mc4"></div></section>
 
 <section class="step" id="s4" aria-disabled="true"><h2>④ Payment method · medium</h2>
 <label><input type="radio" name="way" value="Debit card"> Debit card</label>
 <label><input type="radio" name="way" value="Credit card"> Credit card</label>
-<p class="note">Card number · expiry · CVC are received by the PG in the PG payment window. The PG needs to be confirmed (X-09). The PG payment window is currently "not connected".</p>
+<p class="note">Card number · expiry · CVC are received by the PG in the PG payment window. The PG needs to be confirmed. The PG payment window is currently "not connected".</p>
 <button id="b4">Open PG payment window</button> <button class="sub" id="b4beta">Beta — skip payment and apply</button><div class="msg" id="m4"></div></section>
 
 <section class="step" id="s5" aria-disabled="true"><h2>⑤ Done</h2>
@@ -53,6 +53,7 @@
 <tr><th>How to cancel</th><td><a href="manage.html">My subscriptions</a>→ "Cancel" (after C-3 re-verification: scheduled for cancellation → remaining period kept → expiry)</td></tr>
 </tbody></table></section>
 </main>
+<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/en/policies.html">Terms &amp; Policies</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
 <script src="subscribe.js?v=261204b"></script>
 <script>
 (function(){
@@ -77,7 +78,7 @@ $('c1').onclick=c1;$('c1r').onclick=c1;
 $('c2').onclick=function(){if(!$('c2ok').checked){$('mc2').className='msg no';$('mc2').textContent='Check the comparison confirmation.';return;}SUB.API.certCheck({step:'C-2',root_user_confirmed:true}).then(function(r){st.cert.c2=!!r.ok;SUB.say($('mc2'),r,'Root trust check recorded');});};
 $('c3').onclick=function(){if(!st.cert.c1||!st.cert.c2){$('mc3').className='msg no';$('mc3').textContent='C-1 · C-2 come first.';return;}SUB.API.certVerify({purpose:'subscribe',biz:st.biz}).then(function(r){st.cert.c3=!!r.ok;SUB.say($('mc3'),r,'Signature verified');});};
 $('c4').onclick=function(){if(!st.cert.c3){$('mc4').className='msg no';$('mc4').textContent='C-3 comes first.';return;}SUB.API.certResult({member_id:st.member&&st.member.member_id}).then(function(r){st.cert.c4=!!r.ok;$('t_match').textContent=r.ok?'Match':(r.state||'Mismatch');if(r.ok&&r.ttl)$('t_ttl').textContent=r.ttl;SUB.say($('mc4'),r,'Verification passed');if(r.ok)open('s4');});};
-if(SUB.BETA){$('b4').disabled=true;} // 베타는 인증서 단계 · 결제 없이 신청 기록(설계안 2-5: 계약 전 C-1~C-4 501)
+if(SUB.BETA){$('b4').disabled=true;}
 function way(){var w=document.querySelector('input[name=way]:checked');return w?w.value:null;}
 $('b4').onclick=function(){if(!way()){$('m4').className='msg no';$('m4').textContent='Choose a payment method.';return;}
  SUB.API.certToPay({biz:st.biz}).then(function(r){if(!r.ok){SUB.say($('m4'),r);return;}SUB.API.checkout({biz:st.biz,pay_way:way()}).then(function(p){SUB.say($('m4'),p,'PG payment window call');});});};

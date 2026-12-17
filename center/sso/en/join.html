@@ -4,50 +4,50 @@
 <h1>Member sign-up</h1><p class="off" data-closed></p>
 <div class="svc" data-svc hidden></div>
 <ol class="steps" id="steps"><li>1 Type</li><li>2 Terms</li><li>3 Verification</li><li>4 Information</li><li>5 Service links</li><li>6 Done</li></ol>
-<p class="help" id="prog">1/6</p> <!-- SA-30 가입 진행 상태 -->
+<p class="help" id="prog">1/6</p>
 
 <section data-step="1"><h2>Member type</h2>
 <div class="chk"><input type="radio" name="mtype" id="mInd" value="Individual" checked><label for="mInd">Individual</label></div>
 <div class="chk"><input type="radio" name="mtype" id="mCorp" value="기업" disabled><label for="mCorp">Business (B2B · B2G) — separate package, not accepted now</label></div>
 <p class="notice">Members are unified members common to all 8 HIVEN business groups (free basic service included). Subscriptions (paid service) are applied for separately after sign-up in "Subscription management (separate screen)".</p>
-<p class="help">Eligibility: aged 19 or older (SF-03 · CEO decision X-5, 12-11 14:44)</p></section>
+<p class="help">Eligibility: aged 19 or older</p></section>
 
 <section data-step="2" hidden><h2>Consent to terms</h2>
 <div class="chk"><input type="checkbox" id="cAll"><label for="cAll"><b>Agree to all</b></label></div>
 <div class="chk"><input type="checkbox" class="c" id="cTos" data-kind="tos"><label for="cTos">I agree to the Terms of Use <span class="tag req">Required</span></label> <a href="https://hiven.center/en/policies.html" target="_blank">View full text</a></div>
-<p class="help">Version: <span data-ver="tos">Pending decision (Fable)</span> · Consent time: <span data-at="tos">—</span></p>
+<p class="help">Version: <span data-ver="tos">—</span> · Consent time: <span data-at="tos">—</span></p>
 <div class="chk"><input type="checkbox" class="c" id="cPi" data-kind="pi"><label for="cPi">I agree to the collection and use of personal information <span class="tag req">Required</span></label> <a href="https://hiven.center/en/policies.html" target="_blank">View full text</a></div>
-<p class="help">Version: <span data-ver="pi">Pending decision (Fable)</span> · Consent time: <span data-at="pi">—</span></p>
+<p class="help">Version: <span data-ver="pi">—</span> · Consent time: <span data-at="pi">—</span></p>
 <table class="t"><tr><th>Item</th><th>Purpose</th><th>Retention period</th></tr>
 <tr><td>Email address</td><td>Account identification · identity check · essential notices</td><td>Destroyed without delay upon withdrawal (within 5 days)</td></tr>
 <tr><td>Password (transformed value)</td><td>Identity check</td><td>Same; original is not stored</td></tr>
 <tr><td>Confirmation of being 19 or older</td><td>Eligibility check</td><td>Same</td></tr>
 <tr><td>Device tag · name at sign-up, sign-up time · app version · OS</td><td>Device identification · sign-up record · support</td><td>Same</td></tr>
 <tr><td>Access address (IP) · country</td><td>Preventing fraudulent sign-up · checking service region</td><td>Automatically deleted after 3 months</td></tr></table>
-<p class="help">Not collected: resident registration number · date of birth · phone number · address · card number · account number · files · vault contents · vault key · recovery QR (SF-90~92)</p></section>
+<p class="help">Not collected: resident registration number · date of birth · phone number · address · card number · account number · files · vault contents · vault key · recovery QR</p></section>
 
 <section data-step="3" hidden><h2>Identity check (beta: email confirmation)</h2>
 <label class="f" for="email">Email address <span class="tag req">Required</span></label><input type="email" id="email" autocomplete="email">
-<p class="help">Account identification · identity check · essential notices (SF-01). Sign-up completes when you open the link in the confirmation email (SA-02 · MS-01).</p>
-<p class="help">Five external verification methods (joint · financial · simple · mobile · i-PIN) after commercial launch · institutional contracts <span class="hold">Coming soon</span></p></section>
+<p class="help">Account identification · identity check · essential notices. Sign-up completes when you open the link in the confirmation email.</p>
+<p class="help">Five external verification methods (joint · financial · simple · mobile · i-PIN) after commercial launch · institutional contracts</p></section>
 
 <section data-step="4" hidden><h2>Enter information</h2>
 <label class="f" for="pw1">Password <span class="tag req">Required</span></label><input type="password" id="pw1" placeholder="Password (10+ characters)" autocomplete="new-password">
-<p class="help">10 or more characters; only an irreversibly transformed value is stored (SF-02) <span class="hold">Pending decision (Fable)</span> Design 2.5 · sample uses 8–20 character combinations</p>
+<p class="help">10 or more characters; only an irreversibly transformed value is stored</p>
 <label class="f" for="pw2">Confirm password <span class="tag req">Required</span></label><input type="password" id="pw2" autocomplete="new-password">
 <label class="f">Confirmation of being 19 or older <span class="tag req">Required</span></label>
-<div class="chk"><input type="checkbox" id="age19"><label for="age19">I am 19 or older</label></div><p class="help">Date of birth is not collected (SF-03)</p>
-<label class="f" for="nick">Display name <span class="tag opt">Optional</span></label><input type="text" id="nick" maxlength="20"><p class="help">How we address you in notices, up to 20 characters (SF-09)</p>
+<div class="chk"><input type="checkbox" id="age19"><label for="age19">I am 19 or older</label></div><p class="help">Date of birth is not collected</p>
+<label class="f" for="nick">Display name <span class="tag opt">Optional</span></label><input type="text" id="nick" maxlength="20"><p class="help">How we address you in notices, up to 20 characters</p>
 <label class="f">Notice emails <span class="tag opt">Optional</span></label>
-<div class="chk"><input type="checkbox" id="mail"><label for="mail">I want to receive notice emails</label></div><p class="help">Off by default; stops immediately when consent is withdrawn (SF-10)</p>
-<label class="f">Device tag · name at sign-up <span class="tag auto">Automatic</span></label><p class="help">Value created by the app (SF-06)</p>
-<label class="f">Sign-up time · app version · OS <span class="tag auto">Automatic</span></label><p class="help">Attached by the app (SF-07)</p>
-<label class="f">Access address (IP) · country <span class="tag auto">Automatic</span></label><p class="help">Attached by the server, deleted after 3 months (SF-08)</p>
-<label class="f">Track (beta · commercial) <span class="tag auto">Automatic</span></label><p class="help">Depends on the app version (SF-11)</p>
-<p class="help">Name · mobile phone are not in the policy table, so they are not beta sign-up items (Standard 1.0 ch. 2) <span class="hold">Pending decision (Fable)</span> Required in design 2.5</p></section>
+<div class="chk"><input type="checkbox" id="mail"><label for="mail">I want to receive notice emails</label></div><p class="help">Off by default; stops immediately when consent is withdrawn</p>
+<label class="f">Device tag · name at sign-up <span class="tag auto">Automatic</span></label><p class="help">Value created by the app</p>
+<label class="f">Sign-up time · app version · OS <span class="tag auto">Automatic</span></label><p class="help">Attached by the app</p>
+<label class="f">Access address (IP) · country <span class="tag auto">Automatic</span></label><p class="help">Attached by the server, deleted after 3 months</p>
+<label class="f">Track (beta · commercial) <span class="tag auto">Automatic</span></label><p class="help">Depends on the app version</p>
+<p class="help">Name · mobile phone are not in the policy table, so they are not beta sign-up items</p></section>
 
 <section data-step="5" hidden><h2>Service links</h2>
-<p class="help">Choose the business groups you will use. You can add or disconnect them later in My Home (SA-23 · SA-24). Choosing Hi Silver continues to the designee-link step.</p>
+<p class="help">Choose the business groups you will use. You can add or disconnect them later in My Home. Choosing Hi Silver continues to the designee-link step.</p>
 <div id="bizList"></div></section>
 
 <section data-step="6" hidden><h2>Sign-up complete</h2>
@@ -57,6 +57,7 @@
 <p class="help" id="stepMsg" hidden></p>
 <div style="margin-top:20px"><button class="btn ghost" type="button" id="prev" disabled>Previous</button> <button class="btn" type="button" id="next">Next</button></div>
 </div></main>
+<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/en/policies.html">Terms &amp; Policies</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
 <script src="sso.js?v=261204b"></script>
 <script>
 (function(){

@@ -13,12 +13,13 @@
 <table><thead><tr><th>时间</th><th>接收方</th><th>项目</th><th>依据同意(版本)</th></tr></thead><tbody id="share"><tr><td colspan="4">加载中</td></tr></tbody></table>
 <p class="note">卡号 · 账户 · 证书 · 密码 · 签名原文 HIVEN 不持有,因此不显示。</p>
 </main>
+<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/zh/policies.html">条款与政策</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
 <script src="subscribe.js?v=261204b"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i);};
 function empty(id,n,r){$(id).innerHTML='<tr><td colspan="'+n+'">'+(r.state==='未连接'?'未连接 ('+SUB.esc(r.api)+')':'无记录')+'</td></tr>';}
-function reauth(kind, biz, then){ // 민감 조작 C-3 재인증(설계안 2-5)
+function reauth(kind, biz, then){
  SUB.API.certVerify({purpose:kind,biz:biz,reauth:true}).then(function(r){if(!r.ok){SUB.say($('mAct'),r);return;}then();});
 }
 function act(e){var b=e.target.dataset;if(!b.act)return;

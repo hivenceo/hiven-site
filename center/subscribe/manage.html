@@ -13,12 +13,13 @@
 <table><thead><tr><th>시각</th><th>받은 곳</th><th>항목</th><th>근거 동의(판)</th></tr></thead><tbody id="share"><tr><td colspan="4">불러오는 중</td></tr></tbody></table>
 <p class="note">카드 번호 · 계좌 · 인증서 · 암호 · 서명 원문은 HIVEN이 갖지 않으므로 표시하지 않습니다.</p>
 </main>
+<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/policies.html">이용약관 및 정책</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
 <script src="subscribe.js?v=261204b"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i);};
 function empty(id,n,r){$(id).innerHTML='<tr><td colspan="'+n+'">'+(r.state==='미연동'?'미연동 ('+SUB.esc(r.api)+')':'기록 없음')+'</td></tr>';}
-function reauth(kind, biz, then){ // 민감 조작 C-3 재인증(설계안 2-5)
+function reauth(kind, biz, then){
  SUB.API.certVerify({purpose:kind,biz:biz,reauth:true}).then(function(r){if(!r.ok){SUB.say($('mAct'),r);return;}then();});
 }
 function act(e){var b=e.target.dataset;if(!b.act)return;

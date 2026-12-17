@@ -2,19 +2,20 @@
 <header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN Member</a><span class="sess"><span id="sess">Not logged in</span> <button class="btn ghost" id="ext" type="button">Extend</button> · <a href="mypage.html" data-keep-svc>My Home</a></span></header>
 <main>
 <div class="card" id="id"><h1>Find ID</h1><p class="off" data-closed></p>
-<p class="help">We send guidance to your registered email address. The ID is not shown on screen (SA-14). In the commercial version, identity verification results can also be used.</p>
+<p class="help">We send guidance to your registered email address. The ID is not shown on screen. In the commercial version, identity verification results can also be used.</p>
 <label class="f" for="fidEmail">Email address</label><input type="email" id="fidEmail">
 <p class="help" id="fidMsg" hidden></p><button class="btn" type="button" id="fidBtn">Get guidance email</button></div>
 <div class="card" id="pw"><h1>Find password</h1>
-<p class="help">We email you a reset link (SA-15 · mail MS-02). Open it to set a new password (SA-16).</p>
+<p class="help">We email you a reset link. Open it to set a new password.</p>
 <label class="f" for="fpwEmail">Email address</label><input type="email" id="fpwEmail">
 <p class="help" id="fpwMsg" hidden></p><button class="btn" type="button" id="fpwBtn">Get reset email</button>
 <div id="resetBox" hidden><label class="f" for="np1">New password <span class="tag req">Required</span></label><input type="password" id="np1" placeholder="10 or more characters">
-<p class="help">10 or more characters (SF-02 · Standard 1.0) <span class="hold">Pending decision (Fable)</span> Design 2.5: 8–20 characters</p>
+<p class="help">10 or more characters</p>
 <label class="f" for="np2">Confirm new password</label><input type="password" id="np2">
 <p class="help" id="npMsg" hidden></p><button class="btn" type="button" id="npBtn">Change password</button></div></div>
 <div class="links"><a href="login.html" data-keep-svc>Back to login</a></div>
-</main><script src="sso.js?v=261204b"></script>
+</main><footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/en/policies.html">Terms &amp; Policies</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
+<script src="sso.js?v=261204b"></script>
 <script>
 (function(){
 function go(btn,inp,api,msg){ document.getElementById(btn).addEventListener('click',function(){ var v=document.getElementById(inp).value, m=document.getElementById(msg);

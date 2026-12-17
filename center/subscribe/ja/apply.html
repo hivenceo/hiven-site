@@ -13,35 +13,35 @@
 
 <section class="step" id="s2" aria-disabled="true"><h2>② 同意</h2>
 <table><thead><tr><th>同意</th><th>必須</th><th>版番号</th><th>同意時刻</th></tr></thead><tbody id="cons"></tbody></table>
-<p class="note">規約・案内本文の版番号は SC-21 原典の連携後に表示(確認が必要)。時刻は同意チェック時点のこの端末の時計の値で、サーバー(PG-01)の記録が正本です。</p>
+<p class="note">規約・案内本文の版番号は 原典の連携後に表示(確認が必要)。時刻は同意チェック時点のこの端末の時計の値で、サーバー(PG-01)の記録が正本です。</p>
 <button id="b2">次へ</button><div class="msg" id="m2"></div></section>
 
 <section class="step" id="s3" aria-disabled="true"><h2>③ 証明書段階</h2>
-<p class="note">PG社が求める証明書の種類・義務範囲は確認が必要です(Q-C1・X-11)。確認前の基準は共同認証書です。証明書・暗号・署名の原文はHIVENが受け取らず保存しません。</p>
+<p class="note">PG社が求める証明書の種類・義務範囲は確認が必要です。確認前の基準は共同認証書です。証明書・暗号・署名の原文はHIVENが受け取らず保存しません。</p>
 <h3>C-1 プログラムのインストール確認</h3>
-<p>このPCで共同認証書プログラム(Non-ActiveX)が動作するか確認します。提供機関・公式配布アドレスは確認が必要(Q-C2・X-12)で、確認前はインストールアドレスを表示しません。</p>
+<p>このPCで共同認証書プログラム(Non-ActiveX)が動作するか確認します。提供機関・公式配布アドレスは確認が必要で、確認前はインストールアドレスを表示しません。</p>
 <button id="c1">インストール確認</button> <button class="sub" id="c1r">再確認</button><div class="msg" id="mc1"></div>
 <h3>C-2 ルート信頼の確認</h3>
 <p>インストール中に表示される最上位認証機関(KISA RootCA)証明書の SHA-256 値を、KISA 電子署名認証管理センターの公式掲示値と直接照合してください。HIVEN の画面はハッシュ値を記載しません。
- 公式掲示先: <a href="https://rootca.kisa.or.kr/" target="_blank" rel="noopener noreferrer">rootca.kisa.or.kr</a> <span class="note">(正確な掲示ページのアドレスは確認が必要 Q-C3)</span></p>
+ 公式掲示先: <a href="https://rootca.kisa.or.kr/" target="_blank" rel="noopener noreferrer">rootca.kisa.or.kr</a> <span class="note">(正確な掲示ページのアドレスは確認が必要)</span></p>
 <label><input type="checkbox" id="c2ok"> 公式掲示値と照合し、一致することを確認しました。</label>
 <button id="c2">確認を記録</button><div class="msg" id="mc2"></div>
 <h3>C-3 電子署名による本人認証</h3>
-<p>本人確認機関のウィンドウが開いたら、そのウィンドウで保存場所 → 証明書選択 → 証明書の暗号 → 署名 を進めます(機関の確認が必要 X-01)。HIVEN の画面には暗号の入力欄がありません。</p>
+<p>本人確認機関のウィンドウが開いたら、そのウィンドウで保存場所 → 証明書選択 → 証明書の暗号 → 署名 を進めます(機関の確認が必要)。HIVEN の画面には暗号の入力欄がありません。</p>
 <button id="c3">本人認証ウィンドウを開く</button><div class="msg" id="mc3"></div>
 <h3>C-4 認証通過トークン</h3>
 <table><tbody>
 <tr><th>認証手段</th><td id="t_way">共同認証書</td></tr>
 <tr><th>本人確認結果・会員情報の照合</th><td id="t_match">—</td></tr>
-<tr><th>認証通過トークンの有効時間</th><td id="t_ttl">確認が必要(Q-C4)</td></tr>
-<tr><th>保存範囲</th><td>確認が必要(Q-13・X-08・Q-C5)</td></tr>
+<tr><th>認証通過トークンの有効時間</th><td id="t_ttl">確認が必要</td></tr>
+<tr><th>保存範囲</th><td>確認が必要</td></tr>
 </tbody></table>
 <button id="c4">結果照合</button><div class="msg" id="mc4"></div></section>
 
 <section class="step" id="s4" aria-disabled="true"><h2>④ 決済方式・媒体</h2>
 <label><input type="radio" name="way" value="デビットカード"> デビットカード</label>
 <label><input type="radio" name="way" value="クレジットカード"> クレジットカード</label>
-<p class="note">カード番号・有効期限・CVCはPG社の決済ウィンドウでPG社が受け取ります。PG社は確認が必要です(X-09)。現在PG決済ウィンドウは「未連携」です。</p>
+<p class="note">カード番号・有効期限・CVCはPG社の決済ウィンドウでPG社が受け取ります。PG社は確認が必要です。現在PG決済ウィンドウは「未連携」です。</p>
 <button id="b4">PG決済ウィンドウを開く</button> <button class="sub" id="b4beta">ベータ — 決済を省いて申込</button><div class="msg" id="m4"></div></section>
 
 <section class="step" id="s5" aria-disabled="true"><h2>⑤ 完了</h2>
@@ -53,6 +53,7 @@
 <tr><th>解約方法</th><td><a href="manage.html">マイ購読</a>で「解約」(C-3 再認証の後 解約予定 → 残り期間維持 → 満了)</td></tr>
 </tbody></table></section>
 </main>
+<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/ja/policies.html">利用規約とポリシー</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
 <script src="subscribe.js?v=261204b"></script>
 <script>
 (function(){
@@ -77,7 +78,7 @@ $('c1').onclick=c1;$('c1r').onclick=c1;
 $('c2').onclick=function(){if(!$('c2ok').checked){$('mc2').className='msg no';$('mc2').textContent='照合確認にチェックしてください。';return;}SUB.API.certCheck({step:'C-2',root_user_confirmed:true}).then(function(r){st.cert.c2=!!r.ok;SUB.say($('mc2'),r,'ルート信頼の確認を記録しました');});};
 $('c3').onclick=function(){if(!st.cert.c1||!st.cert.c2){$('mc3').className='msg no';$('mc3').textContent='C-1・C-2 が先です。';return;}SUB.API.certVerify({purpose:'subscribe',biz:st.biz}).then(function(r){st.cert.c3=!!r.ok;SUB.say($('mc3'),r,'署名検証に成功');});};
 $('c4').onclick=function(){if(!st.cert.c3){$('mc4').className='msg no';$('mc4').textContent='C-3 が先です。';return;}SUB.API.certResult({member_id:st.member&&st.member.member_id}).then(function(r){st.cert.c4=!!r.ok;$('t_match').textContent=r.ok?'一致':(r.state||'不一致');if(r.ok&&r.ttl)$('t_ttl').textContent=r.ttl;SUB.say($('mc4'),r,'認証通過');if(r.ok)open('s4');});};
-if(SUB.BETA){$('b4').disabled=true;} // 베타는 인증서 단계 · 결제 없이 신청 기록(설계안 2-5: 계약 전 C-1~C-4 501)
+if(SUB.BETA){$('b4').disabled=true;}
 function way(){var w=document.querySelector('input[name=way]:checked');return w?w.value:null;}
 $('b4').onclick=function(){if(!way()){$('m4').className='msg no';$('m4').textContent='決済方式を選んでください。';return;}
  SUB.API.certToPay({biz:st.biz}).then(function(r){if(!r.ok){SUB.say($('m4'),r);return;}SUB.API.checkout({biz:st.biz,pay_way:way()}).then(function(p){SUB.say($('m4'),p,'PG決済ウィンドウの呼び出し');});});};

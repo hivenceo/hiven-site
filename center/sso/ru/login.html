@@ -5,27 +5,27 @@
 <h1>Единый вход</h1><!-- 중소벤처24 onepass.smes.go.kr/login 구성 1:1 대응(실행서 대응표) --><p class="off" data-closed></p>
 <div class="svc" data-svc hidden></div>
 <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="ind">Частный участник</button><button type="button" role="tab" aria-selected="false" data-tab="corp">Организация</button></div>
-<p class="notice" id="corpNote" hidden>Организации (B2B · B2G) будут добавлены позже отдельным пакетом (проект, гл. 1, п. 5). Сейчас не принимаются.</p>
+<p class="notice" id="corpNote" hidden>Организации (B2B · B2G) будут добавлены позже отдельным пакетом. Сейчас не принимаются.</p>
 <form id="loginForm" novalidate>
 <label class="f" for="lid">ID (адрес e-mail)</label><input type="text" id="lid" autocomplete="username">
 <label class="f" for="lpw">Пароль</label><input type="password" id="lpw" autocomplete="current-password">
 <div class="chk"><input type="checkbox" id="saveId"><label for="saveId">Запомнить ID</label></div>
 <p class="help" id="lmsg" hidden></p>
-<button class="btn" type="submit">Войти</button> <!-- SA-03 /api/member/login, 5회 실패 잠금(설계안 2-2) -->
+<button class="btn" type="submit">Войти</button>
 </form>
 <div class="links"><a href="find.html#id" data-keep-svc>Найти ID</a><a href="find.html#pw" data-keep-svc>Восстановить пароль</a><a href="join.html" data-keep-svc>Регистрация</a></div>
 </div>
 <div class="card">
-<h2>Вход по сертификату (необязательно) <span class="hold">В подготовке</span></h2>
-<p class="help">Участникам достаточно ID · пароля. Вход по сертификату необязателен и использует модули C-1 · C-3 проекта 2-5. До договоров с организациями проверки личности он не открыт (SA-29).</p>
+<h2>Вход по сертификату (необязательно)</h2>
+<p class="help">Участникам достаточно ID · пароля. Вход по сертификату необязателен. До договоров с организациями проверки личности он не открыт.</p>
 <div class="certs"><button type="button" disabled>Совместный сертификат</button><button type="button" disabled>Финансовый сертификат</button><button type="button" disabled>Упрощённая проверка</button><button type="button" disabled>Проверка по телефону</button><button type="button" disabled>Проверка i-PIN</button></div>
 </div>
 <div class="card">
 <h2>У вас уже есть аккаунт бизнес-группы?</h2>
-<p class="help">Аккаунты, созданные отдельно в бизнес-группах, например Hi Coffer, переводятся в один единый аккаунт. После перевода все 8 бизнес-групп доступны по одному уникальному ID (12 цифр) (SA-31).</p>
+<p class="help">Аккаунты, созданные отдельно в бизнес-группах, например Hi Coffer, переводятся в один единый аккаунт. После перевода все 8 бизнес-групп доступны по одному уникальному ID (12 цифр).</p>
 <button class="btn ghost" type="button" id="convBtn">Перейти на единый аккаунт</button> <p class="help" id="cmsg" hidden></p>
 </div>
-<footer class="links"><a href="https://hiven.center/ru/policies.html">Политика обработки персональных данных</a><a href="https://hiven.center/ru/policies.html">Условия использования и политики</a><a href="mailto:assist@hiven.ai.kr">Поддержка (assist@hiven.ai.kr)</a><span>Оператор: HIVEN</span></footer>
+<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/ru/policies.html">Условия и политики</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
 </main>
 <script src="sso.js?v=261204b"></script>
 <script>
