@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /assets/download/HIVEN-overview-
+Disallow: /assets/download/HIVEN-company-profile-
 Disallow: /assets/download/HIVEN-business-overview-
 Disallow: /assets/download/HIVEN-investor-report-
 Disallow: /assets/download/comeup/
