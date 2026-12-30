@@ -1,94 +1,83 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>html.hv-lock body>*:not(#hv-intro){display:none!important}</style><script>document.documentElement.classList.add("hv-lock")</script><script src="https://hiven.center/gate.js?v=261230a1"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HIVEN Subscription — Apply</title><link rel="stylesheet" href="../subscribe.css"></head><body>
-<header><b>HIVEN Subscription</b><nav><a href="index.html">Choose business group</a><a href="apply.html">Apply for subscription</a><a href="manage.html">My subscriptions</a></nav><span id="mb" class="note"></span></header>
+<title>HIVEN Subscription — apply</title><link rel="stylesheet" href="../subscribe.css"></head><body>
+<header><b>HIVEN Subscription</b><nav><a href="index.html">Choose a business group</a><a href="apply.html">Apply for a subscription</a><a href="manage.html">My subscriptions</a></nav><span id="mb" class="note"></span></header>
 <main>
-<h1>Apply for subscription</h1>
-<p class="note">Order: ① business group · plan → ② consent → ③ certificate steps C-1~C-4 → ④ payment → ⑤ done. Each step opens only after the previous one is finished.</p>
+<h1>Apply for a subscription</h1>
+<p class="note">Steps: ① business group · plan → ② consent → application → done. Each step opens after the previous one is finished. During beta there is no certificate step and no payment.</p>
 
 <section class="step" id="s1" aria-disabled="true"><h2>① Business group · plan</h2>
 <label>Business group <select id="biz"></select></label>
-<label>Plan <select id="plan"><option value="">No plan source (to be confirmed)</option></select></label>
-<p><span class="tag ok" id="betaTag">Free during beta</span> <span class="note">During the beta period all features are free and no payment is made.</span></p>
+<label>Plan <select id="plan"><option value="">—</option></select></label>
+<p><span class="tag ok" id="betaTag">Free during beta</span> <span class="note">All features are free during the beta period and no payment is made.</span></p>
 <button id="b1">Next</button><div class="msg" id="m1"></div></section>
 
 <section class="step" id="s2" aria-disabled="true"><h2>② Consent</h2>
-<table><thead><tr><th>Consent</th><th>Required</th><th>Version</th><th>Consent time</th></tr></thead><tbody id="cons"></tbody></table>
-<p class="note">Version numbers of the terms · notice texts are shown after the source is connected (to be confirmed). The time is this device's clock at the moment of checking; the server (PG-01) record is authoritative.</p>
+<table><thead><tr><th>Consent</th><th>Required</th><th>Version</th><th>Time of consent</th></tr></thead><tbody id="cons"></tbody></table>
+<p class="note">The version number comes from the server. The time is this device’s clock when you tick the box; the server record is authoritative.</p>
 <button id="b2">Next</button><div class="msg" id="m2"></div></section>
 
-<section class="step" id="s3" aria-disabled="true"><h2>③ Certificate steps</h2>
-<p class="note">The certificate types · scope required by the PG need to be confirmed. Until confirmed, the baseline is the joint certificate. HIVEN does not receive or store certificates · passwords · signature originals.</p>
-<h3>C-1 Check program installation</h3>
-<p>Check whether the joint certificate program (Non-ActiveX) works on this PC. The provider · official distribution address need to be confirmed; until then no installation address is shown.</p>
-<button id="c1">Check installation</button> <button class="sub" id="c1r">Check again</button><div class="msg" id="mc1"></div>
-<h3>C-2 Check root trust</h3>
-<p>Compare the SHA-256 value of the top-level certification authority (KISA RootCA) certificate shown during installation directly with the official value posted by the KISA Electronic Signature Certification Management Center. HIVEN screens do not show the hash value.
- Official posting: <a href="https://rootca.kisa.or.kr/" target="_blank" rel="noopener noreferrer">rootca.kisa.or.kr</a> <span class="note">(exact posting page address to be confirmed)</span></p>
-<label><input type="checkbox" id="c2ok"> I compared it with the official posted value and confirmed it matches.</label>
-<button id="c2">Record check</button><div class="msg" id="mc2"></div>
-<h3>C-3 Electronic signature identity verification</h3>
-<p>When the verification institution's window opens, proceed there: storage location → choose certificate → certificate password → sign (institution to be confirmed). HIVEN screens have no password field.</p>
-<button id="c3">Open verification window</button><div class="msg" id="mc3"></div>
-<h3>C-4 Verification pass token</h3>
-<table><tbody>
-<tr><th>Verification method</th><td id="t_way">Joint certificate</td></tr>
-<tr><th>Compare verification result · member info</th><td id="t_match">—</td></tr>
-<tr><th>Pass token validity</th><td id="t_ttl">To be confirmed</td></tr>
-<tr><th>Storage scope</th><td>To be confirmed</td></tr>
-</tbody></table>
-<button id="c4">Compare results</button><div class="msg" id="mc4"></div></section>
+<section class="step" id="s4" aria-disabled="true"><h2>③ Application</h2>
+<p class="note">There is no payment during beta.</p>
+<button class="sub" id="b4beta" disabled>Apply free during beta</button><div class="msg" id="m4"></div></section>
 
-<section class="step" id="s4" aria-disabled="true"><h2>④ Payment method · medium</h2>
-<label><input type="radio" name="way" value="Debit card"> Debit card</label>
-<label><input type="radio" name="way" value="Credit card"> Credit card</label>
-<p class="note">Card number · expiry · CVC are received by the PG in the PG payment window. The PG needs to be confirmed. The PG payment window is currently "not connected".</p>
-<button id="b4">Open PG payment window</button> <button class="sub" id="b4beta">Beta — skip payment and apply</button><div class="msg" id="m4"></div></section>
-
-<section class="step" id="s5" aria-disabled="true"><h2>⑤ Done</h2>
+<section class="step" id="s5" aria-disabled="true"><h2>④ Done</h2>
 <table><tbody>
 <tr><th>Business group</th><td id="f_biz">—</td></tr>
 <tr><th>Subscription status</th><td id="f_state">—</td></tr>
 <tr><th>Next payment date</th><td id="f_next">—</td></tr>
 <tr><th>Subscription number</th><td id="f_id">—</td></tr>
-<tr><th>How to cancel</th><td><a href="manage.html">My subscriptions</a>→ "Cancel" (after C-3 re-verification: scheduled for cancellation → remaining period kept → expiry)</td></tr>
+<tr><th>How to cancel</th><td><a href="manage.html">My subscriptions</a> → “Cancel” (confirm again with your password · free beta subscriptions expire at once)</td></tr>
 </tbody></table></section>
 </main>
-<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/en/policies.html">Terms &amp; Policies</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
-<script src="subscribe.js?v=261204b"></script>
+<footer class="cf cf3"><div class="cf-l"><a href="/policies.html">Privacy Policy</a> · <a href="https://hiven.co.kr/policies.html">Terms of Use</a></div><div class="cf-m"><a href="https://hiven.ai.kr/">hiven.ai.kr</a><a href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="cf-r"><span>© 2026 HIVEN</span><a href="https://hiven.center/">hiven.center</a><a href="mailto:support@hiven.center">support@hiven.center</a></div></footer>
+<script src="../subscribe.js?v=261230h"></script>
+<script src="../../sso/who.js?v=261229d"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i);};
-var st={biz:SUB.qs('biz')||'hicoffer',cons:{},cert:{c1:false,c2:false,c3:false,c4:false},member:null};
-var CONS=[ // customer_form.json 0.2 동의 칸
- {k:'c_sub',l:'Paid service (subscription) terms',req:true},{k:'c_paid',l:'Paid service terms',req:true},
- {k:'c_trust',l:'Notice of processing outsourcing',req:true},{k:'c_abroad',l:'Notice of overseas storage',req:true},
- {k:'c_pg',l:'Consent to provision to PG (third party)',req:!SUB.BETA,beta:'Not collected in beta because nothing is passed to the PG'}];
+var st={biz:SUB.qs('biz')||'hicoffer',cons:{},member:null};
+var CONS=[ // 동의 칸
+ {k:'c_sub',l:'Paid service (subscription) terms',req:true,f:'/terms.html'},
+ {k:'c_trust',l:'Notice on outsourced processing',req:true,f:'/policies.html#p12'},{k:'c_abroad',l:'Notice on storage abroad',req:true,f:'/policies.html#p13'},
+ {k:'c_pg',l:'Consent to provision to the PG company (third party)',req:!SUB.BETA,beta:'Not asked for during beta, as nothing is passed to the PG'}];
 function open(id){$(id).removeAttribute('aria-disabled');}
+/* 앞 회원 값 막기: 회원 번호 · 동의 체크 · 신청 결과를 비우고 걸음을 처음으로 닫음 */
+var G=null;
+function wipe(){ $('mb').textContent=''; st.member=null; clearCons(); ['s1','s2','s4','s5'].forEach(function(i){$(i).setAttribute('aria-disabled','true');}); ['m1','m2','m4'].forEach(function(i){$(i).className='msg';$(i).textContent='';}); ['f_biz','f_state','f_next','f_id'].forEach(function(i){$(i).textContent='—';}); }
+/* 10분 동안 만지지 않으면 이 회원의 값을 비우고 칸과 단추를 닫음. 멈춘 뒤에 온 답은 who.js 가 버림. 다시 하려면 새로 열기 */
+var gone=false, touch=SUB.idle(function(){ if(!G||gone) return; gone=true; G.stop(); wipe(); [].forEach.call(document.querySelectorAll('main button, main input, main select'),function(n){n.disabled=true;}); $('s1').insertAdjacentHTML('beforebegin','<p class="msg wa">'+SUB.esc(SUB.st(SUB.IDLE))+'</p>'); });
 SUB.requireMember(SUB.qs('biz')||'hicoffer', function(m){
  st.member=m; SUB.memberBar($('mb'),m);
- if(m.linked) open('s1'); else {$('s1').insertAdjacentHTML('beforebegin','<p class="msg wa">The subscription procedure starts after unified member login (session not connected).</p>');}
+ if(m.linked){ G=HVWHO({id:m.member_id,ask:SUB.API.session,wipe:wipe,out:function(){location.replace(SUB.loginUrl(m.biz));},text:function(r){return SUB.why(r);}}); touch(); }
+ if(m.linked) open('s1'); else if(m.busy){SUB.say($('m1'),{ok:false});} else {$('s1').insertAdjacentHTML('beforebegin','<p class="msg wa">The subscription procedure starts after you log in as a member (session not connected).</p>');}
  $('biz').innerHTML=SUB.BIZ.map(function(b){return '<option value="'+b.id+'"'+(b.open?'':' disabled')+(b.id===st.biz?' selected':'')+'>'+SUB.esc(b.name)+(b.open?'':' (coming soon)')+'</option>';}).join('');
- $('cons').innerHTML=CONS.map(function(c){return '<tr><td><label><input type="checkbox" data-k="'+c.k+'"'+(c.req||!c.beta?'':' disabled')+'> '+SUB.esc(c.l)+'</label>'+(c.beta&&!c.req?'<div class="note">'+c.beta+'</div>':'')+'</td><td>'+(c.req?'Required':'Excluded in beta')+'</td><td>To be confirmed</td><td id="t_'+c.k+'">—</td></tr>';}).join('');
- $('cons').addEventListener('change',function(e){var k=e.target.dataset.k;if(!k)return;st.cons[k]=e.target.checked?new Date().toISOString():null;$('t_'+k).textContent=st.cons[k]?st.cons[k].replace('T',' ').slice(0,19)+'Z':'—';});
+ $('cons').innerHTML=CONS.map(function(c){return '<tr><td><label><input type="checkbox" data-k="'+c.k+'"'+(st.ver&&(c.req||!c.beta)?'':' disabled')+'> '+SUB.esc(c.l)+'</label>'+(c.f?' <a href="'+c.f+'" target="_blank">View full text</a>':'')+(c.beta&&!c.req?'<div class="note">'+c.beta+'</div>':'')+'</td><td>'+(c.req?'Required':'Not in beta')+'</td><td'+(c.req?' data-sv':'')+'>'+(c.req&&st.ver||'—')+'</td><td id="t_'+c.k+'">—</td></tr>';}).join('');
+ fillPlans(); $('cons').addEventListener('change',function(e){var k=e.target.dataset.k;if(!k||!st.ver)return;st.cons[k]=e.target.checked?new Date().toISOString():null;$('t_'+k).textContent=st.cons[k]?SUB.kst(st.cons[k]):'—';});
 });
-$('b1').onclick=function(){var b=SUB.bizOf($('biz').value);if(!b||!b.open){$('m1').className='msg no';$('m1').textContent='This business group cannot be subscribed to.';return;}st.biz=b.id;open('s2');$('m1').className='msg ok';$('m1').textContent=b.name+' Optional';};
-$('b2').onclick=function(){var miss=CONS.filter(function(c){return c.req&&!st.cons[c.k];});if(miss.length){$('m2').className='msg no';$('m2').textContent='Required consents: '+miss.map(function(c){return c.l;}).join(', ');return;}open('s3');if(SUB.BETA)open('s4');$('m2').className='msg ok';$('m2').textContent='Consent complete';};
-function c1(){SUB.API.certCheck({step:'C-1'}).then(function(r){st.cert.c1=!!r.ok;SUB.say($('mc1'),r,'Installed');});}
-$('c1').onclick=c1;$('c1r').onclick=c1;
-$('c2').onclick=function(){if(!$('c2ok').checked){$('mc2').className='msg no';$('mc2').textContent='Check the comparison confirmation.';return;}SUB.API.certCheck({step:'C-2',root_user_confirmed:true}).then(function(r){st.cert.c2=!!r.ok;SUB.say($('mc2'),r,'Root trust check recorded');});};
-$('c3').onclick=function(){if(!st.cert.c1||!st.cert.c2){$('mc3').className='msg no';$('mc3').textContent='C-1 · C-2 come first.';return;}SUB.API.certVerify({purpose:'subscribe',biz:st.biz}).then(function(r){st.cert.c3=!!r.ok;SUB.say($('mc3'),r,'Signature verified');});};
-$('c4').onclick=function(){if(!st.cert.c3){$('mc4').className='msg no';$('mc4').textContent='C-3 comes first.';return;}SUB.API.certResult({member_id:st.member&&st.member.member_id}).then(function(r){st.cert.c4=!!r.ok;$('t_match').textContent=r.ok?'Match':(r.state||'Mismatch');if(r.ok&&r.ttl)$('t_ttl').textContent=r.ttl;SUB.say($('mc4'),r,'Verification passed');if(r.ok)open('s4');});};
-if(SUB.BETA){$('b4').disabled=true;}
-function way(){var w=document.querySelector('input[name=way]:checked');return w?w.value:null;}
-$('b4').onclick=function(){if(!way()){$('m4').className='msg no';$('m4').textContent='Choose a payment method.';return;}
- SUB.API.certToPay({biz:st.biz}).then(function(r){if(!r.ok){SUB.say($('m4'),r);return;}SUB.API.checkout({biz:st.biz,pay_way:way()}).then(function(p){SUB.say($('m4'),p,'PG payment window call');});});};
-$('b4beta').onclick=function(){
- SUB.API.subApply({biz:st.biz,plan:$('plan').value||null,consents:st.cons,beta:true}).then(function(r){
-  SUB.say($('m4'),r,'Application recorded');open('s5');
+/* 상품은 서버의 목록에서만. 목록에 없으면 신청 단추를 닫아 둠 — 빈 상품을 보내는 길 0 */
+var plans={};
+function fillPlans(){ var x=plans[$('biz').value], L=x&&x.plans||[]; $('plan').innerHTML=L.length?L.map(function(p){return '<option value="'+SUB.esc(p)+'">'+SUB.esc(p)+'</option>';}).join(''):'<option value="">—</option>'; $('b4beta').disabled=!L.length; return L.length>0; }
+$('biz').addEventListener('change',fillPlans);
+function loadPlans(){ SUB.API.subPlans().then(function(r){ if(gone) return; if(!r.ok||!Array.isArray(r.items)){ SUB.say($('m1'),r); SUB.say($('m2'),r); return; }
+ r.items.forEach(function(x){plans[x.biz]=x;}); setVer(r.ver||''); if(!st.ver) SUB.say($('m2'),{ok:false}); fillPlans(); }); }
+loadPlans();
+/* 동의는 화면에 보인 판에만 남음: 판이 바뀌면 비우고, 판이 없는 동안은 체크를 잠금 */
+function clearCons(){ st.cons={}; [].forEach.call(document.querySelectorAll('#cons input'),function(n){n.checked=false;}); CONS.forEach(function(c){var t=$('t_'+c.k); if(t)t.textContent='—';}); $('s4').setAttribute('aria-disabled','true'); }
+function setVer(v){ if(v!==st.ver) clearCons(); st.ver=v; [].forEach.call(document.querySelectorAll('[data-sv]'),function(n){n.textContent=v||'—';});
+ [].forEach.call(document.querySelectorAll('#cons input'),function(n){var c=CONS.filter(function(x){return x.k===n.dataset.k;})[0]; n.disabled=!v||!(c.req||!c.beta);}); }
+/* 그 사이 판이 바뀜: 동의를 비우고 까닭을 보인 뒤 새 판을 받음. 받지 못하면 잠긴 채 */
+function reAsk(r){ setVer(''); SUB.say($('m2'),r); loadPlans(); }
+$('b1').onclick=function(){var b=SUB.bizOf($('biz').value);if(!b||!b.open){$('m1').className='msg no';$('m1').textContent='This business group is not open for subscription.';return;}if(!$('plan').value){$('m1').className='msg no';$('m1').textContent='There is no plan you can apply for right now.';return;}st.biz=b.id;open('s2');$('m1').className='msg ok';$('m1').textContent=b.name+' selected';};
+$('b2').onclick=function(){var miss=CONS.filter(function(c){return c.req&&!st.cons[c.k];});if(miss.length){$('m2').className='msg no';$('m2').textContent='Required consent: '+miss.map(function(c){return c.l;}).join(', ');return;}open('s4');$('m2').className='msg ok';$('m2').textContent='Consent recorded';};
+$('b4beta').onclick=function(){ var p=$('plan').value; if(!p||!plans[st.biz]||plans[st.biz].plans.indexOf(p)<0){$('m4').className='msg no';$('m4').textContent='There is no plan you can apply for right now.';return;}
+ if(!G){SUB.say($('m4'),st.member&&!st.member.busy?{ok:false,state:'미연동'}:{ok:false});return;} // 회원 번호를 모르면 보내지 않음
+ /* 저장은 신청 때 비밀번호를 다시 묻지 않고 지금 쿠키의 회원에게 적음 → 보내기 바로 앞에 번호를 다시 맞댐 */
+ G.same(function(){ SUB.API.subApply({biz:st.biz,plan:p,consents:st.cons,beta:true,ver:st.ver}).then(function(r){ G.when(function(){
+  SUB.say($('m4'),r,'Application recorded');if(!r.ok){if(r.why==='ver')reAsk(r);return;}open('s5'); // 서버가 기록한 신청만 완료로 넘어감
   $('f_biz').textContent=(SUB.bizOf(st.biz)||{}).name||'';
-  $('f_state').textContent=r.ok?(r.state||'Free during beta'):'Not connected — not recorded ('+r.api+')';
+  $('f_state').textContent=SUB.st(r.state)||'No value';
   $('f_next').textContent=SUB.BETA?'None (free during beta)':(r.next_pay||'—');
   $('f_id').textContent=r.sub_id||'—';
- });};
+ });});});};
 })();
 </script></body></html>

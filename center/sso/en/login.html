@@ -1,49 +1,74 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>html.hv-lock body>*:not(#hv-intro){display:none!important}</style><script>document.documentElement.classList.add("hv-lock")</script><script src="https://hiven.center/gate.js?v=261230a1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIVEN Unified Login</title><link rel="stylesheet" href="../sso.css"></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>html.hv-lock body>*:not(#hv-intro){display:none!important}</style><script>document.documentElement.classList.add("hv-lock")</script><script src="https://hiven.center/gate.js?v=261230a1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>HIVEN Member login</title><link rel="stylesheet" href="../sso.css"></head><body>
 <header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN Member</a><span class="sess"><span id="sess">Not logged in</span> <button class="btn ghost" id="ext" type="button">Extend</button> · <a href="mypage.html" data-keep-svc>My Home</a></span></header>
 <main>
 <div class="card">
-<h1>Unified login</h1><!-- 중소벤처24 onepass.smes.go.kr/login 구성 1:1 대응(실행서 대응표) --><p class="off" data-closed></p>
+<h1>Member login</h1><p class="off" data-closed></p>
 <div class="svc" data-svc hidden></div>
-<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="ind">Individual member</button><button type="button" role="tab" aria-selected="false" data-tab="corp">Business member</button></div>
-<p class="notice" id="corpNote" hidden>Business members (B2B · B2G) will be added later as a separate package. Not accepted now.</p>
+<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="ind">Individual member</button><button type="button" role="tab" aria-selected="false" data-tab="corp">Corporate member</button></div>
+<p class="notice" id="corpNote" hidden>Corporate membership (B2B · B2G) will be added later as a separate package. It is not accepted at this time.</p>
 <form id="loginForm" novalidate>
 <label class="f" for="lid">ID (email address)</label><input type="text" id="lid" autocomplete="username">
 <label class="f" for="lpw">Password</label><input type="password" id="lpw" autocomplete="current-password">
-<div class="chk"><input type="checkbox" id="saveId"><label for="saveId">Save ID</label></div>
 <p class="help" id="lmsg" hidden></p>
 <button class="btn" type="submit">Log in</button>
+<div id="reBox" hidden><button class="btn ghost" type="button" id="reMail" hidden></button> <p class="help" id="reMsg" hidden></p></div>
 </form>
-<div class="links"><a href="find.html#id" data-keep-svc>Find ID</a><a href="find.html#pw" data-keep-svc>Find password</a><a href="join.html" data-keep-svc>Member sign-up</a></div>
+<div class="links"><a href="find.html#pw" data-keep-svc>Forgot password</a><a href="join.html" data-keep-svc>Member sign-up</a></div>
+</div>
+<div class="card" id="rsCard" hidden><!-- 탈퇴 되살리기(SA-20 · F10-71). 글 셋이 모두 차기 전에는 보이지 않음 -->
+<h2 id="rsT"></h2><p class="help" id="rsH"></p>
+<form id="rsForm" novalidate>
+<label class="f" for="rsId">Email address</label><input type="email" id="rsId" autocomplete="username">
+<label class="f" for="rsPw">Password</label><input type="password" id="rsPw" autocomplete="current-password">
+<p class="help" id="rsMsg" hidden></p>
+<button class="btn ghost" type="submit" id="rsBtn"></button> <button class="btn ghost" type="button" id="rsPwBtn" hidden></button>
+</form>
 </div>
 <div class="card">
-<h2>Certificate login (optional)</h2>
-<p class="help">ID · password is enough for members. Certificate login is optional. It does not open before contracts with identity verification institutions.</p>
+<h2>Certificate login (optional) <span class="hold">Coming soon</span></h2>
+<p class="help">An ID and password are enough for members. Certificate login is optional and stays closed until contracts with identity verification agencies are in place.</p>
 <div class="certs"><button type="button" disabled>Joint certificate</button><button type="button" disabled>Financial certificate</button><button type="button" disabled>Simple authentication</button><button type="button" disabled>Mobile phone verification</button><button type="button" disabled>i-PIN verification</button></div>
 </div>
 <div class="card">
-<h2>Do you have an existing business-group account?</h2>
-<p class="help">Accounts created separately in business groups such as Hi Coffer are converted into one unified member account. After conversion, you use all 8 business groups with the same unique ID (12 digits).</p>
-<button class="btn ghost" type="button" id="convBtn">Convert to unified member</button> <p class="help" id="cmsg" hidden></p>
+<h2>Moving from free membership to a subscription</h2>
+<p class="help">Subscriptions (paid services) follow a separate procedure from membership. When you apply for a subscription, your membership changes from Free to Subscription.</p>
+<a class="btn ghost" id="convBtn" href="../../subscribe/en/apply.html">Apply for a subscription</a>
 </div>
-<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/en/policies.html">Terms &amp; Policies</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
 </main>
-<script src="sso.js?v=261204b"></script>
+<footer class="cf cf3"><div class="cf-l"><a href="/policies.html">Privacy Policy</a> · <a href="https://hiven.co.kr/policies.html">Terms of Use</a></div><div class="cf-m"><a href="https://hiven.ai.kr/">hiven.ai.kr</a><a href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="cf-r"><span>© 2026 HIVEN</span><a href="https://hiven.center/">hiven.center</a><a href="mailto:support@hiven.center">support@hiven.center</a></div></footer>
+<script src="../sso.js?v=261230g"></script>
 <script>
 (function(){
 var tabs=document.querySelectorAll('[data-tab]');
 tabs.forEach(function(b){ b.addEventListener('click',function(){ tabs.forEach(function(x){x.setAttribute('aria-selected',x===b);});
   var corp=b.dataset.tab==='corp'; document.getElementById('corpNote').hidden=!corp; document.getElementById('loginForm').hidden=corp; }); });
-var lid=document.getElementById('lid'), keep=localStorage.getItem('hiven_sso_saved_id');
-if(keep){ lid.value=keep; document.getElementById('saveId').checked=true; }
+var lid=document.getElementById('lid');
+try{ localStorage.removeItem('hiven_sso_saved_id'); }catch(e){} // 앞 판의 「아이디 저장」이 남긴 주소를 지움(F10-66). 이제 브라우저에 두지 않음
 document.getElementById('loginForm').addEventListener('submit',function(e){ e.preventDefault();
   var m=document.getElementById('lmsg');
   if(!SSO.isEmail(lid.value)||!document.getElementById('lpw').value){ SSO.msg(m,SSO.t('needAll')); return; }
-  if(document.getElementById('saveId').checked) localStorage.setItem('hiven_sso_saved_id',lid.value); else localStorage.removeItem('hiven_sso_saved_id');
-  SSO.call('login',{login_id:lid.value,password:document.getElementById('lpw').value,svc:(SSO.svc()||{}).id}).then(function(r){
-    if(r.ok&&!r.closed){ location.href=SSO.returnTo(); return; } // 로그인 성공 → 검사 통과한 return_uri(없으면 마이홈)
-    SSO.msg(m,r.closed?r.sa+' · '+r.msg:(r.msg||'')); });
+  var g=gen;
+  SSO.call('login',{email:lid.value,password:document.getElementById('lpw').value,svc:(SSO.svc()||{}).id}).then(function(r){
+    if(r.ok&&!r.closed){ lid.value=''; document.getElementById('lpw').value=''; if(window.BroadcastChannel) new BroadcastChannel('hv-who').postMessage(1); location.href=SSO.returnTo(); return; } // 로그인 성공 → 검사 통과한 return_uri(없으면 마이홈)
+    if(g!==gen) return; document.getElementById('reBox').hidden=r.why!=='mail'; // 비밀번호가 맞고 이메일 확인 앞일 때만
+    SSO.msg(m,r.msg||''); });
 });
-document.getElementById('convBtn').addEventListener('click',function(){ SSO.call('convert',{svc:(SSO.svc()||{}).id}).then(function(r){ SSO.msg(document.getElementById('cmsg'),r.sa+' · '+(r.msg||'')); }); });
+SSO.resend(document.getElementById('reMail'),document.getElementById('reMsg'),function(){ return lid.value; });
+// 탈퇴 되살리기: 유예 중에는 로그인이 없으므로 이메일과 비밀번호를 여기서 받음. 되살린 뒤 로그인은 위에서 다시 함
+if(SSO.g('restore_t')&&SSO.g('restore_help')&&SSO.g('restore_done')){ document.getElementById('rsT').textContent=document.getElementById('rsBtn').textContent=SSO.g('restore_t'); document.getElementById('rsH').textContent=SSO.g('restore_help'); document.getElementById('rsCard').hidden=false; }
+// 유예 중에 비밀번호를 잊은 분(F10-74): 이메일만 받음. 메일은 가입 때의 주소로만 가고, 화면의 글은 어느 주소든 같음
+if(SSO.g('restore_pw')&&SSO.g('restore_pw_sent')){ document.getElementById('rsPwBtn').textContent=SSO.g('restore_pw'); document.getElementById('rsPwBtn').hidden=false; }
+document.getElementById('rsPwBtn').addEventListener('click',function(){ var v=document.getElementById('rsId').value,m=document.getElementById('rsMsg'); var g=gen;
+  if(!SSO.isEmail(v)){ SSO.msg(m,SSO.t('emailBad')); return; }
+  SSO.call('pwReset',{email:v,restore:true}).then(function(r){ if(g===gen) SSO.msg(m,r.ok&&!r.closed?SSO.g('restore_pw_sent'):r.msg||''); }).catch(function(){ if(g===gen) SSO.msg(m,SSO.g('why_etc')); }); });
+document.getElementById('rsForm').addEventListener('submit',function(e){ e.preventDefault(); var i=document.getElementById('rsId'),p=document.getElementById('rsPw'),m=document.getElementById('rsMsg'),v=p.value;
+  if(!SSO.isEmail(i.value)||!v){ SSO.msg(m,SSO.t('needAll')); return; } p.value=''; var g=gen;
+  SSO.call('restore',{email:i.value,password:v}).then(function(r){ if(g!==gen) return; if(r.ok&&!r.closed) i.value=''; SSO.msg(m,r.ok&&!r.closed?SSO.g('restore_done'):r.msg||''); }).catch(function(){ if(g===gen) SSO.msg(m,SSO.g('why_etc')); }); });
+// 무료 → 구독 전환은 신청의 길 하나(저장이 신청과 전환 이력을 한 묶음으로 씀 · 갈2-0195). 온 사업군이 있으면 그 사업군을 이어 줌
+if(SSO.svc()) document.getElementById('convBtn').href='../../subscribe/en/apply.html?biz='+encodeURIComponent(SSO.svc().id);
 document.getElementById('ext').addEventListener('click',function(){ SSO.call('extend').then(function(){ SSO.session(document.getElementById('sess')); }); });
+var gen=0; function clean(){ gen++; ['lid','lpw','rsId','rsPw'].forEach(function(i){ document.getElementById(i).value=''; }); ['lmsg','reMsg','rsMsg'].forEach(function(i){ SSO.msg(document.getElementById(i),''); }); document.getElementById('reBox').hidden=true; } window.addEventListener('pagehide',clean); window.addEventListener('pageshow',function(e){ if(e.persisted) clean(); });
+// 10분 동안 만지지 않으면 적던 값과 안내를 비움. 적은 것이 있던 칸 아래에만 지웠다는 글을 보임
+SSO.idle(function(){ var v=function(i){ return document.getElementById(i).value; }, a=v('lid')||v('lpw'), b=v('rsId')||v('rsPw'); clean(); if(a) SSO.msg(document.getElementById('lmsg'),SSO.t('idle_clear')); if(b) SSO.msg(document.getElementById('rsMsg'),SSO.t('idle_clear')); });
 })();
 </script></body></html>

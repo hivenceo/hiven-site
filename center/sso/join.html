@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>html.hv-lock body>*:not(#hv-intro){display:none!important}</style><script>document.documentElement.classList.add("hv-lock")</script><script src="https://hiven.center/gate.js?v=261230a1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIVEN 통합회원 가입</title><link rel="stylesheet" href="sso.css"></head><body>
 <header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN 통합회원</a><span class="sess"><span id="sess">로그인 전</span> <button class="btn ghost" id="ext" type="button">연장</button> · <a href="mypage.html" data-keep-svc>마이홈</a></span></header>
 <main><div class="card">
-<h1>통합회원 가입</h1><p class="off" data-closed></p>
+<h1>통합회원 가입</h1><p class="off" data-closed="join"></p>
 <div class="svc" data-svc hidden></div>
-<ol class="steps" id="steps"><li>1 유형</li><li>2 약관</li><li>3 인증</li><li>4 정보</li><li>5 서비스 연결</li><li>6 완료</li></ol>
+<ol class="steps" id="steps"><li>1 유형</li><li>2 약관</li><li>3 인증</li><li>4 정보</li><li>5 서비스 연결</li><li>6 이메일 확인</li></ol>
 <p class="help" id="prog">1/6</p>
 
 <section data-step="1"><h2>회원 유형</h2>
@@ -14,22 +14,28 @@
 
 <section data-step="2" hidden><h2>약관 동의</h2>
 <div class="chk"><input type="checkbox" id="cAll"><label for="cAll"><b>모두 동의</b></label></div>
-<div class="chk"><input type="checkbox" class="c" id="cTos" data-kind="tos"><label for="cTos">이용약관에 동의합니다 <span class="tag req">필수</span></label> <a href="/policies.html" target="_blank">전문 보기</a></div>
-<p class="help">판 번호: <span data-ver="tos">—</span> · 동의 시각: <span data-at="tos">—</span></p>
+<div class="chk"><input type="checkbox" class="c" id="cTos" data-kind="tos"><label for="cTos">이용약관에 동의합니다 <span class="tag req">필수</span></label> <a href="https://hiven.co.kr/policies.html" target="_blank">전문 보기</a></div>
+<p class="help"><span data-t="ver_label">판 번호</span>: <span data-ver="tos">—</span> · <span data-t="at_label">동의 시각</span>: <span data-at="tos">—</span></p>
 <div class="chk"><input type="checkbox" class="c" id="cPi" data-kind="pi"><label for="cPi">개인정보 수집 · 이용에 동의합니다 <span class="tag req">필수</span></label> <a href="/policies.html" target="_blank">전문 보기</a></div>
-<p class="help">판 번호: <span data-ver="pi">—</span> · 동의 시각: <span data-at="pi">—</span></p>
+<p class="help"><span data-t="ver_label">판 번호</span>: <span data-ver="pi">—</span> · <span data-t="at_label">동의 시각</span>: <span data-at="pi">—</span></p>
 <table class="t"><tr><th>항목</th><th>목적</th><th>보유 기간</th></tr>
 <tr><td>이메일 주소</td><td>계정 구분 · 본인 확인 · 꼭 필요한 안내</td><td>탈퇴하면 지체 없이(5일 이내) 파기</td></tr>
 <tr><td>비밀번호(바꾼 값)</td><td>본인 확인</td><td>같음, 원문은 저장하지 않음</td></tr>
 <tr><td>만 19세 이상 확인</td><td>이용 대상 확인</td><td>같음</td></tr>
-<tr><td>가입 기기 표지 · 이름, 가입 일시 · 앱 버전 · 운영체제</td><td>기기 구분 · 가입 기록 · 지원</td><td>같음</td></tr>
-<tr><td>접속 주소(IP) · 국가</td><td>부정 가입 방지 · 제공 지역 확인</td><td>3개월 뒤 자동 삭제</td></tr></table>
+<tr><td>동의한 약관 · 방침의 판과 일시</td><td>동의 확인</td><td>같음, 동의 기록은 3년(파기한 뒤에는 식별 코드와 시각, 파기했다는 표시만)</td></tr>
+<tr><td>부르는 이름(선택)</td><td>안내 문구의 호칭</td><td>같음</td></tr>
+<tr><td>안내 메일 받기(선택)</td><td>안내 메일 발송</td><td>같음, 동의를 거두면 바로 멈춤</td></tr>
+<tr><td>연결 사업군(선택)</td><td>이용할 서비스 연결</td><td>같음</td></tr>
+<tr><td>고유 아이디 · 회원 구분(자동)</td><td>회원 식별 · 무료와 구독의 구분</td><td>같음</td></tr>
+<tr><td>가입 일시</td><td>가입 기록</td><td>같음</td></tr>
+<tr><td>접속 주소(IP) · 국가</td><td>부정 이용 방지 · 제공 지역 확인(가입 · 로그인 · 로그인 실패 · 탈퇴 때)</td><td>3개월 뒤 자동 삭제</td></tr></table>
 <p class="help">받지 않는 것: 주민등록번호 · 생년월일 · 전화번호 · 주소 · 카드 번호 · 계좌 번호 · 파일 · 금고 내용 · 금고 키 · 복구 QR</p></section>
 
 <section data-step="3" hidden><h2>본인 확인(베타: 이메일 확인)</h2>
 <label class="f" for="email">이메일 주소 <span class="tag req">필수</span></label><input type="email" id="email" autocomplete="email">
 <p class="help">계정 구분 · 본인 확인 · 꼭 필요한 안내. 확인 메일의 주소를 열면 가입이 끝납니다.</p>
-<p class="help">외부 본인인증 다섯 갈래(공동 · 금융 · 간편 · 휴대폰 · 아이핀)는 상용 · 기관 계약 뒤</p></section>
+<p class="help">확인하지 않은 가입은 확인 주소의 기한이 끝난 뒤 처음 도는 파기에서 지웁니다(많게는 하루 뒤).</p>
+</section>
 
 <section data-step="4" hidden><h2>정보 입력</h2>
 <label class="f" for="pw1">비밀번호 <span class="tag req">필수</span></label><input type="password" id="pw1" placeholder="비밀번호(10자 이상)" autocomplete="new-password">
@@ -40,52 +46,69 @@
 <label class="f" for="nick">부르는 이름 <span class="tag opt">선택</span></label><input type="text" id="nick" maxlength="20"><p class="help">안내 문구의 호칭, 20자 안</p>
 <label class="f">안내 메일 수신 <span class="tag opt">선택</span></label>
 <div class="chk"><input type="checkbox" id="mail"><label for="mail">안내 메일을 받습니다</label></div><p class="help">기본 꺼짐, 동의를 거두면 바로 멈춤</p>
-<label class="f">가입 기기 표지 · 이름 <span class="tag auto">자동</span></label><p class="help">앱이 만든 값</p>
-<label class="f">가입 일시 · 앱 버전 · 운영체제 <span class="tag auto">자동</span></label><p class="help">앱이 붙임</p>
+<label class="f">가입 일시 <span class="tag auto">자동</span></label><p class="help">서버가 붙임</p>
 <label class="f">접속 주소(IP) · 국가 <span class="tag auto">자동</span></label><p class="help">서버가 붙임, 3개월 뒤 삭제</p>
-<label class="f">갈래(베타 · 상용) <span class="tag auto">자동</span></label><p class="help">앱 판에 따라</p>
-<p class="help">이름 · 휴대전화는 개인정보 처리 방침의 수집 항목 표에 없어 베타 가입 항목이 아닙니다</p></section>
+<p class="help">이름 · 휴대전화는 방침 표에 없어 베타 가입 항목이 아닙니다</p></section>
 
 <section data-step="5" hidden><h2>서비스 연결</h2>
 <p class="help">이용할 사업군을 고릅니다. 나중에 마이홈에서 더하거나 끊을 수 있습니다. Hi Silver를 고르면 지정인 연결 단계가 이어집니다.</p>
 <div id="bizList"></div></section>
 
-<section data-step="6" hidden><h2>가입 완료</h2>
-<div class="done6 notice"><p>이메일: <span id="dEmail">—</span></p><p>고유 아이디: <span id="dId">서버 발급(12자리) — 가입 서버 열기 전</span></p><p>부르는 이름: <span id="dNick">—</span></p><p>가입 일시: <span id="dAt">서버 기록 — 가입 서버 열기 전</span></p><p>회원 가입이 완료되었습니다</p><p>* 베타 버전 기간에는 모든 기능이 무상으로 제공됩니다.</p></div>
-<p class="help" id="jmsg" hidden></p><a class="btn" href="login.html" data-keep-svc>로그인 하기</a></section>
+<section data-step="6" hidden><h2>이메일 확인</h2>
+<div class="done6 notice"><p>이메일: <span id="dEmail">—</span></p><p>확인 메일의 주소를 열면 가입이 끝납니다.</p></div>
+<p class="help" id="jmsg" hidden></p><button class="btn ghost" type="button" id="reMail" hidden></button></section>
 
 <p class="help" id="stepMsg" hidden></p>
 <div style="margin-top:20px"><button class="btn ghost" type="button" id="prev" disabled>이전</button> <button class="btn" type="button" id="next">다음</button></div>
 </div></main>
-<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/policies.html">이용약관 및 정책</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
-<script src="sso.js?v=261204b"></script>
+<footer class="cf cf3"><div class="cf-l"><a href="/policies.html">개인정보 처리 방침</a> · <a href="https://hiven.co.kr/policies.html">이용약관</a></div><div class="cf-m"><a href="https://hiven.ai.kr/">hiven.ai.kr</a><a href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="cf-r"><span>© 2026 HIVEN</span><a href="https://hiven.center/">hiven.center</a><a href="mailto:support@hiven.center">support@hiven.center</a></div></footer>
+<script src="sso.js?v=261230g"></script>
 <script>
 (function(){
 var step=1, secs=document.querySelectorAll('section[data-step]'), lis=document.querySelectorAll('#steps li'), consentAt={};
 var box=document.getElementById('bizList');
 SSO.BIZ.forEach(function(b,i){ var d=document.createElement('div'); d.className='chk'; d.innerHTML='<input type="checkbox" id="biz'+i+'" value="'+b+'"><label for="biz'+i+'">'+b+'</label>'; box.appendChild(d); });
 var s=SSO.svc(); if(s){ box.querySelectorAll('input').forEach(function(c){ if(c.value===s.name) c.checked=true; }); }
+// 판 번호는 서버 한 곳에서 받아 보이고, 보인 그 값을 그대로 보냄 — 서버의 판과 다르면 거절. 받지 못했으면 동의 단계를 넘지 못함
+var vers={}, verMsg='';
+function ver(k){ return vers[k]||''; }
+function unagree(){ document.querySelectorAll('.c').forEach(function(c){ c.checked=false; c.dispatchEvent(new Event('change')); }); document.getElementById('cAll').checked=false; }
+function loadVer(){ return SSO.call('terms').then(function(r){ var ok=!r.closed&&r.ok; verMsg=ok?'':(r.msg||SSO.t('ver_none'));
+  ['tos','pi'].forEach(function(k){ var v=ok&&r[k]&&typeof r[k].ver==='string'?r[k].ver:''; vers[k]=v; document.querySelector('[data-ver="'+k+'"]').textContent=v||'—'; }); })
+  .catch(function(){ vers={}; verMsg=SSO.t('ver_none'); }); }
 function now(){ return new Date().toISOString(); }
-document.querySelectorAll('.c').forEach(function(c){ c.addEventListener('change',function(){ var k=c.dataset.kind; consentAt[k]=c.checked?now():null; document.querySelector('[data-at="'+k+'"]').textContent=consentAt[k]||'—'; }); });
+var kst=function(v){return new Date(Date.parse(v)+32400000).toISOString().slice(0,19).replace('T',' ')+' KST';} // 보이는 때는 한국 시각. 보내는 값은 그대로
+document.querySelectorAll('.c').forEach(function(c){ c.addEventListener('change',function(){ var k=c.dataset.kind; consentAt[k]=c.checked?now():null; document.querySelector('[data-at="'+k+'"]').textContent=consentAt[k]?kst(consentAt[k]):'—'; }); });
 document.getElementById('cAll').addEventListener('change',function(e){ document.querySelectorAll('.c').forEach(function(c){ c.checked=e.target.checked; c.dispatchEvent(new Event('change')); }); });
 function show(){ secs.forEach(function(x){ x.hidden=+x.dataset.step!==step; }); lis.forEach(function(l,i){ l.className=i<step?'on':''; });
   document.getElementById('prog').textContent=step+'/6'; document.getElementById('prev').disabled=step===1||step===6; document.getElementById('next').hidden=step===6; }
 function check(){ var e=SSO.t('needAll');
+  if(step===2 && !(ver('tos')&&ver('pi'))) return verMsg||SSO.t('ver_none');
   if(step===2 && !(document.getElementById('cTos').checked&&document.getElementById('cPi').checked)) return e;
   if(step===3 && !SSO.isEmail(document.getElementById('email').value)) return SSO.t('emailBad');
   if(step===4){ var a=document.getElementById('pw1').value; if(!SSO.pwOk(a)) return SSO.t('pwShort'); if(a!==document.getElementById('pw2').value) return SSO.t('pwMismatch'); if(!document.getElementById('age19').checked) return SSO.t('age19'); }
   return ''; }
-document.getElementById('next').addEventListener('click',function(){ var m=document.getElementById('stepMsg'), err=check(); SSO.msg(m,err); if(err) return;
+document.getElementById('next').addEventListener('click',function(){ var m=document.getElementById('stepMsg'), err=check(); SSO.msg(m,err); if(err){ if(step===2&&!(ver('tos')&&ver('pi'))) loadVer(); return; } // 판 번호를 받지 못했으면 다시 청함
   if(step===5){ var biz=[].map.call(box.querySelectorAll('input:checked'),function(c){return c.value;});
     var body={email:document.getElementById('email').value,password:document.getElementById('pw1').value,age19:true,
-      consent:{tos:{at:consentAt.tos},pi:{at:consentAt.pi},mail:document.getElementById('mail').checked},name:document.getElementById('nick').value||undefined,links:biz,svc:(SSO.svc()||{}).id};
-    SSO.call('signup',body).then(function(r){ document.getElementById('dEmail').textContent=body.email; document.getElementById('dNick').textContent=body.name||'—';
-      if(!r.closed&&r.member_id){ document.getElementById('dId').textContent=r.member_id; document.getElementById('dAt').textContent=r.joined_at||''; }
-      SSO.msg(document.getElementById('jmsg'),r.closed?r.sa+' · '+r.msg:''); step=6; show(); });
+      consent:{tos:{at:consentAt.tos,ver:ver('tos')},pi:{at:consentAt.pi,ver:ver('pi')},mail:document.getElementById('mail').checked},name:document.getElementById('nick').value||undefined,links:biz,svc:(SSO.svc()||{}).id};
+    var g=gen; SSO.call('signup',body).then(function(r){ touch(); if(g!==gen) return; // 비운 뒤에 늦게 온 답은 버림
+      if(!r.closed&&r.why==='ver'){ unagree(); loadVer(); step=2; show(); SSO.msg(m,r.msg); return; } // 그 사이 판이 바뀜: 새 판을 받아 보이고 동의를 처음부터 다시 받음
+      if(r.closed||!r.ok){ SSO.msg(m,r.msg||'가입이 접수되지 않았습니다'); return; } // 서버가 받은 것만 넘어감. 이미 가입된 주소도 같은 답(F10-37)
+      document.getElementById('dEmail').textContent=body.email; ['email','pw1','pw2','nick'].forEach(function(i){ document.getElementById(i).value=''; });
+      step=6; show(); }).catch(function(){ SSO.msg(m,'가입이 접수되지 않았습니다'); });
     return; }
   step++; show(); });
 document.getElementById('prev').addEventListener('click',function(){ if(step>1){ step--; show(); } });
 document.getElementById('ext').addEventListener('click',function(){ SSO.call('extend').then(function(){ SSO.session(document.getElementById('sess')); }); });
-show();
+SSO.resend(document.getElementById('reMail'),document.getElementById('jmsg'),function(){ return document.getElementById('dEmail').textContent; });
+window.addEventListener('pagehide',function(){ clean(); });
+window.addEventListener('pageshow',function(e){ if(!e.persisted) return; ['email','pw1','pw2','nick'].forEach(function(i){ document.getElementById(i).value=''; }); location.reload(); });
+// 10분 동안 만지지 않으면 적던 값 · 고른 것 · 동의 · 보이던 이메일을 비움. 1 ~ 5단계는 1단계로(빈 이메일로 보내지 않게), 6단계는 그 자리에서 이메일과 다시 받기 단추만 거둠
+var gen=0; function clean(){ gen++; ['email','pw1','pw2','nick'].forEach(function(i){ document.getElementById(i).value=''; }); ['age19','mail'].forEach(function(i){ document.getElementById(i).checked=false; });
+  box.querySelectorAll('input').forEach(function(c){ c.checked=!!s&&c.value===s.name; }); unagree(); document.getElementById('dEmail').textContent='—'; SSO.msg(document.getElementById('stepMsg'),'');
+  if(step===6){ document.getElementById('reMail').hidden=true; SSO.msg(document.getElementById('jmsg'),''); } else step=1; show(); }
+var touch=SSO.idle(function(){ var had=step>1||!!document.getElementById('email').value; clean(); if(had) SSO.msg(document.getElementById('stepMsg'),SSO.t('idle_clear')); });
+show(); loadVer();
 })();
 </script></body></html>

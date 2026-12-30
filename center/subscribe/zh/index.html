@@ -1,26 +1,31 @@
 <!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><style>html.hv-lock body>*:not(#hv-intro){display:none!important}</style><script>document.documentElement.classList.add("hv-lock")</script><script src="https://hiven.center/gate.js?v=261230a1"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HIVEN订阅 — 选择业务群</title><link rel="stylesheet" href="../subscribe.css"></head><body>
-<header><b>HIVEN订阅</b><nav><a href="index.html">选择业务群</a><a href="apply.html">申请订阅</a><a href="manage.html">我的订阅</a></nav><span id="mb" class="note"></span></header>
+<title>HIVEN 订阅 — 选择事业群</title><link rel="stylesheet" href="../subscribe.css"></head><body>
+<header><b>HIVEN 订阅</b><nav><a href="index.html">选择事业群</a><a href="apply.html">申请订阅</a><a href="manage.html">我的订阅</a></nav><span id="mb" class="note"></span></header>
 <main>
-<h1>业务群订阅</h1>
-<p class="note">订阅按业务群叠加在统一会员(会员唯一账号)之上。一个会员可订阅多个业务群。</p>
+<h1>事业群订阅</h1>
+<p class="note">订阅以统一会员(会员唯一ID)为基础，按事业群添加。一位会员可订阅多个事业群。</p>
 <div class="cards" id="cards"></div>
 <h2>免费与订阅的区别 (Hi Coffer)</h2>
 <table><thead><tr><th>类别</th><th>免费(统一会员)</th><th>付费服务(订阅)</th></tr></thead><tbody>
-<tr><td>账户</td><td>统一会员唯一账号</td><td>同一账号 + 业务群订阅</td></tr>
-<tr><td>功能</td><td>基本服务</td><td>基本 + 应用分类体系(Hi DAM) · 4种附加服务 · 同步/镜像 · 数字保险箱 · 恢复(还原) · 添加设备</td></tr>
-<tr><td>注册 · 转换认证</td><td>账号 · 密码(证书登录可选)</td><td>证书步骤 C-1~C-4 必须(PG要求的种类需确认)</td></tr>
-<tr><td>支付</td><td>无</td><td>支付方式 · 介质(借记卡/信用卡) → PG支付窗口(卡号由PG公司接收)</td></tr>
-<tr><td>向PG公司提供</td><td>无</td><td>同意向PG第三方提供后提供,可查看项目 · 时间记录</td></tr>
-<tr><td>费用</td><td>免费</td><td>无费用 · 商品来源(需确认) — <b>测试版期间所有功能免费</b></td></tr>
+<tr><td>账户</td><td>会员唯一ID</td><td>同一ID + 事业群订阅</td></tr>
+<tr><td>功能</td><td>基本服务</td><td>基本 + 应用分类体系(Hi DAM) · 4种附加服务 · 同步/镜像 · 数字保险库 · 恢复(还原) · 增加设备</td></tr>
+<tr><td>注册 · 转换认证</td><td>账号 · 密码(证书登录可选)</td><td>必须完成证书步骤(PG 要求的种类待确认)</td></tr>
+<tr><td>支付</td><td>无</td><td>支付方式 · 媒介(借记卡/信用卡) → PG 支付窗口(卡号由 PG 公司接收)</td></tr>
+<tr><td>向 PG 公司提供</td><td>无</td><td>同意向 PG 提供第三方信息后提供，可查看项目 · 时间记录</td></tr>
+<tr><td>费用</td><td>免费</td><td>无费用 · 商品来源(待确认) — <b>测试版期间所有功能免费</b></td></tr>
 </tbody></table>
-<p class="note">功能行以 Hi Coffer 为准,其他业务群准备中。</p>
+<p class="note">功能一行以 Hi Coffer 为准，其他事业群准备中。</p>
 </main>
-<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/zh/policies.html">条款与政策</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
-<script src="subscribe.js?v=261204b"></script>
+<footer class="cf cf3"><div class="cf-l"><a href="/policies.html">个人信息处理方针</a> · <a href="https://hiven.co.kr/policies.html">使用条款</a></div><div class="cf-m"><a href="https://hiven.ai.kr/">hiven.ai.kr</a><a href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="cf-r"><span>© 2026 HIVEN</span><a href="https://hiven.center/">hiven.center</a><a href="mailto:support@hiven.center">support@hiven.center</a></div></footer>
+<script src="../subscribe.js?v=261230h"></script>
+<script src="../../sso/who.js?v=261229d"></script>
 <script>
 SUB.requireMember(SUB.qs('biz')||'hicoffer', function(m){
  SUB.memberBar(document.getElementById('mb'), m);
+ function wipe(){document.getElementById('mb').textContent='';} // 앞 회원 값 막기
+ // 10분 동안 만지지 않으면 회원 번호를 비우고 되풀이 물음도 멈춤 · 안내 한 줄
+ var W=null, gone=false, touch=SUB.idle(function(){ if(!W||gone) return; gone=true; W.stop(); wipe(); document.getElementById('cards').insertAdjacentHTML('beforebegin','<p class="msg wa">'+SUB.esc(SUB.st(SUB.IDLE))+'</p>'); });
+ if(m.linked){ W=HVWHO({id:m.member_id,ask:SUB.API.session,wipe:wipe,out:function(){location.replace(SUB.loginUrl(m.biz));},text:function(r){return SUB.why(r);}}); touch(); }
  document.getElementById('cards').innerHTML = SUB.BIZ.map(function(b){
   return '<div class="card'+(b.open?'':' off')+'"><h3>'+SUB.esc(b.name)+'</h3>'+
    (b.open?'<span class="tag ok">测试版免费</span><p><a href="apply.html?biz='+b.id+'">申请订阅</a></p>'

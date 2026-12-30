@@ -1,91 +1,114 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>html.hv-lock body>*:not(#hv-intro){display:none!important}</style><script>document.documentElement.classList.add("hv-lock")</script><script src="https://hiven.center/gate.js?v=261230a1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIVEN Member Sign-up</title><link rel="stylesheet" href="../sso.css"></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>html.hv-lock body>*:not(#hv-intro){display:none!important}</style><script>document.documentElement.classList.add("hv-lock")</script><script src="https://hiven.center/gate.js?v=261230a1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIVEN Member sign-up</title><link rel="stylesheet" href="../sso.css"></head><body>
 <header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN Member</a><span class="sess"><span id="sess">Not logged in</span> <button class="btn ghost" id="ext" type="button">Extend</button> · <a href="mypage.html" data-keep-svc>My Home</a></span></header>
 <main><div class="card">
-<h1>Member sign-up</h1><p class="off" data-closed></p>
+<h1>Member sign-up</h1><p class="off" data-closed="join"></p>
 <div class="svc" data-svc hidden></div>
-<ol class="steps" id="steps"><li>1 Type</li><li>2 Terms</li><li>3 Verification</li><li>4 Information</li><li>5 Service links</li><li>6 Done</li></ol>
+<ol class="steps" id="steps"><li>1 Type</li><li>2 Terms</li><li>3 Verification</li><li>4 Details</li><li>5 Link services</li><li>6 Email verification</li></ol>
 <p class="help" id="prog">1/6</p>
 
 <section data-step="1"><h2>Member type</h2>
-<div class="chk"><input type="radio" name="mtype" id="mInd" value="Individual" checked><label for="mInd">Individual</label></div>
-<div class="chk"><input type="radio" name="mtype" id="mCorp" value="기업" disabled><label for="mCorp">Business (B2B · B2G) — separate package, not accepted now</label></div>
-<p class="notice">Members are unified members common to all 8 HIVEN business groups (free basic service included). Subscriptions (paid service) are applied for separately after sign-up in "Subscription management (separate screen)".</p>
+<div class="chk"><input type="radio" name="mtype" id="mInd" value="개인" checked><label for="mInd">Individual</label></div>
+<div class="chk"><input type="radio" name="mtype" id="mCorp" value="기업" disabled><label for="mCorp">Corporate (B2B · B2G) — separate package, not accepted at this time</label></div>
+<p class="notice">A member account is shared across all 8 HIVEN business groups (free basic service included). Subscriptions (paid services) are applied for separately after sign-up, under “Manage subscriptions (separate page)”.</p>
 <p class="help">Eligibility: aged 19 or older</p></section>
 
-<section data-step="2" hidden><h2>Consent to terms</h2>
+<section data-step="2" hidden><h2>Agree to terms</h2>
 <div class="chk"><input type="checkbox" id="cAll"><label for="cAll"><b>Agree to all</b></label></div>
-<div class="chk"><input type="checkbox" class="c" id="cTos" data-kind="tos"><label for="cTos">I agree to the Terms of Use <span class="tag req">Required</span></label> <a href="https://hiven.center/en/policies.html" target="_blank">View full text</a></div>
-<p class="help">Version: <span data-ver="tos">—</span> · Consent time: <span data-at="tos">—</span></p>
-<div class="chk"><input type="checkbox" class="c" id="cPi" data-kind="pi"><label for="cPi">I agree to the collection and use of personal information <span class="tag req">Required</span></label> <a href="https://hiven.center/en/policies.html" target="_blank">View full text</a></div>
-<p class="help">Version: <span data-ver="pi">—</span> · Consent time: <span data-at="pi">—</span></p>
+<div class="chk"><input type="checkbox" class="c" id="cTos" data-kind="tos"><label for="cTos">I agree to the Terms of Use <span class="tag req">Required</span></label> <a href="https://hiven.co.kr/policies.html" target="_blank">View full text</a></div>
+<p class="help"><span data-t="ver_label">Version</span>: <span data-ver="tos">—</span> · <span data-t="at_label">Time of consent</span>: <span data-at="tos">—</span></p>
+<div class="chk"><input type="checkbox" class="c" id="cPi" data-kind="pi"><label for="cPi">I agree to the collection and use of my personal data <span class="tag req">Required</span></label> <a href="/policies.html" target="_blank">View full text</a></div>
+<p class="help"><span data-t="ver_label">Version</span>: <span data-ver="pi">—</span> · <span data-t="at_label">Time of consent</span>: <span data-at="pi">—</span></p>
 <table class="t"><tr><th>Item</th><th>Purpose</th><th>Retention period</th></tr>
-<tr><td>Email address</td><td>Account identification · identity check · essential notices</td><td>Destroyed without delay upon withdrawal (within 5 days)</td></tr>
-<tr><td>Password (transformed value)</td><td>Identity check</td><td>Same; original is not stored</td></tr>
-<tr><td>Confirmation of being 19 or older</td><td>Eligibility check</td><td>Same</td></tr>
-<tr><td>Device tag · name at sign-up, sign-up time · app version · OS</td><td>Device identification · sign-up record · support</td><td>Same</td></tr>
-<tr><td>Access address (IP) · country</td><td>Preventing fraudulent sign-up · checking service region</td><td>Automatically deleted after 3 months</td></tr></table>
-<p class="help">Not collected: resident registration number · date of birth · phone number · address · card number · account number · files · vault contents · vault key · recovery QR</p></section>
+<tr><td>Email address</td><td>Identifying the account · verifying identity · essential notices</td><td>Destroyed without delay (within 5 days) after withdrawal</td></tr>
+<tr><td>Password (converted value)</td><td>Verifying identity</td><td>Same; the original is not stored</td></tr>
+<tr><td>Confirmation of age 19 or older</td><td>Checking eligibility</td><td>Same</td></tr>
+<tr><td>Versions of the terms and policy you agreed to, with date and time</td><td>Confirming consent</td><td>Same; the consent record is kept for 3 years (after destruction, only the identification code, the time and a mark that it was destroyed)</td></tr>
+<tr><td>Display name (optional)</td><td>How we address you in messages</td><td>Same</td></tr>
+<tr><td>Receiving informational emails (optional)</td><td>Sending informational emails</td><td>Same; stops as soon as you withdraw consent</td></tr>
+<tr><td>Linked business groups (optional)</td><td>Linking the services you will use</td><td>Same</td></tr>
+<tr><td>Member ID · membership (automatic)</td><td>Identifying the member · telling free from subscription</td><td>Same</td></tr>
+<tr><td>Date and time of sign-up</td><td>Sign-up record</td><td>Same</td></tr>
+<tr><td>Access address (IP) · country</td><td>Preventing fraudulent use · checking service area (at sign-up · login · failed login · withdrawal)</td><td>Deleted automatically after 3 months</td></tr></table>
+<p class="help">We do not collect: resident registration number · date of birth · phone number · postal address · card number · bank account number · files · vault contents · vault key · recovery QR</p></section>
 
-<section data-step="3" hidden><h2>Identity check (beta: email confirmation)</h2>
+<section data-step="3" hidden><h2>Identity verification (beta: by email)</h2>
 <label class="f" for="email">Email address <span class="tag req">Required</span></label><input type="email" id="email" autocomplete="email">
-<p class="help">Account identification · identity check · essential notices. Sign-up completes when you open the link in the confirmation email.</p>
-<p class="help">Five external verification methods (joint · financial · simple · mobile · i-PIN) after commercial launch · institutional contracts</p></section>
+<p class="help">Identifying the account · verifying identity · essential notices. Open the link in the verification email to finish signing up.</p>
+<p class="help">Sign-ups that are not verified are deleted in the first purge after the verification link expires (up to a day later).</p>
+</section>
 
-<section data-step="4" hidden><h2>Enter information</h2>
-<label class="f" for="pw1">Password <span class="tag req">Required</span></label><input type="password" id="pw1" placeholder="Password (10+ characters)" autocomplete="new-password">
-<p class="help">10 or more characters; only an irreversibly transformed value is stored</p>
+<section data-step="4" hidden><h2>Enter details</h2>
+<label class="f" for="pw1">Password <span class="tag req">Required</span></label><input type="password" id="pw1" placeholder="Password (at least 10 characters)" autocomplete="new-password">
+<p class="help">At least 10 characters; only an irreversibly converted value is stored</p>
 <label class="f" for="pw2">Confirm password <span class="tag req">Required</span></label><input type="password" id="pw2" autocomplete="new-password">
-<label class="f">Confirmation of being 19 or older <span class="tag req">Required</span></label>
-<div class="chk"><input type="checkbox" id="age19"><label for="age19">I am 19 or older</label></div><p class="help">Date of birth is not collected</p>
-<label class="f" for="nick">Display name <span class="tag opt">Optional</span></label><input type="text" id="nick" maxlength="20"><p class="help">How we address you in notices, up to 20 characters</p>
-<label class="f">Notice emails <span class="tag opt">Optional</span></label>
-<div class="chk"><input type="checkbox" id="mail"><label for="mail">I want to receive notice emails</label></div><p class="help">Off by default; stops immediately when consent is withdrawn</p>
-<label class="f">Device tag · name at sign-up <span class="tag auto">Automatic</span></label><p class="help">Value created by the app</p>
-<label class="f">Sign-up time · app version · OS <span class="tag auto">Automatic</span></label><p class="help">Attached by the app</p>
-<label class="f">Access address (IP) · country <span class="tag auto">Automatic</span></label><p class="help">Attached by the server, deleted after 3 months</p>
-<label class="f">Track (beta · commercial) <span class="tag auto">Automatic</span></label><p class="help">Depends on the app version</p>
-<p class="help">Name · mobile phone are not in the collected-items table of the Privacy Policy, so they are not beta sign-up items</p></section>
+<label class="f">Confirmation of age 19 or older <span class="tag req">Required</span></label>
+<div class="chk"><input type="checkbox" id="age19"><label for="age19">I am aged 19 or older</label></div><p class="help">We do not collect your date of birth</p>
+<label class="f" for="nick">Display name <span class="tag opt">Optional</span></label><input type="text" id="nick" maxlength="20"><p class="help">How we address you in messages, up to 20 characters</p>
+<label class="f">Receive informational emails <span class="tag opt">Optional</span></label>
+<div class="chk"><input type="checkbox" id="mail"><label for="mail">I want to receive informational emails</label></div><p class="help">Off by default; stops as soon as you withdraw consent</p>
+<label class="f">Date and time of sign-up <span class="tag auto">Automatic</span></label><p class="help">Added by the server</p>
+<label class="f">Access address (IP) · country <span class="tag auto">Automatic</span></label><p class="help">Added by the server, deleted after 3 months</p>
+<p class="help">Name and mobile phone are not in the policy table, so they are not part of beta sign-up</p></section>
 
-<section data-step="5" hidden><h2>Service links</h2>
-<p class="help">Choose the business groups you will use. You can add or disconnect them later in My Home. Choosing Hi Silver continues to the designee-link step.</p>
+<section data-step="5" hidden><h2>Link services</h2>
+<p class="help">Choose the business groups you will use. You can add or unlink them later in My Home. If you choose Hi Silver, a step for linking a designated person follows.</p>
 <div id="bizList"></div></section>
 
-<section data-step="6" hidden><h2>Sign-up complete</h2>
-<div class="done6 notice"><p>Email: <span id="dEmail">—</span></p><p>Unique ID: <span id="dId">Issued by server (12 digits) — before the sign-up server opens</span></p><p>Display name: <span id="dNick">—</span></p><p>Sign-up time: <span id="dAt">Server record — before the sign-up server opens</span></p><p>Your sign-up is complete</p><p>* During the beta period, all features are provided free of charge.</p></div>
-<p class="help" id="jmsg" hidden></p><a class="btn" href="login.html" data-keep-svc>Log in</a></section>
+<section data-step="6" hidden><h2>Email verification</h2>
+<div class="done6 notice"><p>Email: <span id="dEmail">—</span></p><p>Open the link in the verification email to finish signing up.</p></div>
+<p class="help" id="jmsg" hidden></p><button class="btn ghost" type="button" id="reMail" hidden></button></section>
 
 <p class="help" id="stepMsg" hidden></p>
-<div style="margin-top:20px"><button class="btn ghost" type="button" id="prev" disabled>Previous</button> <button class="btn" type="button" id="next">Next</button></div>
+<div style="margin-top:20px"><button class="btn ghost" type="button" id="prev" disabled>Back</button> <button class="btn" type="button" id="next">Next</button></div>
 </div></main>
-<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/en/policies.html">Terms &amp; Policies</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
-<script src="sso.js?v=261204b"></script>
+<footer class="cf cf3"><div class="cf-l"><a href="/policies.html">Privacy Policy</a> · <a href="https://hiven.co.kr/policies.html">Terms of Use</a></div><div class="cf-m"><a href="https://hiven.ai.kr/">hiven.ai.kr</a><a href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="cf-r"><span>© 2026 HIVEN</span><a href="https://hiven.center/">hiven.center</a><a href="mailto:support@hiven.center">support@hiven.center</a></div></footer>
+<script src="../sso.js?v=261230g"></script>
 <script>
 (function(){
 var step=1, secs=document.querySelectorAll('section[data-step]'), lis=document.querySelectorAll('#steps li'), consentAt={};
 var box=document.getElementById('bizList');
 SSO.BIZ.forEach(function(b,i){ var d=document.createElement('div'); d.className='chk'; d.innerHTML='<input type="checkbox" id="biz'+i+'" value="'+b+'"><label for="biz'+i+'">'+b+'</label>'; box.appendChild(d); });
 var s=SSO.svc(); if(s){ box.querySelectorAll('input').forEach(function(c){ if(c.value===s.name) c.checked=true; }); }
+// 판 번호는 서버 한 곳에서 받아 보이고, 보인 그 값을 그대로 보냄 — 서버의 판과 다르면 거절. 받지 못했으면 동의 단계를 넘지 못함
+var vers={}, verMsg='';
+function ver(k){ return vers[k]||''; }
+function unagree(){ document.querySelectorAll('.c').forEach(function(c){ c.checked=false; c.dispatchEvent(new Event('change')); }); document.getElementById('cAll').checked=false; }
+function loadVer(){ return SSO.call('terms').then(function(r){ var ok=!r.closed&&r.ok; verMsg=ok?'':(r.msg||SSO.t('ver_none'));
+  ['tos','pi'].forEach(function(k){ var v=ok&&r[k]&&typeof r[k].ver==='string'?r[k].ver:''; vers[k]=v; document.querySelector('[data-ver="'+k+'"]').textContent=v||'—'; }); })
+  .catch(function(){ vers={}; verMsg=SSO.t('ver_none'); }); }
 function now(){ return new Date().toISOString(); }
-document.querySelectorAll('.c').forEach(function(c){ c.addEventListener('change',function(){ var k=c.dataset.kind; consentAt[k]=c.checked?now():null; document.querySelector('[data-at="'+k+'"]').textContent=consentAt[k]||'—'; }); });
+var kst=function(v){return new Date(Date.parse(v)+32400000).toISOString().slice(0,19).replace('T',' ')+' KST';} // 보이는 때는 한국 시각. 보내는 값은 그대로
+document.querySelectorAll('.c').forEach(function(c){ c.addEventListener('change',function(){ var k=c.dataset.kind; consentAt[k]=c.checked?now():null; document.querySelector('[data-at="'+k+'"]').textContent=consentAt[k]?kst(consentAt[k]):'—'; }); });
 document.getElementById('cAll').addEventListener('change',function(e){ document.querySelectorAll('.c').forEach(function(c){ c.checked=e.target.checked; c.dispatchEvent(new Event('change')); }); });
 function show(){ secs.forEach(function(x){ x.hidden=+x.dataset.step!==step; }); lis.forEach(function(l,i){ l.className=i<step?'on':''; });
   document.getElementById('prog').textContent=step+'/6'; document.getElementById('prev').disabled=step===1||step===6; document.getElementById('next').hidden=step===6; }
 function check(){ var e=SSO.t('needAll');
+  if(step===2 && !(ver('tos')&&ver('pi'))) return verMsg||SSO.t('ver_none');
   if(step===2 && !(document.getElementById('cTos').checked&&document.getElementById('cPi').checked)) return e;
   if(step===3 && !SSO.isEmail(document.getElementById('email').value)) return SSO.t('emailBad');
   if(step===4){ var a=document.getElementById('pw1').value; if(!SSO.pwOk(a)) return SSO.t('pwShort'); if(a!==document.getElementById('pw2').value) return SSO.t('pwMismatch'); if(!document.getElementById('age19').checked) return SSO.t('age19'); }
   return ''; }
-document.getElementById('next').addEventListener('click',function(){ var m=document.getElementById('stepMsg'), err=check(); SSO.msg(m,err); if(err) return;
+document.getElementById('next').addEventListener('click',function(){ var m=document.getElementById('stepMsg'), err=check(); SSO.msg(m,err); if(err){ if(step===2&&!(ver('tos')&&ver('pi'))) loadVer(); return; } // 판 번호를 받지 못했으면 다시 청함
   if(step===5){ var biz=[].map.call(box.querySelectorAll('input:checked'),function(c){return c.value;});
     var body={email:document.getElementById('email').value,password:document.getElementById('pw1').value,age19:true,
-      consent:{tos:{at:consentAt.tos},pi:{at:consentAt.pi},mail:document.getElementById('mail').checked},name:document.getElementById('nick').value||undefined,links:biz,svc:(SSO.svc()||{}).id};
-    SSO.call('signup',body).then(function(r){ document.getElementById('dEmail').textContent=body.email; document.getElementById('dNick').textContent=body.name||'—';
-      if(!r.closed&&r.member_id){ document.getElementById('dId').textContent=r.member_id; document.getElementById('dAt').textContent=r.joined_at||''; }
-      SSO.msg(document.getElementById('jmsg'),r.closed?r.sa+' · '+r.msg:''); step=6; show(); });
+      consent:{tos:{at:consentAt.tos,ver:ver('tos')},pi:{at:consentAt.pi,ver:ver('pi')},mail:document.getElementById('mail').checked},name:document.getElementById('nick').value||undefined,links:biz,svc:(SSO.svc()||{}).id};
+    var g=gen; SSO.call('signup',body).then(function(r){ touch(); if(g!==gen) return; // 비운 뒤에 늦게 온 답은 버림
+      if(!r.closed&&r.why==='ver'){ unagree(); loadVer(); step=2; show(); SSO.msg(m,r.msg); return; } // 그 사이 판이 바뀜: 새 판을 받아 보이고 동의를 처음부터 다시 받음
+      if(r.closed||!r.ok){ SSO.msg(m,r.msg||'Your sign-up was not received'); return; } // 서버가 받은 것만 넘어감. 이미 가입된 주소도 같은 답(F10-37)
+      document.getElementById('dEmail').textContent=body.email; ['email','pw1','pw2','nick'].forEach(function(i){ document.getElementById(i).value=''; });
+      step=6; show(); }).catch(function(){ SSO.msg(m,'Your sign-up was not received'); });
     return; }
   step++; show(); });
 document.getElementById('prev').addEventListener('click',function(){ if(step>1){ step--; show(); } });
 document.getElementById('ext').addEventListener('click',function(){ SSO.call('extend').then(function(){ SSO.session(document.getElementById('sess')); }); });
-show();
+SSO.resend(document.getElementById('reMail'),document.getElementById('jmsg'),function(){ return document.getElementById('dEmail').textContent; });
+window.addEventListener('pagehide',function(){ clean(); });
+window.addEventListener('pageshow',function(e){ if(!e.persisted) return; ['email','pw1','pw2','nick'].forEach(function(i){ document.getElementById(i).value=''; }); location.reload(); });
+// 10분 동안 만지지 않으면 적던 값 · 고른 것 · 동의 · 보이던 이메일을 비움. 1 ~ 5단계는 1단계로(빈 이메일로 보내지 않게), 6단계는 그 자리에서 이메일과 다시 받기 단추만 거둠
+var gen=0; function clean(){ gen++; ['email','pw1','pw2','nick'].forEach(function(i){ document.getElementById(i).value=''; }); ['age19','mail'].forEach(function(i){ document.getElementById(i).checked=false; });
+  box.querySelectorAll('input').forEach(function(c){ c.checked=!!s&&c.value===s.name; }); unagree(); document.getElementById('dEmail').textContent='—'; SSO.msg(document.getElementById('stepMsg'),'');
+  if(step===6){ document.getElementById('reMail').hidden=true; SSO.msg(document.getElementById('jmsg'),''); } else step=1; show(); }
+var touch=SSO.idle(function(){ var had=step>1||!!document.getElementById('email').value; clean(); if(had) SSO.msg(document.getElementById('stepMsg'),SSO.t('idle_clear')); });
+show(); loadVer();
 })();
 </script></body></html>

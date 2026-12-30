@@ -1,91 +1,114 @@
-<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><style>html.hv-lock body>*:not(#hv-intro){display:none!important}</style><script>document.documentElement.classList.add("hv-lock")</script><script src="https://hiven.center/gate.js?v=261230a1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIVEN统一会员注册</title><link rel="stylesheet" href="../sso.css"></head><body>
-<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN统一会员</a><span class="sess"><span id="sess">未登录</span> <button class="btn ghost" id="ext" type="button">延长</button> · <a href="mypage.html" data-keep-svc>我的主页</a></span></header>
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><style>html.hv-lock body>*:not(#hv-intro){display:none!important}</style><script>document.documentElement.classList.add("hv-lock")</script><script src="https://hiven.center/gate.js?v=261230a1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIVEN 统一会员注册</title><link rel="stylesheet" href="../sso.css"></head><body>
+<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN 统一会员</a><span class="sess"><span id="sess">未登录</span> <button class="btn ghost" id="ext" type="button">延长</button> · <a href="mypage.html" data-keep-svc>我的主页</a></span></header>
 <main><div class="card">
-<h1>统一会员注册</h1><p class="off" data-closed></p>
+<h1>统一会员注册</h1><p class="off" data-closed="join"></p>
 <div class="svc" data-svc hidden></div>
-<ol class="steps" id="steps"><li>1 类型</li><li>2 条款</li><li>3 认证</li><li>4 信息</li><li>5 服务连接</li><li>6 完成</li></ol>
+<ol class="steps" id="steps"><li>1 类型</li><li>2 条款</li><li>3 验证</li><li>4 信息</li><li>5 关联服务</li><li>6 邮箱验证</li></ol>
 <p class="help" id="prog">1/6</p>
 
 <section data-step="1"><h2>会员类型</h2>
-<div class="chk"><input type="radio" name="mtype" id="mInd" value="个人" checked><label for="mInd">个人</label></div>
-<div class="chk"><input type="radio" name="mtype" id="mCorp" value="기업" disabled><label for="mCorp">企业(B2B · B2G) — 单独套餐,目前不受理</label></div>
-<p class="notice">会员是HIVEN 8个业务群通用的统一会员(含免费基本服务)。订阅(付费服务)需在注册后于"订阅管理(单独画面)"另行申请。</p>
-<p class="help">使用对象:年满19周岁</p></section>
+<div class="chk"><input type="radio" name="mtype" id="mInd" value="개인" checked><label for="mInd">个人</label></div>
+<div class="chk"><input type="radio" name="mtype" id="mCorp" value="기업" disabled><label for="mCorp">企业(B2B · B2G) — 单独套餐，目前不受理</label></div>
+<p class="notice">会员是 HIVEN 8个事业群通用的统一会员(包含免费基本服务)。订阅(付费服务)需在注册后于“订阅管理(单独页面)”另行申请。</p>
+<p class="help">使用对象: 年满19周岁</p></section>
 
 <section data-step="2" hidden><h2>同意条款</h2>
 <div class="chk"><input type="checkbox" id="cAll"><label for="cAll"><b>全部同意</b></label></div>
-<div class="chk"><input type="checkbox" class="c" id="cTos" data-kind="tos"><label for="cTos">我同意使用条款 <span class="tag req">必填</span></label> <a href="https://hiven.center/zh/policies.html" target="_blank">查看全文</a></div>
-<p class="help">版本号: <span data-ver="tos">—</span> · 同意时间: <span data-at="tos">—</span></p>
-<div class="chk"><input type="checkbox" class="c" id="cPi" data-kind="pi"><label for="cPi">我同意收集和使用个人信息 <span class="tag req">必填</span></label> <a href="https://hiven.center/zh/policies.html" target="_blank">查看全文</a></div>
-<p class="help">版本号: <span data-ver="pi">—</span> · 同意时间: <span data-at="pi">—</span></p>
+<div class="chk"><input type="checkbox" class="c" id="cTos" data-kind="tos"><label for="cTos">我同意使用条款 <span class="tag req">必填</span></label> <a href="https://hiven.co.kr/policies.html" target="_blank">查看全文</a></div>
+<p class="help"><span data-t="ver_label">版本号</span>: <span data-ver="tos">—</span> · <span data-t="at_label">同意时间</span>: <span data-at="tos">—</span></p>
+<div class="chk"><input type="checkbox" class="c" id="cPi" data-kind="pi"><label for="cPi">我同意收集和使用个人信息 <span class="tag req">必填</span></label> <a href="/policies.html" target="_blank">查看全文</a></div>
+<p class="help"><span data-t="ver_label">版本号</span>: <span data-ver="pi">—</span> · <span data-t="at_label">同意时间</span>: <span data-at="pi">—</span></p>
 <table class="t"><tr><th>项目</th><th>目的</th><th>保存期限</th></tr>
-<tr><td>电子邮箱</td><td>账户区分 · 本人确认 · 必要通知</td><td>注销后立即(5日内)销毁</td></tr>
-<tr><td>密码(转换值)</td><td>本人确认</td><td>同上,不保存原文</td></tr>
+<tr><td>电子邮箱</td><td>区分账户 · 核实本人 · 必要通知</td><td>注销后立即(5日内)销毁</td></tr>
+<tr><td>密码(转换后的值)</td><td>核实本人</td><td>同上，不保存原文</td></tr>
 <tr><td>确认年满19周岁</td><td>确认使用对象</td><td>同上</td></tr>
-<tr><td>注册设备标识 · 名称、注册时间 · 应用版本 · 操作系统</td><td>设备区分 · 注册记录 · 支持</td><td>同上</td></tr>
-<tr><td>访问地址(IP) · 国家</td><td>防止不正当注册 · 确认服务地区</td><td>3个月后自动删除</td></tr></table>
-<p class="help">不收集:居民登记号 · 出生日期 · 电话号码 · 地址 · 卡号 · 账号 · 文件 · 保险箱内容 · 保险箱密钥 · 恢复二维码</p></section>
+<tr><td>所同意条款 · 方针的版本和时间</td><td>确认同意</td><td>同上，同意记录保存3年(销毁后仅保留识别代码、时间和已销毁标记)</td></tr>
+<tr><td>称呼(选填)</td><td>通知中的称呼</td><td>同上</td></tr>
+<tr><td>接收通知邮件(选填)</td><td>发送通知邮件</td><td>同上，撤回同意后立即停止</td></tr>
+<tr><td>关联事业群(选填)</td><td>关联要使用的服务</td><td>同上</td></tr>
+<tr><td>会员唯一ID · 会员类别(自动)</td><td>识别会员 · 区分免费和订阅</td><td>同上</td></tr>
+<tr><td>注册时间</td><td>注册记录</td><td>同上</td></tr>
+<tr><td>访问地址(IP) · 国家</td><td>防止不当使用 · 确认服务地区(注册 · 登录 · 登录失败 · 注销时)</td><td>3个月后自动删除</td></tr></table>
+<p class="help">不收集: 居民登记号码 · 出生日期 · 电话号码 · 住址 · 银行卡号 · 账户号码 · 文件 · 保险库内容 · 保险库密钥 · 恢复二维码</p></section>
 
-<section data-step="3" hidden><h2>本人确认(测试版:邮件确认)</h2>
+<section data-step="3" hidden><h2>核实本人(测试版: 邮箱验证)</h2>
 <label class="f" for="email">电子邮箱 <span class="tag req">必填</span></label><input type="email" id="email" autocomplete="email">
-<p class="help">账户区分 · 本人确认 · 必要通知。打开确认邮件中的地址即完成注册。</p>
-<p class="help">五种外部实名认证(共同 · 金融 · 简易 · 手机 · i-PIN)在商用 · 机构签约之后</p></section>
+<p class="help">区分账户 · 核实本人 · 必要通知。打开验证邮件中的链接即可完成注册。</p>
+<p class="help">未经验证的注册，将在验证链接到期后的首次销毁处理中删除(最迟一天后)。</p>
+</section>
 
 <section data-step="4" hidden><h2>填写信息</h2>
-<label class="f" for="pw1">密码 <span class="tag req">必填</span></label><input type="password" id="pw1" placeholder="密码(10个字符以上)" autocomplete="new-password">
-<p class="help">10个字符以上,仅保存不可还原的转换值</p>
+<label class="f" for="pw1">密码 <span class="tag req">必填</span></label><input type="password" id="pw1" placeholder="密码(至少10个字符)" autocomplete="new-password">
+<p class="help">至少10个字符，仅保存不可还原的转换值</p>
 <label class="f" for="pw2">确认密码 <span class="tag req">必填</span></label><input type="password" id="pw2" autocomplete="new-password">
 <label class="f">确认年满19周岁 <span class="tag req">必填</span></label>
 <div class="chk"><input type="checkbox" id="age19"><label for="age19">我已年满19周岁</label></div><p class="help">不收集出生日期</p>
-<label class="f" for="nick">称呼 <span class="tag opt">选填</span></label><input type="text" id="nick" maxlength="20"><p class="help">通知中的称呼,20个字符以内</p>
+<label class="f" for="nick">称呼 <span class="tag opt">选填</span></label><input type="text" id="nick" maxlength="20"><p class="help">通知中的称呼，20个字符以内</p>
 <label class="f">接收通知邮件 <span class="tag opt">选填</span></label>
-<div class="chk"><input type="checkbox" id="mail"><label for="mail">我接收通知邮件</label></div><p class="help">默认关闭,撤回同意后立即停止</p>
-<label class="f">注册设备标识 · 名称 <span class="tag auto">自动</span></label><p class="help">应用生成的值</p>
-<label class="f">注册时间 · 应用版本 · 操作系统 <span class="tag auto">自动</span></label><p class="help">由应用附加</p>
-<label class="f">访问地址(IP) · 国家 <span class="tag auto">自动</span></label><p class="help">由服务器附加,3个月后删除</p>
-<label class="f">类别(测试版 · 商用) <span class="tag auto">自动</span></label><p class="help">取决于应用版本</p>
-<p class="help">姓名 · 手机不在个人信息处理方针的收集项目表中,因此不是测试版注册项目</p></section>
+<div class="chk"><input type="checkbox" id="mail"><label for="mail">我愿意接收通知邮件</label></div><p class="help">默认关闭，撤回同意后立即停止</p>
+<label class="f">注册时间 <span class="tag auto">自动</span></label><p class="help">由服务器添加</p>
+<label class="f">访问地址(IP) · 国家 <span class="tag auto">自动</span></label><p class="help">由服务器添加，3个月后删除</p>
+<p class="help">姓名和手机号码不在方针表中，因此不是测试版注册项目</p></section>
 
-<section data-step="5" hidden><h2>服务连接</h2>
-<p class="help">选择要使用的业务群。之后可在我的主页中添加或断开。选择 Hi Silver 后将进入指定人连接步骤。</p>
+<section data-step="5" hidden><h2>关联服务</h2>
+<p class="help">请选择要使用的事业群。之后可在“我的主页”中添加或解除。选择 Hi Silver 后，会继续进行关联指定人的步骤。</p>
 <div id="bizList"></div></section>
 
-<section data-step="6" hidden><h2>注册完成</h2>
-<div class="done6 notice"><p>电子邮箱: <span id="dEmail">—</span></p><p>唯一账号: <span id="dId">由服务器发放(12位) — 注册服务器开放前</span></p><p>称呼: <span id="dNick">—</span></p><p>注册时间: <span id="dAt">服务器记录 — 注册服务器开放前</span></p><p>会员注册已完成</p><p>* 测试版期间所有功能免费提供。</p></div>
-<p class="help" id="jmsg" hidden></p><a class="btn" href="login.html" data-keep-svc>登录</a></section>
+<section data-step="6" hidden><h2>邮箱验证</h2>
+<div class="done6 notice"><p>电子邮箱: <span id="dEmail">—</span></p><p>打开验证邮件中的链接即可完成注册。</p></div>
+<p class="help" id="jmsg" hidden></p><button class="btn ghost" type="button" id="reMail" hidden></button></section>
 
 <p class="help" id="stepMsg" hidden></p>
 <div style="margin-top:20px"><button class="btn ghost" type="button" id="prev" disabled>上一步</button> <button class="btn" type="button" id="next">下一步</button></div>
 </div></main>
-<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/zh/policies.html">条款与政策</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
-<script src="sso.js?v=261204b"></script>
+<footer class="cf cf3"><div class="cf-l"><a href="/policies.html">个人信息处理方针</a> · <a href="https://hiven.co.kr/policies.html">使用条款</a></div><div class="cf-m"><a href="https://hiven.ai.kr/">hiven.ai.kr</a><a href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="cf-r"><span>© 2026 HIVEN</span><a href="https://hiven.center/">hiven.center</a><a href="mailto:support@hiven.center">support@hiven.center</a></div></footer>
+<script src="../sso.js?v=261230g"></script>
 <script>
 (function(){
 var step=1, secs=document.querySelectorAll('section[data-step]'), lis=document.querySelectorAll('#steps li'), consentAt={};
 var box=document.getElementById('bizList');
 SSO.BIZ.forEach(function(b,i){ var d=document.createElement('div'); d.className='chk'; d.innerHTML='<input type="checkbox" id="biz'+i+'" value="'+b+'"><label for="biz'+i+'">'+b+'</label>'; box.appendChild(d); });
 var s=SSO.svc(); if(s){ box.querySelectorAll('input').forEach(function(c){ if(c.value===s.name) c.checked=true; }); }
+// 판 번호는 서버 한 곳에서 받아 보이고, 보인 그 값을 그대로 보냄 — 서버의 판과 다르면 거절. 받지 못했으면 동의 단계를 넘지 못함
+var vers={}, verMsg='';
+function ver(k){ return vers[k]||''; }
+function unagree(){ document.querySelectorAll('.c').forEach(function(c){ c.checked=false; c.dispatchEvent(new Event('change')); }); document.getElementById('cAll').checked=false; }
+function loadVer(){ return SSO.call('terms').then(function(r){ var ok=!r.closed&&r.ok; verMsg=ok?'':(r.msg||SSO.t('ver_none'));
+  ['tos','pi'].forEach(function(k){ var v=ok&&r[k]&&typeof r[k].ver==='string'?r[k].ver:''; vers[k]=v; document.querySelector('[data-ver="'+k+'"]').textContent=v||'—'; }); })
+  .catch(function(){ vers={}; verMsg=SSO.t('ver_none'); }); }
 function now(){ return new Date().toISOString(); }
-document.querySelectorAll('.c').forEach(function(c){ c.addEventListener('change',function(){ var k=c.dataset.kind; consentAt[k]=c.checked?now():null; document.querySelector('[data-at="'+k+'"]').textContent=consentAt[k]||'—'; }); });
+var kst=function(v){return new Date(Date.parse(v)+32400000).toISOString().slice(0,19).replace('T',' ')+' KST';} // 보이는 때는 한국 시각. 보내는 값은 그대로
+document.querySelectorAll('.c').forEach(function(c){ c.addEventListener('change',function(){ var k=c.dataset.kind; consentAt[k]=c.checked?now():null; document.querySelector('[data-at="'+k+'"]').textContent=consentAt[k]?kst(consentAt[k]):'—'; }); });
 document.getElementById('cAll').addEventListener('change',function(e){ document.querySelectorAll('.c').forEach(function(c){ c.checked=e.target.checked; c.dispatchEvent(new Event('change')); }); });
 function show(){ secs.forEach(function(x){ x.hidden=+x.dataset.step!==step; }); lis.forEach(function(l,i){ l.className=i<step?'on':''; });
   document.getElementById('prog').textContent=step+'/6'; document.getElementById('prev').disabled=step===1||step===6; document.getElementById('next').hidden=step===6; }
 function check(){ var e=SSO.t('needAll');
+  if(step===2 && !(ver('tos')&&ver('pi'))) return verMsg||SSO.t('ver_none');
   if(step===2 && !(document.getElementById('cTos').checked&&document.getElementById('cPi').checked)) return e;
   if(step===3 && !SSO.isEmail(document.getElementById('email').value)) return SSO.t('emailBad');
   if(step===4){ var a=document.getElementById('pw1').value; if(!SSO.pwOk(a)) return SSO.t('pwShort'); if(a!==document.getElementById('pw2').value) return SSO.t('pwMismatch'); if(!document.getElementById('age19').checked) return SSO.t('age19'); }
   return ''; }
-document.getElementById('next').addEventListener('click',function(){ var m=document.getElementById('stepMsg'), err=check(); SSO.msg(m,err); if(err) return;
+document.getElementById('next').addEventListener('click',function(){ var m=document.getElementById('stepMsg'), err=check(); SSO.msg(m,err); if(err){ if(step===2&&!(ver('tos')&&ver('pi'))) loadVer(); return; } // 판 번호를 받지 못했으면 다시 청함
   if(step===5){ var biz=[].map.call(box.querySelectorAll('input:checked'),function(c){return c.value;});
     var body={email:document.getElementById('email').value,password:document.getElementById('pw1').value,age19:true,
-      consent:{tos:{at:consentAt.tos},pi:{at:consentAt.pi},mail:document.getElementById('mail').checked},name:document.getElementById('nick').value||undefined,links:biz,svc:(SSO.svc()||{}).id};
-    SSO.call('signup',body).then(function(r){ document.getElementById('dEmail').textContent=body.email; document.getElementById('dNick').textContent=body.name||'—';
-      if(!r.closed&&r.member_id){ document.getElementById('dId').textContent=r.member_id; document.getElementById('dAt').textContent=r.joined_at||''; }
-      SSO.msg(document.getElementById('jmsg'),r.closed?r.sa+' · '+r.msg:''); step=6; show(); });
+      consent:{tos:{at:consentAt.tos,ver:ver('tos')},pi:{at:consentAt.pi,ver:ver('pi')},mail:document.getElementById('mail').checked},name:document.getElementById('nick').value||undefined,links:biz,svc:(SSO.svc()||{}).id};
+    var g=gen; SSO.call('signup',body).then(function(r){ touch(); if(g!==gen) return; // 비운 뒤에 늦게 온 답은 버림
+      if(!r.closed&&r.why==='ver'){ unagree(); loadVer(); step=2; show(); SSO.msg(m,r.msg); return; } // 그 사이 판이 바뀜: 새 판을 받아 보이고 동의를 처음부터 다시 받음
+      if(r.closed||!r.ok){ SSO.msg(m,r.msg||'未能受理注册'); return; } // 서버가 받은 것만 넘어감. 이미 가입된 주소도 같은 답(F10-37)
+      document.getElementById('dEmail').textContent=body.email; ['email','pw1','pw2','nick'].forEach(function(i){ document.getElementById(i).value=''; });
+      step=6; show(); }).catch(function(){ SSO.msg(m,'未能受理注册'); });
     return; }
   step++; show(); });
 document.getElementById('prev').addEventListener('click',function(){ if(step>1){ step--; show(); } });
 document.getElementById('ext').addEventListener('click',function(){ SSO.call('extend').then(function(){ SSO.session(document.getElementById('sess')); }); });
-show();
+SSO.resend(document.getElementById('reMail'),document.getElementById('jmsg'),function(){ return document.getElementById('dEmail').textContent; });
+window.addEventListener('pagehide',function(){ clean(); });
+window.addEventListener('pageshow',function(e){ if(!e.persisted) return; ['email','pw1','pw2','nick'].forEach(function(i){ document.getElementById(i).value=''; }); location.reload(); });
+// 10분 동안 만지지 않으면 적던 값 · 고른 것 · 동의 · 보이던 이메일을 비움. 1 ~ 5단계는 1단계로(빈 이메일로 보내지 않게), 6단계는 그 자리에서 이메일과 다시 받기 단추만 거둠
+var gen=0; function clean(){ gen++; ['email','pw1','pw2','nick'].forEach(function(i){ document.getElementById(i).value=''; }); ['age19','mail'].forEach(function(i){ document.getElementById(i).checked=false; });
+  box.querySelectorAll('input').forEach(function(c){ c.checked=!!s&&c.value===s.name; }); unagree(); document.getElementById('dEmail').textContent='—'; SSO.msg(document.getElementById('stepMsg'),'');
+  if(step===6){ document.getElementById('reMail').hidden=true; SSO.msg(document.getElementById('jmsg'),''); } else step=1; show(); }
+var touch=SSO.idle(function(){ var had=step>1||!!document.getElementById('email').value; clean(); if(had) SSO.msg(document.getElementById('stepMsg'),SSO.t('idle_clear')); });
+show(); loadVer();
 })();
 </script></body></html>

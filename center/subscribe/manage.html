@@ -5,46 +5,48 @@
 <h1>내 구독</h1>
 <h2>사업군별 상태</h2>
 <table><thead><tr><th>사업군</th><th>상태</th><th>시작</th><th>다음 결제일 · 만료</th><th>조작</th></tr></thead><tbody id="subs"><tr><td colspan="5">불러오는 중</td></tr></tbody></table>
-<p class="note">상태: 신청 · 결제 대기 · 활성 · 해지 예정 · 만료 · 베타 무상. 결제 수단 변경과 해지는 로그인 중이어도 C-3 전자서명 재인증을 거칩니다.</p>
+<p class="note">상태: 신청 · 결제 대기 · 활성 · 해지 예정 · 만료 · 베타 무상. 해지는 비밀번호로 다시 확인합니다. 베타는 결제가 없습니다.</p>
+<div id="rq" hidden><label for="rpw">본인 재확인 — 비밀번호</label> <input type="password" id="rpw" autocomplete="current-password"> <button class="sub" type="button" id="reBtn">확인</button></div>
 <div class="msg" id="mAct"></div>
-<h2>결제 이력</h2>
-<table><thead><tr><th>시각</th><th>사업군</th><th>결제 방식</th><th>금액</th><th>PG 식별 값(가림)</th><th>결과</th></tr></thead><tbody id="pays"><tr><td colspan="6">불러오는 중</td></tr></tbody></table>
-<h2>PG사와 공유한 항목 · 시각</h2>
-<table><thead><tr><th>시각</th><th>받은 곳</th><th>항목</th><th>근거 동의(판)</th></tr></thead><tbody id="share"><tr><td colspan="4">불러오는 중</td></tr></tbody></table>
-<p class="note">카드 번호 · 계좌 · 인증서 · 암호 · 서명 원문은 HIVEN이 갖지 않으므로 표시하지 않습니다.</p>
 </main>
-<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/policies.html">이용약관 및 정책</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
-<script src="subscribe.js?v=261204b"></script>
+<footer class="cf cf3"><div class="cf-l"><a href="/policies.html">개인정보 처리 방침</a> · <a href="https://hiven.co.kr/policies.html">이용약관</a></div><div class="cf-m"><a href="https://hiven.ai.kr/">hiven.ai.kr</a><a href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="cf-r"><span>© 2026 HIVEN</span><a href="https://hiven.center/">hiven.center</a><a href="mailto:support@hiven.center">support@hiven.center</a></div></footer>
+<script src="subscribe.js?v=261230h"></script>
+<script src="../sso/who.js?v=261229d"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i);};
-function empty(id,n,r){$(id).innerHTML='<tr><td colspan="'+n+'">'+(r.state==='미연동'?'미연동 ('+SUB.esc(r.api)+')':'기록 없음')+'</td></tr>';}
-function reauth(kind, biz, then){
- SUB.API.certVerify({purpose:kind,biz:biz,reauth:true}).then(function(r){if(!r.ok){SUB.say($('mAct'),r);return;}then();});
-}
-function act(e){var b=e.target.dataset;if(!b.act)return;
- if(b.act==='cancel'){ if(!confirm('해지하면 남은 기간까지 유지된 뒤 만료됩니다. C-3 재인증으로 진행합니다.'))return;
-  reauth('cancel',b.biz,function(){SUB.API.subCancel({sub_id:b.id}).then(function(r){SUB.say($('mAct'),r,'해지 예정으로 바뀜');load();});});}
- if(b.act==='media'){ reauth('pay_change',b.biz,function(){SUB.API.billingDel({sub_id:b.id}).then(function(r){SUB.say($('mAct'),r,'기존 결제 수단 삭제 — 새 결제 수단은 PG 결제창에서 등록');});});}
+function empty(id,n,r){$(id).innerHTML='<tr><td colspan="'+n+'">'+(r.state==='미연동'?'미연동':r.ok?'기록 없음':SUB.esc(SUB.why(r)))+'</td></tr>';}
+/* 해지는 비밀번호로 다시 확인(새 13 · SA-27). 비밀번호는 보낸 뒤 바로 비움 */
+var after=null, G=null, sn=0;
+function askPw(then){after=then;$('rq').hidden=false;$('rpw').value='';$('rpw').focus();}
+$('reBtn').addEventListener('click',function(){var v=$('rpw').value,f=after;if(!v||!f)return;$('rpw').value='';
+ SUB.API.reauth(v).then(function(r){G.when(function(){if(!r.ok){SUB.say($('mAct'),r);return;}G.same(function(){after=null;$('rq').hidden=true;f();},true);});});});
+function act(e){var b=e.target.dataset;if(!b.act||gone)return;
+ if(b.act==='cancel'){ // 베타 무상만 해지함(F10-58). 유료로 바뀔 때의 글은 약관 1.1 제11조의2 대로 다시 세움
+  if(!confirm(b.st==='베타 무상'?'해지하면 바로 만료됩니다. 비밀번호로 다시 확인합니다. 해지하시겠습니까?':'해지하면 끝나는 때까지 쓰고 그 뒤 만료됩니다. 비밀번호로 다시 확인합니다. 해지하시겠습니까?'))return;
+  askPw(function cancel(){SUB.API.subCancel({sub_id:b.id}).then(function(r){G.when(function(){SUB.say($('mAct'),r,r.state?'상태: '+r.state:'');
+   if(!r.ok&&r.why==='reauth'){askPw(cancel);return;} // 재확인의 시간이 끝났으면 비밀번호 칸을 다시 엶
+   load();});});});}
 }
 function load(){
- SUB.API.subList().then(function(r){
+ var n;
+ G.load(function(){n=++sn;return SUB.API.subList();},function(r){
+  if(n!==sn)return;
   if(!r.ok||!r.items||!r.items.length){empty('subs',5,r);return;}
   $('subs').innerHTML=r.items.map(function(s){var b=SUB.bizOf(s.biz)||{name:s.biz};
-   var live=['활성','베타 무상','결제 대기'].indexOf(s.state)>=0;
+   var can=SUB.CAN_CANCEL.indexOf(s.state)>=0; // 해지 단추는 서버가 받는 상태에만
    return '<tr><td>'+SUB.esc(b.name)+'</td><td>'+SUB.esc(s.state)+'</td><td>'+SUB.esc(s.start||'—')+'</td><td>'+SUB.esc(s.next_pay||s.expire||'—')+'</td><td>'+
-    (live?'<button class="sub" data-act="media" data-id="'+SUB.esc(s.sub_id)+'" data-biz="'+SUB.esc(s.biz)+'"'+(s.state==='베타 무상'?' disabled title="베타는 결제 없음"':'')+'>결제 수단 변경</button> <button class="sub" data-act="cancel" data-id="'+SUB.esc(s.sub_id)+'" data-biz="'+SUB.esc(s.biz)+'">해지</button>':'')+'</td></tr>';}).join('');
- });
- SUB.API.payHist().then(function(r){
-  if(!r.ok||!r.items||!r.items.length){empty('pays',6,r);return;}
-  $('pays').innerHTML=r.items.map(function(p){return '<tr><td>'+SUB.esc(p.at)+'</td><td>'+SUB.esc(p.biz)+'</td><td>'+SUB.esc(p.pay_way)+'</td><td>'+SUB.esc(p.amount)+'</td><td>'+SUB.esc(SUB.mask(p.pg_ref))+'</td><td>'+SUB.esc(p.result)+'</td></tr>';}).join('');
- });
- SUB.API.shareLog().then(function(r){
-  if(!r.ok||!r.items||!r.items.length){empty('share',4,r);return;}
-  $('share').innerHTML=r.items.map(function(x){return '<tr><td>'+SUB.esc(x.at)+'</td><td>'+SUB.esc(x.to)+'</td><td>'+SUB.esc((x.fields||[]).join(', '))+'</td><td>'+SUB.esc(x.consent_ver||'—')+'</td></tr>';}).join('');
+    (can?'<button class="sub" data-act="cancel" data-id="'+SUB.esc(s.sub_id)+'" data-st="'+SUB.esc(s.state)+'">해지</button>':'')+'</td></tr>';}).join('');
  });
 }
 $('subs').addEventListener('click',act);
-SUB.requireMember(SUB.qs('biz')||'hicoffer',function(m){SUB.memberBar($('mb'),m);load();});
+/* 앞 회원 값 막기: 이 회원의 번호 · 구독 줄 · 적던 비밀번호를 비움 */
+function wipe(){$('mb').textContent='';$('subs').innerHTML='';$('rpw').value='';$('rq').hidden=true;after=null;$('mAct').className='msg';$('mAct').textContent='';}
+/* 10분 동안 만지지 않으면 이 회원의 값을 비우고 되풀이 물음도 멈춤. 멈춘 뒤에 온 답은 who.js 가 버림. 다시 보려면 새로 열기 */
+var gone=false, touch=SUB.idle(function(){ if(!G||gone) return; gone=true; G.stop(); sn++; wipe(); $('mAct').className='msg wa'; $('mAct').textContent=SUB.st(SUB.IDLE); });
+SUB.requireMember(SUB.qs('biz')||'hicoffer',function(m){SUB.memberBar($('mb'),m);
+ if(!m.linked){empty('subs',5,m.busy?{}:{state:'미연동'});return;} // 회원 번호를 모르면 구독 줄을 묻지 않음
+ G=HVWHO({id:m.member_id,ask:SUB.API.session,wipe:wipe,out:function(){location.replace(SUB.loginUrl(m.biz));},text:function(r){return SUB.why(r);}});
+ touch(); load();});
 })();
 </script></body></html>

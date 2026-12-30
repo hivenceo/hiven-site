@@ -1,29 +1,31 @@
-<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><style>html.hv-lock body>*:not(#hv-intro){display:none!important}</style><script>document.documentElement.classList.add("hv-lock")</script><script src="https://hiven.center/gate.js?v=261230a1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIVEN统一会员 账号·密码找回</title><link rel="stylesheet" href="../sso.css"></head><body>
-<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN统一会员</a><span class="sess"><span id="sess">未登录</span> <button class="btn ghost" id="ext" type="button">延长</button> · <a href="mypage.html" data-keep-svc>我的主页</a></span></header>
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><style>html.hv-lock body>*:not(#hv-intro){display:none!important}</style><script>document.documentElement.classList.add("hv-lock")</script><script src="https://hiven.center/gate.js?v=261230a1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>HIVEN 统一会员 找回密码</title><link rel="stylesheet" href="../sso.css"></head><body>
+<header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN 统一会员</a><span class="sess"><span id="sess">未登录</span> <button class="btn ghost" id="ext" type="button">延长</button> · <a href="mypage.html" data-keep-svc>我的主页</a></span></header>
 <main>
-<div class="card" id="id"><h1>找回账号</h1><p class="off" data-closed></p>
-<p class="help">向注册的电子邮箱发送指引。画面上不显示账号。商用版也可通过实名认证结果找回。</p>
-<label class="f" for="fidEmail">电子邮箱</label><input type="email" id="fidEmail">
-<p class="help" id="fidMsg" hidden></p><button class="btn" type="button" id="fidBtn">接收指引邮件</button></div>
-<div class="card" id="pw"><h1>找回密码</h1>
-<p class="help">通过邮件发送重置地址。打开地址后设置新密码。</p>
+<div class="card" id="pw"><h1>找回密码</h1><p class="off" data-closed></p>
+<p class="help">我们会通过邮件发送重置链接。打开链接即可设置新密码。</p>
+<p class="help">受理注销后、仍可恢复期间，本页面不会发送重置邮件。请在登录页面的“恢复已注销账户”栏中接收。</p>
 <label class="f" for="fpwEmail">电子邮箱</label><input type="email" id="fpwEmail">
 <p class="help" id="fpwMsg" hidden></p><button class="btn" type="button" id="fpwBtn">接收重置邮件</button>
-<div id="resetBox" hidden><label class="f" for="np1">新密码 <span class="tag req">必填</span></label><input type="password" id="np1" placeholder="10个字符以上">
-<p class="help">10个字符以上</p>
+<div id="resetBox" hidden><label class="f" for="np1">新密码 <span class="tag req">必填</span></label><input type="password" id="np1" placeholder="至少10个字符">
+<p class="help">至少10个字符</p>
 <label class="f" for="np2">确认新密码</label><input type="password" id="np2">
 <p class="help" id="npMsg" hidden></p><button class="btn" type="button" id="npBtn">修改密码</button></div></div>
-<div class="links"><a href="login.html" data-keep-svc>返回登录</a></div>
-</main><footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/zh/policies.html">条款与政策</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
-<script src="sso.js?v=261204b"></script>
+<div class="links"><a href="login.html" data-keep-svc>前往登录</a></div>
+</main>
+<footer class="cf cf3"><div class="cf-l"><a href="/policies.html">个人信息处理方针</a> · <a href="https://hiven.co.kr/policies.html">使用条款</a></div><div class="cf-m"><a href="https://hiven.ai.kr/">hiven.ai.kr</a><a href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="cf-r"><span>© 2026 HIVEN</span><a href="https://hiven.center/">hiven.center</a><a href="mailto:support@hiven.center">support@hiven.center</a></div></footer>
+<script src="../sso.js?v=261230g"></script>
 <script>
 (function(){
 function go(btn,inp,api,msg){ document.getElementById(btn).addEventListener('click',function(){ var v=document.getElementById(inp).value, m=document.getElementById(msg);
-  if(!SSO.isEmail(v)){ SSO.msg(m,SSO.t('emailBad')); return; } SSO.call(api,{email:v}).then(function(r){ SSO.msg(m,r.sa+' · '+(r.msg||'')); }); }); }
-go('fidBtn','fidEmail','findId','fidMsg'); go('fpwBtn','fpwEmail','pwReset','fpwMsg');
-var t=new URLSearchParams(location.search).get('t'); if(t) document.getElementById('resetBox').hidden=false;
+  if(!SSO.isEmail(v)){ SSO.msg(m,SSO.t('emailBad')); return; } SSO.call(api,{email:v}).then(function(r){ SSO.msg(m,r.ok&&!r.closed&&api==='pwReset'?SSO.g('pw_sent'):r.msg||''); }); }); }
+go('fpwBtn','fpwEmail','pwReset','fpwMsg');
+// 재설정 표는 # 뒤의 값이라 서버로 가지 않음. 읽은 뒤 주소창에서 지움(verify.html 과 같은 꼴)
+var t=new URLSearchParams(location.hash.slice(1)).get('token')||''; if(/^[0-9a-f]{64}$/.test(t)){ history.replaceState(null,'',location.pathname+location.search); document.getElementById('resetBox').hidden=false; }
 document.getElementById('npBtn').addEventListener('click',function(){ var a=document.getElementById('np1').value,b=document.getElementById('np2').value,m=document.getElementById('npMsg');
   if(!SSO.pwOk(a)){ SSO.msg(m,SSO.t('pwShort')); return; } if(a!==b){ SSO.msg(m,SSO.t('pwMismatch')); return; }
-  SSO.call('pwConfirm',{t:t,new_password:a}).then(function(r){ SSO.msg(m,r.sa+' · '+(r.msg||'')); }); });
+  SSO.call('pwConfirm',{t:t,new_password:a}).then(function(r){ if(!r.closed&&r.ok){ if(window.BroadcastChannel) new BroadcastChannel('hv-who').postMessage(1); r.msg=SSO.g('pw_reset_done'); document.getElementById('np1').value=document.getElementById('np2').value=''; document.getElementById('npBtn').disabled=true; } SSO.msg(m,r.msg||''); }); });
+function clean(){ t=''; ['fpwEmail','np1','np2'].forEach(function(i){ document.getElementById(i).value=''; }); document.getElementById('resetBox').hidden=true; } window.addEventListener('pagehide',clean); window.addEventListener('pageshow',function(e){ if(e.persisted) clean(); });
+// 10분 동안 만지지 않으면 이메일 · 새 비밀번호 칸과 재설정 표(t)를 비움. 이 표는 지금 비밀번호 없이 새 비밀번호를 정할 수 있어 남기지 않음. 바꾸기가 끝난 뒤에는 끝났다는 글을 그대로 둠
+SSO.idle(function(){ var e=document.getElementById('fpwEmail'), had=!!e.value, done=document.getElementById('npBtn').disabled, live=!!t&&!done; if(done){ t=''; e.value=document.getElementById('np1').value=document.getElementById('np2').value=''; } else clean(); if(live||had) SSO.msg(document.getElementById('fpwMsg'),SSO.t(live?'idle_link':'idle_clear')); });
 })();
 </script></body></html>

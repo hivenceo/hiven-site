@@ -3,92 +3,81 @@
 <header><b>HIVEN 구독</b><nav><a href="index.html">사업군 선택</a><a href="apply.html">구독 신청</a><a href="manage.html">내 구독</a></nav><span id="mb" class="note"></span></header>
 <main>
 <h1>구독 신청</h1>
-<p class="note">순서: ① 사업군 · 요금제 → ② 동의 → ③ 인증서 단계 C-1~C-4 → ④ 결제 → ⑤ 완료. 앞 단계가 끝나야 다음 단계가 열립니다.</p>
+<p class="note">순서: ① 사업군 · 요금제 → ② 동의 → 신청 → 완료. 앞 단계가 끝나야 다음 단계가 열립니다. 베타는 인증서 단계와 결제가 없습니다.</p>
 
 <section class="step" id="s1" aria-disabled="true"><h2>① 사업군 · 요금제</h2>
 <label>사업군 <select id="biz"></select></label>
-<label>요금제 <select id="plan"><option value="">요금제 원천 없음(확인 필요)</option></select></label>
+<label>요금제 <select id="plan"><option value="">—</option></select></label>
 <p><span class="tag ok" id="betaTag">베타 무상</span> <span class="note">베타 기간에는 모든 기능이 무상으로 제공되며 결제하지 않습니다.</span></p>
 <button id="b1">다음</button><div class="msg" id="m1"></div></section>
 
 <section class="step" id="s2" aria-disabled="true"><h2>② 동의</h2>
 <table><thead><tr><th>동의</th><th>필수</th><th>판 번호</th><th>동의 시각</th></tr></thead><tbody id="cons"></tbody></table>
-<p class="note">약관 · 안내 본문 판 번호는 원천 연결 뒤 표시(확인 필요). 시각은 동의 체크 순간 이 기기 시계 값이며 서버(PG-01) 기록이 정본입니다.</p>
+<p class="note">판 번호는 서버의 값입니다. 시각은 동의 체크 순간 이 기기 시계 값이며 서버 기록이 정본입니다.</p>
 <button id="b2">다음</button><div class="msg" id="m2"></div></section>
 
-<section class="step" id="s3" aria-disabled="true"><h2>③ 인증서 단계</h2>
-<p class="note">PG사가 요구하는 인증서 종류 · 의무 범위는 확인 필요. 확인 전 기준은 공동인증서입니다. 인증서 · 암호 · 서명 원문은 HIVEN이 받거나 저장하지 않습니다.</p>
-<h3>C-1 프로그램 설치 확인</h3>
-<p>이 PC에서 공동인증서 프로그램(Non-ActiveX)이 동작하는지 확인합니다. 제공 기관 · 공식 배포 주소는 확인 필요로, 확인 전에는 설치 주소를 표시하지 않습니다.</p>
-<button id="c1">설치 확인</button> <button class="sub" id="c1r">다시 확인</button><div class="msg" id="mc1"></div>
-<h3>C-2 루트 신뢰 확인</h3>
-<p>설치 중 보이는 최상위 인증기관(KISA RootCA) 인증서의 SHA-256 값을 KISA 전자서명인증관리센터 공식 게시값과 직접 대조하십시오. HIVEN 화면은 해시 값을 적지 않습니다.
- 공식 게시처: <a href="https://rootca.kisa.or.kr/" target="_blank" rel="noopener noreferrer">rootca.kisa.or.kr</a> <span class="note">(정확한 게시 쪽 주소 확인 필요)</span></p>
-<label><input type="checkbox" id="c2ok"> 공식 게시값과 대조해 일치함을 확인했습니다.</label>
-<button id="c2">확인 기록</button><div class="msg" id="mc2"></div>
-<h3>C-3 전자서명 본인인증</h3>
-<p>본인확인 기관 창이 열리면 그 창에서 저장 위치 → 인증서 선택 → 인증서 암호 → 서명을 진행합니다(기관 확인 필요). HIVEN 화면에는 암호 칸이 없습니다.</p>
-<button id="c3">본인인증 창 열기</button><div class="msg" id="mc3"></div>
-<h3>C-4 인증 통과 표</h3>
-<table><tbody>
-<tr><th>인증 수단</th><td id="t_way">공동인증서</td></tr>
-<tr><th>본인확인 결과 · 회원 정보 대조</th><td id="t_match">—</td></tr>
-<tr><th>인증 통과 표 유효 시간</th><td id="t_ttl">확인 필요</td></tr>
-<tr><th>저장 범위</th><td>확인 필요</td></tr>
-</tbody></table>
-<button id="c4">결과 대조</button><div class="msg" id="mc4"></div></section>
+<section class="step" id="s4" aria-disabled="true"><h2>③ 신청</h2>
+<p class="note">베타는 결제하지 않습니다.</p>
+<button class="sub" id="b4beta" disabled>베타 무상으로 신청</button><div class="msg" id="m4"></div></section>
 
-<section class="step" id="s4" aria-disabled="true"><h2>④ 결제 방식 · 매체</h2>
-<label><input type="radio" name="way" value="체크카드"> 체크카드</label>
-<label><input type="radio" name="way" value="신용카드"> 신용카드</label>
-<p class="note">카드 번호 · 유효기간 · CVC는 PG사 결제창에서 PG사가 받습니다. PG사는 확인 필요. 지금 PG 결제창은 「미연동」입니다.</p>
-<button id="b4">PG 결제창 열기</button> <button class="sub" id="b4beta">베타 — 결제 건너뛰고 신청</button><div class="msg" id="m4"></div></section>
-
-<section class="step" id="s5" aria-disabled="true"><h2>⑤ 완료</h2>
+<section class="step" id="s5" aria-disabled="true"><h2>④ 완료</h2>
 <table><tbody>
 <tr><th>사업군</th><td id="f_biz">—</td></tr>
 <tr><th>구독 상태</th><td id="f_state">—</td></tr>
 <tr><th>다음 결제일</th><td id="f_next">—</td></tr>
 <tr><th>구독 건 번호</th><td id="f_id">—</td></tr>
-<tr><th>해지 방법</th><td><a href="manage.html">내 구독</a>에서 「해지」(C-3 재인증 뒤 해지 예정 → 남은 기간 유지 → 만료)</td></tr>
+<tr><th>해지 방법</th><td><a href="manage.html">내 구독</a>에서 「해지」(비밀번호로 다시 확인 · 베타 무상은 바로 만료)</td></tr>
 </tbody></table></section>
 </main>
-<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/policies.html">이용약관 및 정책</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
-<script src="subscribe.js?v=261204b"></script>
+<footer class="cf cf3"><div class="cf-l"><a href="/policies.html">개인정보 처리 방침</a> · <a href="https://hiven.co.kr/policies.html">이용약관</a></div><div class="cf-m"><a href="https://hiven.ai.kr/">hiven.ai.kr</a><a href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="cf-r"><span>© 2026 HIVEN</span><a href="https://hiven.center/">hiven.center</a><a href="mailto:support@hiven.center">support@hiven.center</a></div></footer>
+<script src="subscribe.js?v=261230h"></script>
+<script src="../sso/who.js?v=261229d"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i);};
-var st={biz:SUB.qs('biz')||'hicoffer',cons:{},cert:{c1:false,c2:false,c3:false,c4:false},member:null};
-var CONS=[ // customer_form.json 0.2 동의 칸
- {k:'c_sub',l:'유료서비스(구독) 약관',req:true},{k:'c_paid',l:'유료서비스 약관',req:true},
- {k:'c_trust',l:'처리 위탁 안내',req:true},{k:'c_abroad',l:'국외 보관 안내',req:true},
+var st={biz:SUB.qs('biz')||'hicoffer',cons:{},member:null};
+var CONS=[ // 동의 칸
+ {k:'c_sub',l:'유료서비스(구독) 약관',req:true,f:'/terms.html'},
+ {k:'c_trust',l:'처리 위탁 안내',req:true,f:'/policies.html#p12'},{k:'c_abroad',l:'국외 보관 안내',req:true,f:'/policies.html#p13'},
  {k:'c_pg',l:'PG사 제3자 제공 동의',req:!SUB.BETA,beta:'베타는 PG로 넘기지 않아 받지 않음'}];
 function open(id){$(id).removeAttribute('aria-disabled');}
+/* 앞 회원 값 막기: 회원 번호 · 동의 체크 · 신청 결과를 비우고 걸음을 처음으로 닫음 */
+var G=null;
+function wipe(){ $('mb').textContent=''; st.member=null; clearCons(); ['s1','s2','s4','s5'].forEach(function(i){$(i).setAttribute('aria-disabled','true');}); ['m1','m2','m4'].forEach(function(i){$(i).className='msg';$(i).textContent='';}); ['f_biz','f_state','f_next','f_id'].forEach(function(i){$(i).textContent='—';}); }
+/* 10분 동안 만지지 않으면 이 회원의 값을 비우고 칸과 단추를 닫음. 멈춘 뒤에 온 답은 who.js 가 버림. 다시 하려면 새로 열기 */
+var gone=false, touch=SUB.idle(function(){ if(!G||gone) return; gone=true; G.stop(); wipe(); [].forEach.call(document.querySelectorAll('main button, main input, main select'),function(n){n.disabled=true;}); $('s1').insertAdjacentHTML('beforebegin','<p class="msg wa">'+SUB.esc(SUB.st(SUB.IDLE))+'</p>'); });
 SUB.requireMember(SUB.qs('biz')||'hicoffer', function(m){
  st.member=m; SUB.memberBar($('mb'),m);
- if(m.linked) open('s1'); else {$('s1').insertAdjacentHTML('beforebegin','<p class="msg wa">통합회원 로그인 뒤에 구독 절차가 시작됩니다(세션 미연동).</p>');}
+ if(m.linked){ G=HVWHO({id:m.member_id,ask:SUB.API.session,wipe:wipe,out:function(){location.replace(SUB.loginUrl(m.biz));},text:function(r){return SUB.why(r);}}); touch(); }
+ if(m.linked) open('s1'); else if(m.busy){SUB.say($('m1'),{ok:false});} else {$('s1').insertAdjacentHTML('beforebegin','<p class="msg wa">통합회원 로그인 뒤에 구독 절차가 시작됩니다(세션 미연동).</p>');}
  $('biz').innerHTML=SUB.BIZ.map(function(b){return '<option value="'+b.id+'"'+(b.open?'':' disabled')+(b.id===st.biz?' selected':'')+'>'+SUB.esc(b.name)+(b.open?'':' (준비 중)')+'</option>';}).join('');
- $('cons').innerHTML=CONS.map(function(c){return '<tr><td><label><input type="checkbox" data-k="'+c.k+'"'+(c.req||!c.beta?'':' disabled')+'> '+SUB.esc(c.l)+'</label>'+(c.beta&&!c.req?'<div class="note">'+c.beta+'</div>':'')+'</td><td>'+(c.req?'필수':'베타 제외')+'</td><td>확인 필요</td><td id="t_'+c.k+'">—</td></tr>';}).join('');
- $('cons').addEventListener('change',function(e){var k=e.target.dataset.k;if(!k)return;st.cons[k]=e.target.checked?new Date().toISOString():null;$('t_'+k).textContent=st.cons[k]?st.cons[k].replace('T',' ').slice(0,19)+'Z':'—';});
+ $('cons').innerHTML=CONS.map(function(c){return '<tr><td><label><input type="checkbox" data-k="'+c.k+'"'+(st.ver&&(c.req||!c.beta)?'':' disabled')+'> '+SUB.esc(c.l)+'</label>'+(c.f?' <a href="'+c.f+'" target="_blank">전문 보기</a>':'')+(c.beta&&!c.req?'<div class="note">'+c.beta+'</div>':'')+'</td><td>'+(c.req?'필수':'베타 제외')+'</td><td'+(c.req?' data-sv':'')+'>'+(c.req&&st.ver||'—')+'</td><td id="t_'+c.k+'">—</td></tr>';}).join('');
+ fillPlans(); $('cons').addEventListener('change',function(e){var k=e.target.dataset.k;if(!k||!st.ver)return;st.cons[k]=e.target.checked?new Date().toISOString():null;$('t_'+k).textContent=st.cons[k]?SUB.kst(st.cons[k]):'—';});
 });
-$('b1').onclick=function(){var b=SUB.bizOf($('biz').value);if(!b||!b.open){$('m1').className='msg no';$('m1').textContent='구독 가능한 사업군이 아닙니다.';return;}st.biz=b.id;open('s2');$('m1').className='msg ok';$('m1').textContent=b.name+' 선택';};
-$('b2').onclick=function(){var miss=CONS.filter(function(c){return c.req&&!st.cons[c.k];});if(miss.length){$('m2').className='msg no';$('m2').textContent='필수 동의: '+miss.map(function(c){return c.l;}).join(', ');return;}open('s3');if(SUB.BETA)open('s4');$('m2').className='msg ok';$('m2').textContent='동의 완료';};
-function c1(){SUB.API.certCheck({step:'C-1'}).then(function(r){st.cert.c1=!!r.ok;SUB.say($('mc1'),r,'설치됨');});}
-$('c1').onclick=c1;$('c1r').onclick=c1;
-$('c2').onclick=function(){if(!$('c2ok').checked){$('mc2').className='msg no';$('mc2').textContent='대조 확인에 체크하십시오.';return;}SUB.API.certCheck({step:'C-2',root_user_confirmed:true}).then(function(r){st.cert.c2=!!r.ok;SUB.say($('mc2'),r,'루트 신뢰 확인 기록됨');});};
-$('c3').onclick=function(){if(!st.cert.c1||!st.cert.c2){$('mc3').className='msg no';$('mc3').textContent='C-1 · C-2가 먼저입니다.';return;}SUB.API.certVerify({purpose:'subscribe',biz:st.biz}).then(function(r){st.cert.c3=!!r.ok;SUB.say($('mc3'),r,'서명 검증 성공');});};
-$('c4').onclick=function(){if(!st.cert.c3){$('mc4').className='msg no';$('mc4').textContent='C-3이 먼저입니다.';return;}SUB.API.certResult({member_id:st.member&&st.member.member_id}).then(function(r){st.cert.c4=!!r.ok;$('t_match').textContent=r.ok?'일치':(r.state||'불일치');if(r.ok&&r.ttl)$('t_ttl').textContent=r.ttl;SUB.say($('mc4'),r,'인증 통과');if(r.ok)open('s4');});};
-if(SUB.BETA){$('b4').disabled=true;}
-function way(){var w=document.querySelector('input[name=way]:checked');return w?w.value:null;}
-$('b4').onclick=function(){if(!way()){$('m4').className='msg no';$('m4').textContent='결제 방식을 고르십시오.';return;}
- SUB.API.certToPay({biz:st.biz}).then(function(r){if(!r.ok){SUB.say($('m4'),r);return;}SUB.API.checkout({biz:st.biz,pay_way:way()}).then(function(p){SUB.say($('m4'),p,'PG 결제창 호출');});});};
-$('b4beta').onclick=function(){
- SUB.API.subApply({biz:st.biz,plan:$('plan').value||null,consents:st.cons,beta:true}).then(function(r){
-  SUB.say($('m4'),r,'신청 기록됨');open('s5');
+/* 상품은 서버의 목록에서만. 목록에 없으면 신청 단추를 닫아 둠 — 빈 상품을 보내는 길 0 */
+var plans={};
+function fillPlans(){ var x=plans[$('biz').value], L=x&&x.plans||[]; $('plan').innerHTML=L.length?L.map(function(p){return '<option value="'+SUB.esc(p)+'">'+SUB.esc(p)+'</option>';}).join(''):'<option value="">—</option>'; $('b4beta').disabled=!L.length; return L.length>0; }
+$('biz').addEventListener('change',fillPlans);
+function loadPlans(){ SUB.API.subPlans().then(function(r){ if(gone) return; if(!r.ok||!Array.isArray(r.items)){ SUB.say($('m1'),r); SUB.say($('m2'),r); return; }
+ r.items.forEach(function(x){plans[x.biz]=x;}); setVer(r.ver||''); if(!st.ver) SUB.say($('m2'),{ok:false}); fillPlans(); }); }
+loadPlans();
+/* 동의는 화면에 보인 판에만 남음: 판이 바뀌면 비우고, 판이 없는 동안은 체크를 잠금 */
+function clearCons(){ st.cons={}; [].forEach.call(document.querySelectorAll('#cons input'),function(n){n.checked=false;}); CONS.forEach(function(c){var t=$('t_'+c.k); if(t)t.textContent='—';}); $('s4').setAttribute('aria-disabled','true'); }
+function setVer(v){ if(v!==st.ver) clearCons(); st.ver=v; [].forEach.call(document.querySelectorAll('[data-sv]'),function(n){n.textContent=v||'—';});
+ [].forEach.call(document.querySelectorAll('#cons input'),function(n){var c=CONS.filter(function(x){return x.k===n.dataset.k;})[0]; n.disabled=!v||!(c.req||!c.beta);}); }
+/* 그 사이 판이 바뀜: 동의를 비우고 까닭을 보인 뒤 새 판을 받음. 받지 못하면 잠긴 채 */
+function reAsk(r){ setVer(''); SUB.say($('m2'),r); loadPlans(); }
+$('b1').onclick=function(){var b=SUB.bizOf($('biz').value);if(!b||!b.open){$('m1').className='msg no';$('m1').textContent='구독 가능한 사업군이 아닙니다.';return;}if(!$('plan').value){$('m1').className='msg no';$('m1').textContent='지금 신청할 수 있는 상품이 없습니다.';return;}st.biz=b.id;open('s2');$('m1').className='msg ok';$('m1').textContent=b.name+' 선택';};
+$('b2').onclick=function(){var miss=CONS.filter(function(c){return c.req&&!st.cons[c.k];});if(miss.length){$('m2').className='msg no';$('m2').textContent='필수 동의: '+miss.map(function(c){return c.l;}).join(', ');return;}open('s4');$('m2').className='msg ok';$('m2').textContent='동의 완료';};
+$('b4beta').onclick=function(){ var p=$('plan').value; if(!p||!plans[st.biz]||plans[st.biz].plans.indexOf(p)<0){$('m4').className='msg no';$('m4').textContent='지금 신청할 수 있는 상품이 없습니다.';return;}
+ if(!G){SUB.say($('m4'),st.member&&!st.member.busy?{ok:false,state:'미연동'}:{ok:false});return;} // 회원 번호를 모르면 보내지 않음
+ /* 저장은 신청 때 비밀번호를 다시 묻지 않고 지금 쿠키의 회원에게 적음 → 보내기 바로 앞에 번호를 다시 맞댐 */
+ G.same(function(){ SUB.API.subApply({biz:st.biz,plan:p,consents:st.cons,beta:true,ver:st.ver}).then(function(r){ G.when(function(){
+  SUB.say($('m4'),r,'신청 기록됨');if(!r.ok){if(r.why==='ver')reAsk(r);return;}open('s5'); // 서버가 기록한 신청만 완료로 넘어감
   $('f_biz').textContent=(SUB.bizOf(st.biz)||{}).name||'';
-  $('f_state').textContent=r.ok?(r.state||'베타 무상'):'미연동 — 기록 안 됨 ('+r.api+')';
+  $('f_state').textContent=r.state||'값 없음';
   $('f_next').textContent=SUB.BETA?'없음(베타 무상)':(r.next_pay||'—');
   $('f_id').textContent=r.sub_id||'—';
- });};
+ });});});};
 })();
 </script></body></html>

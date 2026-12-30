@@ -1,50 +1,52 @@
 <!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><style>html.hv-lock body>*:not(#hv-intro){display:none!important}</style><script>document.documentElement.classList.add("hv-lock")</script><script src="https://hiven.center/gate.js?v=261230a1"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HIVEN订阅 — 我的订阅</title><link rel="stylesheet" href="../subscribe.css"></head><body>
-<header><b>HIVEN订阅</b><nav><a href="index.html">选择业务群</a><a href="apply.html">申请订阅</a><a href="manage.html">我的订阅</a></nav><span id="mb" class="note"></span></header>
+<title>HIVEN 订阅 — 我的订阅</title><link rel="stylesheet" href="../subscribe.css"></head><body>
+<header><b>HIVEN 订阅</b><nav><a href="index.html">选择事业群</a><a href="apply.html">申请订阅</a><a href="manage.html">我的订阅</a></nav><span id="mb" class="note"></span></header>
 <main>
 <h1>我的订阅</h1>
-<h2>各业务群状态</h2>
-<table><thead><tr><th>业务群</th><th>状态</th><th>开始</th><th>下次支付日 · 到期</th><th>操作</th></tr></thead><tbody id="subs"><tr><td colspan="5">加载中</td></tr></tbody></table>
-<p class="note">状态:已申请 · 待支付 · 有效 · 预定取消 · 到期 · 测试版免费。即使已登录,更改支付方式和取消也需经过 C-3 电子签名再认证。</p>
+<h2>各事业群状态</h2>
+<table><thead><tr><th>事业群</th><th>状态</th><th>开始</th><th>下次支付日 · 到期</th><th>操作</th></tr></thead><tbody id="subs"><tr><td colspan="5">加载中</td></tr></tbody></table>
+<p class="note">状态: 已申请 · 待支付 · 有效 · 预定取消 · 已到期 · 测试版免费。取消订阅需用密码再次确认。测试版无需支付。</p>
+<div id="rq" hidden><label for="rpw">再次核实本人 — 密码</label> <input type="password" id="rpw" autocomplete="current-password"> <button class="sub" type="button" id="reBtn">确认</button></div>
 <div class="msg" id="mAct"></div>
-<h2>支付记录</h2>
-<table><thead><tr><th>时间</th><th>业务群</th><th>支付方式</th><th>金额</th><th>PG识别值(已遮盖)</th><th>结果</th></tr></thead><tbody id="pays"><tr><td colspan="6">加载中</td></tr></tbody></table>
-<h2>与PG公司共享的项目 · 时间</h2>
-<table><thead><tr><th>时间</th><th>接收方</th><th>项目</th><th>依据同意(版本)</th></tr></thead><tbody id="share"><tr><td colspan="4">加载中</td></tr></tbody></table>
-<p class="note">卡号 · 账户 · 证书 · 密码 · 签名原文 HIVEN 不持有,因此不显示。</p>
 </main>
-<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/zh/policies.html">条款与政策</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
-<script src="subscribe.js?v=261204b"></script>
+<footer class="cf cf3"><div class="cf-l"><a href="/policies.html">个人信息处理方针</a> · <a href="https://hiven.co.kr/policies.html">使用条款</a></div><div class="cf-m"><a href="https://hiven.ai.kr/">hiven.ai.kr</a><a href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="cf-r"><span>© 2026 HIVEN</span><a href="https://hiven.center/">hiven.center</a><a href="mailto:support@hiven.center">support@hiven.center</a></div></footer>
+<script src="../subscribe.js?v=261230h"></script>
+<script src="../../sso/who.js?v=261229d"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i);};
-function empty(id,n,r){$(id).innerHTML='<tr><td colspan="'+n+'">'+(r.state==='未连接'?'未连接 ('+SUB.esc(r.api)+')':'无记录')+'</td></tr>';}
-function reauth(kind, biz, then){
- SUB.API.certVerify({purpose:kind,biz:biz,reauth:true}).then(function(r){if(!r.ok){SUB.say($('mAct'),r);return;}then();});
-}
-function act(e){var b=e.target.dataset;if(!b.act)return;
- if(b.act==='cancel'){ if(!confirm('取消后将保留至剩余期限结束后到期。通过 C-3 再认证进行。'))return;
-  reauth('cancel',b.biz,function(){SUB.API.subCancel({sub_id:b.id}).then(function(r){SUB.say($('mAct'),r,'已改为预定取消');load();});});}
- if(b.act==='media'){ reauth('pay_change',b.biz,function(){SUB.API.billingDel({sub_id:b.id}).then(function(r){SUB.say($('mAct'),r,'删除现有支付方式 — 新支付方式请在PG支付窗口登记');});});}
+function empty(id,n,r){$(id).innerHTML='<tr><td colspan="'+n+'">'+(r.state==='미연동'?'未连接':r.ok?'无记录':SUB.esc(SUB.why(r)))+'</td></tr>';}
+/* 해지는 비밀번호로 다시 확인(새 13 · SA-27). 비밀번호는 보낸 뒤 바로 비움 */
+var after=null, G=null, sn=0;
+function askPw(then){after=then;$('rq').hidden=false;$('rpw').value='';$('rpw').focus();}
+$('reBtn').addEventListener('click',function(){var v=$('rpw').value,f=after;if(!v||!f)return;$('rpw').value='';
+ SUB.API.reauth(v).then(function(r){G.when(function(){if(!r.ok){SUB.say($('mAct'),r);return;}G.same(function(){after=null;$('rq').hidden=true;f();},true);});});});
+function act(e){var b=e.target.dataset;if(!b.act||gone)return;
+ if(b.act==='cancel'){ // 베타 무상만 해지함(F10-58). 유료로 바뀔 때의 글은 약관 1.1 제11조의2 대로 다시 세움
+  if(!confirm(b.st==='베타 무상'?'取消后立即到期。需用密码再次确认。确定要取消吗？':'取消后可使用至期满，之后到期。需用密码再次确认。确定要取消吗？'))return;
+  askPw(function cancel(){SUB.API.subCancel({sub_id:b.id}).then(function(r){G.when(function(){SUB.say($('mAct'),r,r.state?'状态: '+SUB.st(r.state):'');
+   if(!r.ok&&r.why==='reauth'){askPw(cancel);return;} // 재확인의 시간이 끝났으면 비밀번호 칸을 다시 엶
+   load();});});});}
 }
 function load(){
- SUB.API.subList().then(function(r){
+ var n;
+ G.load(function(){n=++sn;return SUB.API.subList();},function(r){
+  if(n!==sn)return;
   if(!r.ok||!r.items||!r.items.length){empty('subs',5,r);return;}
   $('subs').innerHTML=r.items.map(function(s){var b=SUB.bizOf(s.biz)||{name:s.biz};
-   var live=['有效','测试版免费','待支付'].indexOf(s.state)>=0;
-   return '<tr><td>'+SUB.esc(b.name)+'</td><td>'+SUB.esc(s.state)+'</td><td>'+SUB.esc(s.start||'—')+'</td><td>'+SUB.esc(s.next_pay||s.expire||'—')+'</td><td>'+
-    (live?'<button class="sub" data-act="media" data-id="'+SUB.esc(s.sub_id)+'" data-biz="'+SUB.esc(s.biz)+'"'+(s.state==='测试版免费'?' disabled title="测试版无需支付"':'')+'>更改支付方式</button> <button class="sub" data-act="cancel" data-id="'+SUB.esc(s.sub_id)+'" data-biz="'+SUB.esc(s.biz)+'">取消</button>':'')+'</td></tr>';}).join('');
- });
- SUB.API.payHist().then(function(r){
-  if(!r.ok||!r.items||!r.items.length){empty('pays',6,r);return;}
-  $('pays').innerHTML=r.items.map(function(p){return '<tr><td>'+SUB.esc(p.at)+'</td><td>'+SUB.esc(p.biz)+'</td><td>'+SUB.esc(p.pay_way)+'</td><td>'+SUB.esc(p.amount)+'</td><td>'+SUB.esc(SUB.mask(p.pg_ref))+'</td><td>'+SUB.esc(p.result)+'</td></tr>';}).join('');
- });
- SUB.API.shareLog().then(function(r){
-  if(!r.ok||!r.items||!r.items.length){empty('share',4,r);return;}
-  $('share').innerHTML=r.items.map(function(x){return '<tr><td>'+SUB.esc(x.at)+'</td><td>'+SUB.esc(x.to)+'</td><td>'+SUB.esc((x.fields||[]).join(', '))+'</td><td>'+SUB.esc(x.consent_ver||'—')+'</td></tr>';}).join('');
+   var can=SUB.CAN_CANCEL.indexOf(s.state)>=0; // 해지 단추는 서버가 받는 상태에만
+   return '<tr><td>'+SUB.esc(b.name)+'</td><td>'+SUB.esc(SUB.st(s.state))+'</td><td>'+SUB.esc(s.start||'—')+'</td><td>'+SUB.esc(s.next_pay||s.expire||'—')+'</td><td>'+
+    (can?'<button class="sub" data-act="cancel" data-id="'+SUB.esc(s.sub_id)+'" data-st="'+SUB.esc(s.state)+'">取消订阅</button>':'')+'</td></tr>';}).join('');
  });
 }
 $('subs').addEventListener('click',act);
-SUB.requireMember(SUB.qs('biz')||'hicoffer',function(m){SUB.memberBar($('mb'),m);load();});
+/* 앞 회원 값 막기: 이 회원의 번호 · 구독 줄 · 적던 비밀번호를 비움 */
+function wipe(){$('mb').textContent='';$('subs').innerHTML='';$('rpw').value='';$('rq').hidden=true;after=null;$('mAct').className='msg';$('mAct').textContent='';}
+/* 10분 동안 만지지 않으면 이 회원의 값을 비우고 되풀이 물음도 멈춤. 멈춘 뒤에 온 답은 who.js 가 버림. 다시 보려면 새로 열기 */
+var gone=false, touch=SUB.idle(function(){ if(!G||gone) return; gone=true; G.stop(); sn++; wipe(); $('mAct').className='msg wa'; $('mAct').textContent=SUB.st(SUB.IDLE); });
+SUB.requireMember(SUB.qs('biz')||'hicoffer',function(m){SUB.memberBar($('mb'),m);
+ if(!m.linked){empty('subs',5,m.busy?{}:{state:'미연동'});return;} // 회원 번호를 모르면 구독 줄을 묻지 않음
+ G=HVWHO({id:m.member_id,ask:SUB.API.session,wipe:wipe,out:function(){location.replace(SUB.loginUrl(m.biz));},text:function(r){return SUB.why(r);}});
+ touch(); load();});
 })();
 </script></body></html>

@@ -2,52 +2,90 @@
 <header class="top"><a class="brand" href="login.html" data-keep-svc>HIVEN Member</a><span class="sess"><span id="sess">Not logged in</span> <button class="btn ghost" id="ext" type="button">Extend</button> · <a href="mypage.html" data-keep-svc>My Home</a></span></header>
 <main>
 <div class="card"><h1>My Home</h1><p class="off" data-closed></p>
-<p class="help">Remaining session time is shown in the header and extended with [Extend].</p></div>
-<div class="card"><h2>My information</h2>
-<table class="t"><tr><th>Unique ID (12 digits)</th><td id="iId">—</td></tr><tr><th>Email address</th><td id="iEmail">—</td></tr><tr><th>Display name</th><td id="iNick">—</td></tr><tr><th>Member type</th><td id="iKind">—</td></tr><tr><th>Sign-up time</th><td id="iAt">—</td></tr></table>
+<p class="help">The time left in your session is shown in the header; use [Extend] to extend it.</p></div>
+<div class="card"><h2>My Info</h2>
+<table class="t"><tr><th>Member ID (12 digits)</th><td id="iId">—</td></tr><tr><th>Email address</th><td id="iEmail">—</td></tr><tr><th>Display name</th><td id="iNick">—</td></tr><tr><th>Membership</th><td id="iKind">—</td></tr><tr><th>Date and time of sign-up</th><td id="iAt">—</td></tr></table>
 <p class="help" id="iMsg" hidden></p></div>
 <div class="card"><h2>Consent history</h2>
 <table class="t"><tr><th>Consent</th><th>Version</th><th>Time</th><th></th></tr>
-<tr><td>Terms of Use (required)</td><td>—</td><td>—</td><td><button class="btn ghost" type="button" data-revoke="tos">Withdraw</button></td></tr>
-<tr><td>Collection · use of personal information (required)</td><td>—</td><td>—</td><td><button class="btn ghost" type="button" data-revoke="pi">Withdraw</button></td></tr>
-<tr><td>Notice emails (optional)</td><td>—</td><td>—</td><td><button class="btn ghost" type="button" data-revoke="mail">Withdraw</button></td></tr></table>
-<p class="help">Withdrawing a required consent leads to account-withdrawal guidance.</p><p class="help" id="cMsg" hidden></p></div>
+<tr><td>Terms of Use (required)</td><td data-cv="tos">—</td><td data-ca="tos">—</td><td><button class="btn ghost" type="button" data-revoke="tos">Withdraw consent</button></td></tr>
+<tr><td>Collection and use of personal data (required)</td><td data-cv="pi">—</td><td data-ca="pi">—</td><td><button class="btn ghost" type="button" data-revoke="pi">Withdraw consent</button></td></tr>
+<tr><td>Informational emails (optional)</td><td data-cv="mail">—</td><td data-ca="mail">—</td><td><button class="btn ghost" type="button" data-revoke="mail">Withdraw consent</button></td></tr></table>
+<p class="help">Withdrawing a required consent leads to the account withdrawal guide.</p><p class="help" id="cMsg" hidden></p></div>
 <div class="card"><h2>Linked services</h2><div id="links"></div><p class="help" id="lMsg" hidden></p></div>
-<div class="card"><h2>Devices</h2><p class="help">Free members have 1 device; adding devices comes with a subscription.</p><div id="devs" class="help">—</div></div>
-<div class="card"><h2>Subscription</h2><p class="help">Subscription (paid service) is a separate procedure from unified membership.</p><a class="btn ghost" href="../../subscribe/en/" id="subLink">Subscription management (separate screen)</a></div>
+<div class="card"><h2>Devices</h2><p class="help">Free members can use 1 device; more devices come with a subscription.</p><div id="devs" class="help">—</div></div>
+<div class="card"><h2>Subscription</h2><p class="help">Subscriptions (paid services) follow a separate procedure from membership.</p><a class="btn ghost" href="../../subscribe/en/" id="subLink">Manage subscriptions (separate page)</a></div>
 <div class="card"><h2>Edit member info / Withdraw</h2>
-<ol class="help"><li>Re-verification (password)</li><li>Edit: display name · notice emails · password</li><li>Withdrawal request → 5-day grace period (restore within it) → destruction</li></ol>
-<label class="f" for="rpw">Re-verification — password</label><input type="password" id="rpw"> <button class="btn ghost" type="button" id="reBtn">Confirm</button>
+<ol class="help"><li>Confirm your identity (password)</li><li>Edit: display name · informational emails · password</li><li>Withdrawal received → can be restored for 4 days → destroyed within 5 days</li></ol>
+<label class="f" for="rpw">Confirm your identity — password</label><input type="password" id="rpw"> <button class="btn ghost" type="button" id="reBtn">Confirm</button>
 <p class="help" id="rMsg" hidden></p>
 <div id="edit" hidden>
 <label class="f" for="eNick">Display name <span class="tag opt">Optional</span></label><input type="text" id="eNick" maxlength="20">
-<div class="chk"><input type="checkbox" id="eMail"><label for="eMail">I want to receive notice emails</label></div>
-<label class="f" for="eNew">New password</label><input type="password" id="eNew" placeholder="10 or more characters">
-<p style="margin-top:12px"><button class="btn" type="button" id="saveBtn">Edit</button> <button class="btn ghost" type="button" id="wdBtn">Withdraw membership</button></p>
-<p class="notice">After withdrawal there is a 5-day grace period during which you can restore your account. When it ends, member information is destroyed without delay. Access address (IP) · country is deleted after 3 months. If you have a subscription, we first guide you to cancel it.</p>
+<div class="chk"><input type="checkbox" id="eMail"><label for="eMail">I want to receive informational emails</label></div>
+<label class="f" for="eNew">New password</label><input type="password" id="eNew" placeholder="At least 10 characters">
+<p style="margin-top:12px"><button class="btn" type="button" id="saveBtn">Save changes</button> <button class="btn ghost" type="button" id="wdBtn">Withdraw</button></p>
+<p class="notice">After withdrawal you can restore your account for 4 days, and your member information is destroyed within 5 days. Your access address (IP) and country are deleted after 3 months. If you have a subscription, cancel it first. You cannot log in after withdrawal. To restore your account, use “Restore withdrawn account” on the login page. If you forgot your password, you can get the reset email there too.</p>
 <p class="help" id="eMsg" hidden></p></div></div>
 <div class="links"><a href="#" id="logout">Log out</a></div>
-</main><footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/en/policies.html">Terms &amp; Policies</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
-<script src="sso.js?v=261204b"></script>
+<p class="help" id="oMsg" role="status" hidden></p>
+</main>
+<footer class="cf cf3"><div class="cf-l"><a href="/policies.html">Privacy Policy</a> · <a href="https://hiven.co.kr/policies.html">Terms of Use</a></div><div class="cf-m"><a href="https://hiven.ai.kr/">hiven.ai.kr</a><a href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="cf-r"><span>© 2026 HIVEN</span><a href="https://hiven.center/">hiven.center</a><a href="mailto:support@hiven.center">support@hiven.center</a></div></footer>
+<script src="../sso.js?v=261230g"></script>
+<script src="../who.js?v=261229d"></script>
 <script>
 (function(){
-function say(id,r){ SSO.msg(document.getElementById(id),r.closed?r.sa+' · '+r.msg:(r.msg||'')); }
-SSO.call('me').then(function(r){ say('iMsg',r); if(r.closed||!r.ok) return;
+var devs=document.getElementById('devs');
+// 기기 목록과 해지(SA-26). 값은 글로만 넣음
+var dn=0, cn=0, ln=0; // 뒤에 물은 답만 그림
+function loadDevs(){ if(!G) return; var n; G.load(function(){ n=++dn; return SSO.call('devices'); },function(r){ if(n!==dn) return;
+  if(r.closed||!r.ok){ devs.textContent=r.msg||''; return; } devs.textContent=r.items.length?'':'No records';
+  r.items.forEach(function(d){ var p=document.createElement('p'), b=document.createElement('button'); p.textContent=d.client+' · '+SSO.g('dev_first')+' '+(d.at||'—')+' · '+SSO.g('dev_last')+' '+(d.used_at||'—')+' ';
+    b.type='button'; b.className='btn ghost'; b.textContent='Remove'; b.addEventListener('click',function(){ mine('iMsg',function(){ call('deviceDel',{id:d.id}).then(function(x){ if(x.ok) loadDevs(); else devs.insertBefore(document.createTextNode(x.msg||''),devs.firstChild); }); }); }); p.appendChild(b); devs.appendChild(p); }); }); }
+function say(id,r){ SSO.msg(document.getElementById(id),r.msg||''); }
+var $=function(i){ return document.getElementById(i); }, G=null, M=null, gen=0;
+// 값을 비운 뒤(탈퇴 · 로그아웃 · 다른 회원)에 온 늦은 답은 버림 — 물은 때의 차례(gen)가 지금과 같을 때만 넘김. 회원 번호 맞대기(HVWHO)는 제 차례를 따로 셈
+function call(n,a){ var g=gen; return new Promise(function(ok,no){ SSO.call(n,a).then(function(r){ if(g===gen) ok(r); },function(e){ if(g===gen) no(e); }); }); }
+// 연결 · 동의 철회 · 기기 해지: 누를 때 회원 번호를 다시 맞대어 같을 때만 보냄(구독 신청과 같음). 회원 번호를 모르면 보내지 않고 까닭만 보임
+function mine(id,f){ if(!G){ say(id,M||{msg:SSO.t('why_etc')}); return; } G.same(f,true); }
+// 이 회원의 값을 모두 비움(앞 회원 값 막기)
+function wipe(){ gen++; ['iId','iEmail','iNick','iKind','iAt'].forEach(function(i){ $(i).textContent='—'; }); ['eNick','eNew','rpw'].forEach(function(i){ $(i).value=''; }); $('eMail').checked=false; $('edit').hidden=true;
+  document.querySelectorAll('[data-cv],[data-ca]').forEach(function(n){ n.textContent='—'; }); showLinks([]); devs.textContent='—'; ['iMsg','cMsg','lMsg','rMsg','eMsg','oMsg'].forEach(function(i){ SSO.msg($(i),''); }); }
+// 내 정보를 먼저 묻고, 받은 때에만 연결 · 동의 · 기기를 물음 — 회원 번호를 모르는 채 다른 값이 보이지 않게
+function first(){ var moved=false, ev=['focus','blur']; function mark(){ moved=true; } // 답을 기다리는 사이 창을 떠났거나 돌아옴: 그 사이 회원이 바뀌었을 수 있음
+  function off(){ ev.forEach(function(e){ window.removeEventListener(e,mark); }); document.removeEventListener('visibilitychange',mark); }
+  ev.forEach(function(e){ window.addEventListener(e,mark); }); document.addEventListener('visibilitychange',mark);
+  call('me').then(function(r){ off(); if(moved){ first(); return; } M=r; say('iMsg',r); if(r.closed||!r.ok){ say('lMsg',r); say('cMsg',r); devs.textContent=r.msg||''; return; }
+  touch(); G=HVWHO({id:r.member_id, ask:function(){ return SSO.call('me'); }, wipe:wipe, out:function(){ location.replace('login.html'); }, text:function(x){ return x.msg||SSO.t('why_etc'); }});
+  loadLinks(); loadCons(); loadDevs();
   document.getElementById('iId').textContent=r.member_id||'—'; document.getElementById('iEmail').textContent=r.email||'—';
-  document.getElementById('iNick').textContent=r.name||'—'; document.getElementById('iKind').textContent=r.kind||'—'; document.getElementById('iAt').textContent=r.joined_at||'—'; });
+  document.getElementById('iNick').textContent=r.name||'—'; document.getElementById('iKind').textContent=SSO.val(r.kind)||'—'; document.getElementById('eNick').value=r.name||''; document.getElementById('eMail').checked=!!r.mail; document.getElementById('iAt').textContent=r.joined_at||'—'; }, off); }
+// 10분 동안 만지지 않으면 이 화면의 회원 값을 비우고, 되풀이 물음도 멈춤. G 를 비우므로 비운 뒤의 철회 · 연결 · 수정 단추는 보내지 않고 까닭만 보임 — 누름의 답이 앞 회원의 값을 다시 그리지 않게. 다시 보려면 새로 열기
+// WD: 탈퇴가 받아들여진 뒤. 그때 이미 모두 비웠으므로 비밀번호 칸을 비우고 「되살릴 수 있는 때」 글을 안내 한 줄로 바꿈(고침16)
+var WD=false, touch=SSO.idle(function(){ if(!G||WD){ $('rpw').value=''; if(WD) SSO.msg($('rMsg'),'The screen was cleared after 10 minutes without input.'); return; } G.stop(); G=null; dn++; cn++; ln++; wipe(); document.querySelectorAll('[data-revoke]').forEach(function(b){ b.disabled=false; }); M={msg:SSO.t('idle_page')}; say('iMsg',M); });
+first();
+function loadLinks(keep){ var n; G.load(function(){ n=++ln; return SSO.call('links'); },function(x){ if(n!==ln) return; if(!keep||x.closed||!x.ok) say('lMsg',x); if(!x.closed&&x.ok) showLinks(x.links); }); }
 var lk=document.getElementById('links');
 SSO.BIZ.forEach(function(b,i){ var d=document.createElement('div'); d.className='chk'; d.innerHTML='<input type="checkbox" id="lk'+i+'" value="'+b+'"><label for="lk'+i+'">'+b+'</label>'; lk.appendChild(d);
-  d.querySelector('input').addEventListener('change',function(e){ SSO.call(e.target.checked?'linkAdd':'linkDel',{biz:b}).then(function(r){ say('lMsg',r); }); }); });
-SSO.call('links').then(function(r){ say('lMsg',r); });
-SSO.call('devices').then(function(r){ if(r.closed) document.getElementById('devs').textContent=r.sa+' · '+r.msg; });
-document.querySelectorAll('[data-revoke]').forEach(function(b){ b.addEventListener('click',function(){ SSO.call('consentDel',{kind:b.dataset.revoke}).then(function(r){ say('cMsg',r); }); }); });
-document.getElementById('reBtn').addEventListener('click',function(){ SSO.call('reauth',{password:document.getElementById('rpw').value}).then(function(r){ say('rMsg',r); if(!r.closed&&r.ok) document.getElementById('edit').hidden=false; }); });
+  d.querySelector('input').addEventListener('change',function(e){ var on=e.target.checked; e.target.checked=!on; // 표시는 서버가 받은 뒤에만 바꿈
+    mine('lMsg',function(){ var n=++ln; call(on?'linkAdd':'linkDel',{biz:b}).then(function(r){ G.when(function(){ say('lMsg',r); if(n!==ln) return; if(!r.closed&&r.ok) showLinks(r.links); else loadLinks(true); }); }).catch(function(){ SSO.msg($('lMsg'),SSO.t('why_etc')); if(n===ln) loadLinks(true); }); }); }); });
+// 연결 보기: 서버가 가진 것만 켬
+function showLinks(l){ lk.querySelectorAll('input').forEach(function(c){ c.checked=(l||[]).indexOf(c.value)>=0; }); }
+// 동의 보기: 판과 때. 안내 메일은 판 자리에 받음 · 받지 않음
+function loadCons(){ if(!G) return; var n; G.load(function(){ n=++cn; return SSO.call('consents'); },function(r){ if(n!==cn) return; if(r.closed||!r.ok){ say('cMsg',r); return; }
+  r.items.forEach(function(c){ var v=document.querySelector('[data-cv="'+c.kind+'"]'), a=document.querySelector('[data-ca="'+c.kind+'"]'); if(!v) return;
+    v.textContent=c.kind==='mail'?SSO.t(c.on?'mail_on':'mail_off'):c.ver||'—'; a.textContent=(c.at||'—')+(c.kind!=='mail'&&c.off_at?' · '+SSO.t('cons_off')+' '+c.off_at:'');
+    var bt=document.querySelector('[data-revoke="'+c.kind+'"]'); if(bt) bt.disabled=!c.on; }); }); }
+document.querySelectorAll('[data-revoke]').forEach(function(b){ b.addEventListener('click',function(){ var k=b.dataset.revoke; if(k!=='mail'&&!confirm(SSO.t('cons_ask'))) return; // 필수 동의: 멈추는 것을 먼저 알림
+  mine('cMsg',function(){ call('consentDel',{kind:k}).then(function(r){ G.when(function(){ if(!r.closed&&r.ok){ if(r.next==='withdraw'){ r.msg=SSO.t('cons_next'); document.getElementById('rpw').focus(); } if(k==='mail') document.getElementById('eMail').checked=false; loadCons(); loadDevs(); } say('cMsg',r); }); }); }); }); });
+document.getElementById('reBtn').addEventListener('click',function(){ mine('rMsg',function(){ call('reauth',{password:document.getElementById('rpw').value}).then(function(r){ say('rMsg',r); if(!r.closed&&r.ok) document.getElementById('edit').hidden=false; }); }); });
 document.getElementById('saveBtn').addEventListener('click',function(){ var n=document.getElementById('eNew').value;
   if(n&&!SSO.pwOk(n)){ SSO.msg(document.getElementById('eMsg'),SSO.t('pwShort')); return; }
-  SSO.call('meUpdate',{name:document.getElementById('eNick').value,mail:document.getElementById('eMail').checked}).then(function(r){ say('eMsg',r); });
-  if(n) SSO.call('password',{new:n}); });
-document.getElementById('wdBtn').addEventListener('click',function(){ if(!confirm('Your withdrawal is being processed. Data will be destroyed after the 5-day grace period.')) return; SSO.call('withdraw').then(function(r){ say('eMsg',r); }); });
-document.getElementById('logout').addEventListener('click',function(e){ e.preventDefault(); SSO.call('logout'); });
-document.getElementById('ext').addEventListener('click',function(){ SSO.call('extend').then(function(){ SSO.session(document.getElementById('sess')); }); });
+  // 차례로: 비밀번호를 바꾸면 재확인이 끝나므로 이름 · 안내 메일을 먼저
+  mine('eMsg',function(){ call('meUpdate',{name:document.getElementById('eNick').value,mail:document.getElementById('eMail').checked}).then(function(r){ say('eMsg',r); if(!r.closed&&r.ok) loadCons(); if(r.closed||!r.ok||!n) return;
+    return call('password',{new:n}).then(function(q){ if(!q.closed&&q.ok) q.msg=SSO.g('pw_done'); say('eMsg',q); if(!q.closed&&q.ok){ document.getElementById('eNew').value=''; document.getElementById('edit').hidden=true; loadDevs(); } }); }); }); });
+document.getElementById('wdBtn').addEventListener('click',function(){ if(!confirm('Your withdrawal will be submitted. You can restore the account for 4 days, and it is destroyed within 5 days. Do you want to continue?')) return; mine('eMsg',function(){ call('withdraw',{password:document.getElementById('rpw').value}).then(function(r){ if(!r.closed&&r.ok) r.msg='Can be restored until: '+(r.purge_due||'—'); if(!r.closed&&r.ok){ if(G) G.stop(); wipe(); if(window.BroadcastChannel) new BroadcastChannel('hv-who').postMessage(1); WD=true; say('rMsg',r); touch(); return; } say('eMsg',r); }); }); });
+document.getElementById('logout').addEventListener('click',function(e){ e.preventDefault(); call('logout').then(function(r){ if(!r.closed&&r.ok){ if(G) G.stop(); wipe(); if(window.BroadcastChannel) new BroadcastChannel('hv-who').postMessage(1); location.replace('login.html'); return; } say('oMsg',r); }).catch(function(){ SSO.msg($('oMsg'),SSO.t('why_etc')); }); });
+document.getElementById('ext').addEventListener('click',function(){ call('extend').then(function(){ SSO.session(document.getElementById('sess')); }); });
 })();
+window.addEventListener('pagehide',function(){ ['rpw','eNew'].forEach(function(i){ var x=document.getElementById(i); if(x) x.value=''; }); });
 </script></body></html>

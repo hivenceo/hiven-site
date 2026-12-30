@@ -1,50 +1,52 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>html.hv-lock body>*:not(#hv-intro){display:none!important}</style><script>document.documentElement.classList.add("hv-lock")</script><script src="https://hiven.center/gate.js?v=261230a1"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HIVEN購読 — マイ購読</title><link rel="stylesheet" href="../subscribe.css"></head><body>
-<header><b>HIVEN購読</b><nav><a href="index.html">事業群の選択</a><a href="apply.html">購読申込</a><a href="manage.html">マイ購読</a></nav><span id="mb" class="note"></span></header>
+<title>HIVEN 購読 — マイ購読</title><link rel="stylesheet" href="../subscribe.css"></head><body>
+<header><b>HIVEN 購読</b><nav><a href="index.html">事業群の選択</a><a href="apply.html">購読の申し込み</a><a href="manage.html">マイ購読</a></nav><span id="mb" class="note"></span></header>
 <main>
 <h1>マイ購読</h1>
-<h2>事業群ごとの状態</h2>
-<table><thead><tr><th>事業群</th><th>状態</th><th>開始</th><th>次回決済日・満了</th><th>操作</th></tr></thead><tbody id="subs"><tr><td colspan="5">読み込み中</td></tr></tbody></table>
-<p class="note">状態: 申込・決済待ち・有効・解約予定・満了・ベータ無償。決済手段の変更と解約はログイン中でも C-3 電子署名の再認証を経ます。</p>
+<h2>事業群別の状態</h2>
+<table><thead><tr><th>事業群</th><th>状態</th><th>開始</th><th>次回決済日 · 満了</th><th>操作</th></tr></thead><tbody id="subs"><tr><td colspan="5">読み込み中</td></tr></tbody></table>
+<p class="note">状態: 申し込み · 決済待ち · 有効 · 解約予定 · 満了 · ベータ無償。解約はパスワードで再確認します。ベータでは決済はありません。</p>
+<div id="rq" hidden><label for="rpw">本人の再確認 — パスワード</label> <input type="password" id="rpw" autocomplete="current-password"> <button class="sub" type="button" id="reBtn">確認</button></div>
 <div class="msg" id="mAct"></div>
-<h2>決済履歴</h2>
-<table><thead><tr><th>時刻</th><th>事業群</th><th>決済方式</th><th>金額</th><th>PG識別値(マスク)</th><th>結果</th></tr></thead><tbody id="pays"><tr><td colspan="6">読み込み中</td></tr></tbody></table>
-<h2>PG社と共有した項目・時刻</h2>
-<table><thead><tr><th>時刻</th><th>受け取り先</th><th>項目</th><th>根拠となる同意(版)</th></tr></thead><tbody id="share"><tr><td colspan="4">読み込み中</td></tr></tbody></table>
-<p class="note">カード番号・口座・証明書・暗号・署名の原文はHIVENが保持しないため表示しません。</p>
 </main>
-<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/ja/policies.html">利用規約とポリシー</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
-<script src="subscribe.js?v=261204b"></script>
+<footer class="cf cf3"><div class="cf-l"><a href="/policies.html">個人情報処理方針</a> · <a href="https://hiven.co.kr/policies.html">利用規約</a></div><div class="cf-m"><a href="https://hiven.ai.kr/">hiven.ai.kr</a><a href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="cf-r"><span>© 2026 HIVEN</span><a href="https://hiven.center/">hiven.center</a><a href="mailto:support@hiven.center">support@hiven.center</a></div></footer>
+<script src="../subscribe.js?v=261230h"></script>
+<script src="../../sso/who.js?v=261229d"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i);};
-function empty(id,n,r){$(id).innerHTML='<tr><td colspan="'+n+'">'+(r.state==='未連携'?'未連携 ('+SUB.esc(r.api)+')':'記録なし')+'</td></tr>';}
-function reauth(kind, biz, then){
- SUB.API.certVerify({purpose:kind,biz:biz,reauth:true}).then(function(r){if(!r.ok){SUB.say($('mAct'),r);return;}then();});
-}
-function act(e){var b=e.target.dataset;if(!b.act)return;
- if(b.act==='cancel'){ if(!confirm('解約すると残り期間まで維持された後に満了します。C-3 再認証で進めます。'))return;
-  reauth('cancel',b.biz,function(){SUB.API.subCancel({sub_id:b.id}).then(function(r){SUB.say($('mAct'),r,'解約予定に変更');load();});});}
- if(b.act==='media'){ reauth('pay_change',b.biz,function(){SUB.API.billingDel({sub_id:b.id}).then(function(r){SUB.say($('mAct'),r,'既存の決済手段を削除 — 新しい決済手段はPG決済ウィンドウで登録');});});}
+function empty(id,n,r){$(id).innerHTML='<tr><td colspan="'+n+'">'+(r.state==='미연동'?'未連動':r.ok?'記録なし':SUB.esc(SUB.why(r)))+'</td></tr>';}
+/* 해지는 비밀번호로 다시 확인(새 13 · SA-27). 비밀번호는 보낸 뒤 바로 비움 */
+var after=null, G=null, sn=0;
+function askPw(then){after=then;$('rq').hidden=false;$('rpw').value='';$('rpw').focus();}
+$('reBtn').addEventListener('click',function(){var v=$('rpw').value,f=after;if(!v||!f)return;$('rpw').value='';
+ SUB.API.reauth(v).then(function(r){G.when(function(){if(!r.ok){SUB.say($('mAct'),r);return;}G.same(function(){after=null;$('rq').hidden=true;f();},true);});});});
+function act(e){var b=e.target.dataset;if(!b.act||gone)return;
+ if(b.act==='cancel'){ // 베타 무상만 해지함(F10-58). 유료로 바뀔 때의 글은 약관 1.1 제11조의2 대로 다시 세움
+  if(!confirm(b.st==='베타 무상'?'解約するとすぐに満了します。パスワードで再確認します。解約しますか。':'解約すると、終了日まで利用でき、その後満了します。パスワードで再確認します。解約しますか。'))return;
+  askPw(function cancel(){SUB.API.subCancel({sub_id:b.id}).then(function(r){G.when(function(){SUB.say($('mAct'),r,r.state?'状態: '+SUB.st(r.state):'');
+   if(!r.ok&&r.why==='reauth'){askPw(cancel);return;} // 재확인의 시간이 끝났으면 비밀번호 칸을 다시 엶
+   load();});});});}
 }
 function load(){
- SUB.API.subList().then(function(r){
+ var n;
+ G.load(function(){n=++sn;return SUB.API.subList();},function(r){
+  if(n!==sn)return;
   if(!r.ok||!r.items||!r.items.length){empty('subs',5,r);return;}
   $('subs').innerHTML=r.items.map(function(s){var b=SUB.bizOf(s.biz)||{name:s.biz};
-   var live=['有効','ベータ無償','決済待ち'].indexOf(s.state)>=0;
-   return '<tr><td>'+SUB.esc(b.name)+'</td><td>'+SUB.esc(s.state)+'</td><td>'+SUB.esc(s.start||'—')+'</td><td>'+SUB.esc(s.next_pay||s.expire||'—')+'</td><td>'+
-    (live?'<button class="sub" data-act="media" data-id="'+SUB.esc(s.sub_id)+'" data-biz="'+SUB.esc(s.biz)+'"'+(s.state==='ベータ無償'?' disabled title="ベータは決済なし"':'')+'>決済手段の変更</button> <button class="sub" data-act="cancel" data-id="'+SUB.esc(s.sub_id)+'" data-biz="'+SUB.esc(s.biz)+'">解約</button>':'')+'</td></tr>';}).join('');
- });
- SUB.API.payHist().then(function(r){
-  if(!r.ok||!r.items||!r.items.length){empty('pays',6,r);return;}
-  $('pays').innerHTML=r.items.map(function(p){return '<tr><td>'+SUB.esc(p.at)+'</td><td>'+SUB.esc(p.biz)+'</td><td>'+SUB.esc(p.pay_way)+'</td><td>'+SUB.esc(p.amount)+'</td><td>'+SUB.esc(SUB.mask(p.pg_ref))+'</td><td>'+SUB.esc(p.result)+'</td></tr>';}).join('');
- });
- SUB.API.shareLog().then(function(r){
-  if(!r.ok||!r.items||!r.items.length){empty('share',4,r);return;}
-  $('share').innerHTML=r.items.map(function(x){return '<tr><td>'+SUB.esc(x.at)+'</td><td>'+SUB.esc(x.to)+'</td><td>'+SUB.esc((x.fields||[]).join(', '))+'</td><td>'+SUB.esc(x.consent_ver||'—')+'</td></tr>';}).join('');
+   var can=SUB.CAN_CANCEL.indexOf(s.state)>=0; // 해지 단추는 서버가 받는 상태에만
+   return '<tr><td>'+SUB.esc(b.name)+'</td><td>'+SUB.esc(SUB.st(s.state))+'</td><td>'+SUB.esc(s.start||'—')+'</td><td>'+SUB.esc(s.next_pay||s.expire||'—')+'</td><td>'+
+    (can?'<button class="sub" data-act="cancel" data-id="'+SUB.esc(s.sub_id)+'" data-st="'+SUB.esc(s.state)+'">解約</button>':'')+'</td></tr>';}).join('');
  });
 }
 $('subs').addEventListener('click',act);
-SUB.requireMember(SUB.qs('biz')||'hicoffer',function(m){SUB.memberBar($('mb'),m);load();});
+/* 앞 회원 값 막기: 이 회원의 번호 · 구독 줄 · 적던 비밀번호를 비움 */
+function wipe(){$('mb').textContent='';$('subs').innerHTML='';$('rpw').value='';$('rq').hidden=true;after=null;$('mAct').className='msg';$('mAct').textContent='';}
+/* 10분 동안 만지지 않으면 이 회원의 값을 비우고 되풀이 물음도 멈춤. 멈춘 뒤에 온 답은 who.js 가 버림. 다시 보려면 새로 열기 */
+var gone=false, touch=SUB.idle(function(){ if(!G||gone) return; gone=true; G.stop(); sn++; wipe(); $('mAct').className='msg wa'; $('mAct').textContent=SUB.st(SUB.IDLE); });
+SUB.requireMember(SUB.qs('biz')||'hicoffer',function(m){SUB.memberBar($('mb'),m);
+ if(!m.linked){empty('subs',5,m.busy?{}:{state:'미연동'});return;} // 회원 번호를 모르면 구독 줄을 묻지 않음
+ G=HVWHO({id:m.member_id,ask:SUB.API.session,wipe:wipe,out:function(){location.replace(SUB.loginUrl(m.biz));},text:function(r){return SUB.why(r);}});
+ touch(); load();});
 })();
 </script></body></html>

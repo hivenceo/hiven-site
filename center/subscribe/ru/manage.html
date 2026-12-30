@@ -1,50 +1,52 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><style>html.hv-lock body>*:not(#hv-intro){display:none!important}</style><script>document.documentElement.classList.add("hv-lock")</script><script src="https://hiven.center/gate.js?v=261230a1"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Подписка HIVEN — мои подписки</title><link rel="stylesheet" href="../subscribe.css"></head><body>
-<header><b>Подписка HIVEN</b><nav><a href="index.html">Выбор бизнес-группы</a><a href="apply.html">Оформить подписку</a><a href="manage.html">Мои подписки</a></nav><span id="mb" class="note"></span></header>
+<title>HIVEN Подписка — мои подписки</title><link rel="stylesheet" href="../subscribe.css"></head><body>
+<header><b>HIVEN Подписка</b><nav><a href="index.html">Выбор направления</a><a href="apply.html">Оформить подписку</a><a href="manage.html">Мои подписки</a></nav><span id="mb" class="note"></span></header>
 <main>
 <h1>Мои подписки</h1>
-<h2>Статус по бизнес-группам</h2>
-<table><thead><tr><th>Бизнес-группа</th><th>Статус</th><th>Начало</th><th>Следующая оплата · истечение</th><th>Действие</th></tr></thead><tbody id="subs"><tr><td colspan="5">Загрузка</td></tr></tbody></table>
-<p class="note">Статусы: заявка · ожидает оплаты · активна · отмена запланирована · истекла · бесплатно в бете. Смена способа оплаты и отмена требуют повторной проверки электронной подписью C-3 даже при выполненном входе.</p>
+<h2>Статус по направлениям</h2>
+<table><thead><tr><th>Направление</th><th>Статус</th><th>Начало</th><th>Следующий платёж · окончание</th><th>Действия</th></tr></thead><tbody id="subs"><tr><td colspan="5">Загрузка</td></tr></tbody></table>
+<p class="note">Статус: Заявка · Ожидает оплаты · Активна · Отмена запланирована · Истекла · Бета — бесплатно. Отмена повторно подтверждается паролем. В бете оплаты нет.</p>
+<div id="rq" hidden><label for="rpw">Повторное подтверждение — пароль</label> <input type="password" id="rpw" autocomplete="current-password"> <button class="sub" type="button" id="reBtn">Подтвердить</button></div>
 <div class="msg" id="mAct"></div>
-<h2>История оплат</h2>
-<table><thead><tr><th>Время</th><th>Бизнес-группа</th><th>Способ оплаты</th><th>Сумма</th><th>Идентификатор PG (скрыт)</th><th>Результат</th></tr></thead><tbody id="pays"><tr><td colspan="6">Загрузка</td></tr></tbody></table>
-<h2>Пункты · время, переданные PG</h2>
-<table><thead><tr><th>Время</th><th>Получатель</th><th>Пункт</th><th>Основание — согласие (версия)</th></tr></thead><tbody id="share"><tr><td colspan="4">Загрузка</td></tr></tbody></table>
-<p class="note">Номера карт · счета · сертификаты · пароли · оригиналы подписей HIVEN не хранит, поэтому они не показываются.</p>
 </main>
-<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/ru/policies.html">Условия и политики</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
-<script src="subscribe.js?v=261204b"></script>
+<footer class="cf cf3"><div class="cf-l"><a href="/policies.html">Политика обработки персональных данных</a> · <a href="https://hiven.co.kr/policies.html">Условия использования</a></div><div class="cf-m"><a href="https://hiven.ai.kr/">hiven.ai.kr</a><a href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="cf-r"><span>© 2026 HIVEN</span><a href="https://hiven.center/">hiven.center</a><a href="mailto:support@hiven.center">support@hiven.center</a></div></footer>
+<script src="../subscribe.js?v=261230h"></script>
+<script src="../../sso/who.js?v=261229d"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i);};
-function empty(id,n,r){$(id).innerHTML='<tr><td colspan="'+n+'">'+(r.state==='Не подключено'?'Не подключено ('+SUB.esc(r.api)+')':'Записей нет')+'</td></tr>';}
-function reauth(kind, biz, then){
- SUB.API.certVerify({purpose:kind,biz:biz,reauth:true}).then(function(r){if(!r.ok){SUB.say($('mAct'),r);return;}then();});
-}
-function act(e){var b=e.target.dataset;if(!b.act)return;
- if(b.act==='cancel'){ if(!confirm('После отмены подписка действует до конца оплаченного периода, затем истекает. Продолжите с повторной проверкой C-3.'))return;
-  reauth('cancel',b.biz,function(){SUB.API.subCancel({sub_id:b.id}).then(function(r){SUB.say($('mAct'),r,'Статус изменён на «отмена запланирована»');load();});});}
- if(b.act==='media'){ reauth('pay_change',b.biz,function(){SUB.API.billingDel({sub_id:b.id}).then(function(r){SUB.say($('mAct'),r,'Текущий способ оплаты удалён — новый регистрируется в платёжном окне PG');});});}
+function empty(id,n,r){$(id).innerHTML='<tr><td colspan="'+n+'">'+(r.state==='미연동'?'Не подключено':r.ok?'Записей нет':SUB.esc(SUB.why(r)))+'</td></tr>';}
+/* 해지는 비밀번호로 다시 확인(새 13 · SA-27). 비밀번호는 보낸 뒤 바로 비움 */
+var after=null, G=null, sn=0;
+function askPw(then){after=then;$('rq').hidden=false;$('rpw').value='';$('rpw').focus();}
+$('reBtn').addEventListener('click',function(){var v=$('rpw').value,f=after;if(!v||!f)return;$('rpw').value='';
+ SUB.API.reauth(v).then(function(r){G.when(function(){if(!r.ok){SUB.say($('mAct'),r);return;}G.same(function(){after=null;$('rq').hidden=true;f();},true);});});});
+function act(e){var b=e.target.dataset;if(!b.act||gone)return;
+ if(b.act==='cancel'){ // 베타 무상만 해지함(F10-58). 유료로 바뀔 때의 글은 약관 1.1 제11조의2 대로 다시 세움
+  if(!confirm(b.st==='베타 무상'?'После отмены подписка сразу заканчивается. Потребуется повторное подтверждение паролем. Отменить подписку?':'После отмены подпиской можно пользоваться до конца срока, затем она закончится. Потребуется повторное подтверждение паролем. Отменить подписку?'))return;
+  askPw(function cancel(){SUB.API.subCancel({sub_id:b.id}).then(function(r){G.when(function(){SUB.say($('mAct'),r,r.state?'Статус: '+SUB.st(r.state):'');
+   if(!r.ok&&r.why==='reauth'){askPw(cancel);return;} // 재확인의 시간이 끝났으면 비밀번호 칸을 다시 엶
+   load();});});});}
 }
 function load(){
- SUB.API.subList().then(function(r){
+ var n;
+ G.load(function(){n=++sn;return SUB.API.subList();},function(r){
+  if(n!==sn)return;
   if(!r.ok||!r.items||!r.items.length){empty('subs',5,r);return;}
   $('subs').innerHTML=r.items.map(function(s){var b=SUB.bizOf(s.biz)||{name:s.biz};
-   var live=['Активна','Бесплатно в бете','Ожидает оплаты'].indexOf(s.state)>=0;
-   return '<tr><td>'+SUB.esc(b.name)+'</td><td>'+SUB.esc(s.state)+'</td><td>'+SUB.esc(s.start||'—')+'</td><td>'+SUB.esc(s.next_pay||s.expire||'—')+'</td><td>'+
-    (live?'<button class="sub" data-act="media" data-id="'+SUB.esc(s.sub_id)+'" data-biz="'+SUB.esc(s.biz)+'"'+(s.state==='Бесплатно в бете'?' disabled title="В бете оплаты нет"':'')+'>Сменить способ оплаты</button> <button class="sub" data-act="cancel" data-id="'+SUB.esc(s.sub_id)+'" data-biz="'+SUB.esc(s.biz)+'">Отменить</button>':'')+'</td></tr>';}).join('');
- });
- SUB.API.payHist().then(function(r){
-  if(!r.ok||!r.items||!r.items.length){empty('pays',6,r);return;}
-  $('pays').innerHTML=r.items.map(function(p){return '<tr><td>'+SUB.esc(p.at)+'</td><td>'+SUB.esc(p.biz)+'</td><td>'+SUB.esc(p.pay_way)+'</td><td>'+SUB.esc(p.amount)+'</td><td>'+SUB.esc(SUB.mask(p.pg_ref))+'</td><td>'+SUB.esc(p.result)+'</td></tr>';}).join('');
- });
- SUB.API.shareLog().then(function(r){
-  if(!r.ok||!r.items||!r.items.length){empty('share',4,r);return;}
-  $('share').innerHTML=r.items.map(function(x){return '<tr><td>'+SUB.esc(x.at)+'</td><td>'+SUB.esc(x.to)+'</td><td>'+SUB.esc((x.fields||[]).join(', '))+'</td><td>'+SUB.esc(x.consent_ver||'—')+'</td></tr>';}).join('');
+   var can=SUB.CAN_CANCEL.indexOf(s.state)>=0; // 해지 단추는 서버가 받는 상태에만
+   return '<tr><td>'+SUB.esc(b.name)+'</td><td>'+SUB.esc(SUB.st(s.state))+'</td><td>'+SUB.esc(s.start||'—')+'</td><td>'+SUB.esc(s.next_pay||s.expire||'—')+'</td><td>'+
+    (can?'<button class="sub" data-act="cancel" data-id="'+SUB.esc(s.sub_id)+'" data-st="'+SUB.esc(s.state)+'">Отменить</button>':'')+'</td></tr>';}).join('');
  });
 }
 $('subs').addEventListener('click',act);
-SUB.requireMember(SUB.qs('biz')||'hicoffer',function(m){SUB.memberBar($('mb'),m);load();});
+/* 앞 회원 값 막기: 이 회원의 번호 · 구독 줄 · 적던 비밀번호를 비움 */
+function wipe(){$('mb').textContent='';$('subs').innerHTML='';$('rpw').value='';$('rq').hidden=true;after=null;$('mAct').className='msg';$('mAct').textContent='';}
+/* 10분 동안 만지지 않으면 이 회원의 값을 비우고 되풀이 물음도 멈춤. 멈춘 뒤에 온 답은 who.js 가 버림. 다시 보려면 새로 열기 */
+var gone=false, touch=SUB.idle(function(){ if(!G||gone) return; gone=true; G.stop(); sn++; wipe(); $('mAct').className='msg wa'; $('mAct').textContent=SUB.st(SUB.IDLE); });
+SUB.requireMember(SUB.qs('biz')||'hicoffer',function(m){SUB.memberBar($('mb'),m);
+ if(!m.linked){empty('subs',5,m.busy?{}:{state:'미연동'});return;} // 회원 번호를 모르면 구독 줄을 묻지 않음
+ G=HVWHO({id:m.member_id,ask:SUB.API.session,wipe:wipe,out:function(){location.replace(SUB.loginUrl(m.biz));},text:function(r){return SUB.why(r);}});
+ touch(); load();});
 })();
 </script></body></html>

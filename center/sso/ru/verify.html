@@ -4,19 +4,30 @@
 <div class="card">
 <h1>Подтверждение email</h1><p class="off" data-closed></p>
 <p class="help" id="vmsg">Проверяем ваш адрес email.</p>
+<div class="done6 notice" id="vdone" hidden><p>E-mail: <span id="dEmail">—</span></p><p>Уникальный ID: <span id="dId">—</span></p><p>Как к вам обращаться: <span id="dNick">—</span></p><p>Дата и время регистрации: <span id="dAt">—</span></p><p>Регистрация завершена</p><p>* В период бета-версии все функции предоставляются бесплатно.</p></div>
+<form id="vform" hidden><label class="f" for="vpw" id="vpwl"></label><input type="password" id="vpw" autocomplete="current-password"> <button class="btn" type="submit" id="vbtn"></button></form>
 <div class="links" id="vnext" hidden><a href="login.html" data-keep-svc>Войти</a><a href="join.html" data-keep-svc>Регистрация участника</a></div>
 </div>
-<footer class="hfoot"><div class="wrap hf"><div class="hf-l"><a class="hf-brand" href="https://hiven.co.kr/#top" aria-label="HIVEN"><img src="https://hiven.co.kr/assets/img/hiven-footer-logo-261106.png" alt="HIVEN · 하이븐" width="116" height="19" style="display:block;height:19px;width:auto"></a><a class="hf-pol" href="https://hiven.co.kr/ru/policies.html">Условия и политики</a></div><div class="hf-m"><a href="https://hicoffer.ai/">Hi Coffer</a> · <a href="https://hisilver.ai/">Hi Silver</a><br><a class="hf-sub" href="https://hiven.ai.kr/">hiven.ai.kr</a><br><a class="hf-sub" href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="hf-r"><span class="hf-copy">© 2026 HIVEN · HIVE-Group</span><a class="hf-site" href="https://hiven.center/">hiven.center</a><a class="hf-mail" href="mailto:support@hiven.center">support@hiven.center</a></div></div></footer>
 </main>
-<script src="../sso.js?v=261211c"></script>
+<footer class="cf cf3"><div class="cf-l"><a href="/policies.html">Политика обработки персональных данных</a> · <a href="https://hiven.co.kr/policies.html">Условия использования</a></div><div class="cf-m"><a href="https://hiven.ai.kr/">hiven.ai.kr</a><a href="mailto:assist@hiven.ai.kr">assist@hiven.ai.kr</a></div><div class="cf-r"><span>© 2026 HIVEN</span><a href="https://hiven.center/">hiven.center</a><a href="mailto:support@hiven.center">support@hiven.center</a></div></footer>
+<script src="../sso.js?v=261230g"></script>
 <script>
 (function(){
 var m=document.getElementById('vmsg'), n=document.getElementById('vnext');
-var t=new URLSearchParams(location.search).get('token')||'';
+var t=new URLSearchParams(location.hash.slice(1)).get('token')||''; // # 뒤의 값이라 서버로 가지 않음
 history.replaceState(null,'',location.pathname); // 확인 표를 주소창 · 기록에 남기지 않음
-if(!/^[0-9a-f]{64}$/.test(t)){ SSO.msg(m,'Ссылка недействительна или старше 24 часов. Зарегистрируйтесь снова, чтобы получить новое письмо.'); n.hidden=false; return; }
-SSO.call('verify',{token:t}).then(function(r){
-  if(r.closed){ SSO.msg(m,r.sa+' · '+r.msg); } else SSO.msg(m, r.ok ? 'Email подтверждён. Теперь можно войти.' : 'Ссылка недействительна или старше 24 часов. Зарегистрируйтесь снова, чтобы получить новое письмо.');
-  n.hidden=false; }).catch(function(){ SSO.msg(m,'Ссылка недействительна или старше 24 часов. Зарегистрируйтесь снова, чтобы получить новое письмо.'); n.hidden=false; });
+if(!/^[0-9a-f]{64}$/.test(t)){ SSO.msg(m,'Ссылка недействительна или срок её действия истёк. Зарегистрируйтесь снова, чтобы получить новое письмо.'); n.hidden=false; return; }
+var f=document.getElementById('vform'), p=document.getElementById('vpw');
+document.getElementById('vpwl').textContent=SSO.t('pwLabel'); document.getElementById('vbtn').textContent=SSO.t('okBtn');
+SSO.msg(m,'Чтобы завершить подтверждение, введите пароль, заданный при регистрации. Если вы его не помните, зарегистрируйтесь снова — придёт новое письмо.'); f.hidden=false; // 비밀번호를 함께 봐야 확인이 끝남(F10-40)
+f.addEventListener('submit',function(e){ e.preventDefault(); touch(); var v=p.value; if(!v) return; p.value=''; var g=gen;
+SSO.call('verify',{token:t,password:v}).then(function(r){
+  if(r.closed||r.why==='pw'||r.why==='lock'||r.why==='rate'){ SSO.msg(m,r.msg); if(r.closed) f.hidden=true; return; } // 표는 살아 있음 — 다시 넣을 수 있음
+  f.hidden=true; SSO.msg(m, r.ok ? 'Email подтверждён. Теперь можно войти.' : 'Ссылка недействительна или срок её действия истёк. Зарегистрируйтесь снова, чтобы получить новое письмо.');
+  touch(); if(g===gen&&!r.closed&&r.ok&&r.member_id){ [['dEmail',r.email],['dId',r.member_id],['dNick',r.name],['dAt',r.joined_at]].forEach(function(x){ document.getElementById(x[0]).textContent=x[1]||'—'; }); document.getElementById('vdone').hidden=false; }
+  n.hidden=false; }).catch(function(){ if(g===gen) SSO.msg(m,SSO.g('why_etc')); }); });
+var gen=0; function clean(){ gen++; p.value=''; ['dEmail','dId','dNick','dAt'].forEach(function(i){ document.getElementById(i).textContent='—'; }); document.getElementById('vdone').hidden=true; } window.addEventListener('pagehide',clean); window.addEventListener('pageshow',function(e){ if(e.persisted) clean(); });
+// 10분 동안 만지지 않으면 확인 완료 상자 · 비밀번호 칸 · 확인 표(t)를 비움. 확인을 마치기 앞이면 칸을 닫고 메일의 주소를 다시 열라고 보임
+var touch=SSO.idle(function(){ var live=!f.hidden; clean(); t=''; f.hidden=true; if(live) SSO.msg(m,SSO.t('idle_link')); });
 })();
 </script></body></html>
