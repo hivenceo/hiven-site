@@ -1,3 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /assets/download/HIVEN-business-overview-
+Disallow: /assets/download/HIVEN-investor-report-
+Disallow: /assets/download/comeup/
 Sitemap: https://hiven.co.kr/sitemap.xml
